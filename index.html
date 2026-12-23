@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d11">
+  <meta name="description" content="顾晋京的游戏数值策划作品集。探索《明日方舟》干员晋升与击杀时间的关系。">
+  <title>顾晋京 — 游戏数值策划作品集</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmNmZjY0IiBzdHJva2Utd2lkdGg9IjIuMSIgdHJhbnNmb3JtPSJyb3RhdGUoLTM4IDIxIDIxKSI+CiAgICA8ZWxsaXBzZSBjeD0iMjEiIGN5PSIyMSIgcng9IjIyLjUiIHJ5PSI3LjUiLz4KICAgIDxjaXJjbGUgY3g9IjIxIiBjeT0iMjEiIHI9IjE1Ii8+CiAgICA8Y2lyY2xlIGN4PSIyMSIgY3k9IjIxIiByPSIzLjEiIGZpbGw9IiNiY2ZmNjQiLz4KICA8L2c+Cjwvc3ZnPg==">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #090d11;
+  --text: #f3f5ef;
+  --muted: #a7b3bd;
+  --green: #bcff64;
+  --line: #273038;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body,h1,h2,p { margin: 0 }
+body { color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased }
+::selection { color: #080e13; background: var(--green) }
+a,button { text-decoration: none; color: inherit; transition: color .2s, background-color .2s, transform .2s }
+button { font: inherit; border: 0; cursor: pointer; background: transparent; padding: 0 }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, label:has(input:focus-visible) span { outline: 2px solid #68dcff; outline-offset: 5px }
+a:hover,button:hover,summary:hover { color: var(--green) }
+.wrap { width: min(86%, 1210px); margin-inline:auto }
+header,footer,nav,.line,.brand,.verdict,.cta { display:flex; align-items:center }
+header,footer,.line,.verdict { justify-content:space-between }
+header { height: 84px; border-bottom: 1px solid var(--line); position:relative; z-index: 1 }
+.brand { gap: 12px; font-size: 15px; font-weight: 750; letter-spacing: .08em }
+nav { gap: 38px; font-size:14px; color:#d5dcdf }
+.git { font-weight: 550; letter-spacing: .02em }
+.git span, .intro h1 span { color: var(--green) }
+.micro { font: 12px/1.35 var(--mono); letter-spacing: .14em }
+main { overflow: clip }
+.hero { position: relative; display: flex; align-items: center; min-height: clamp(560px,46vw,715px) }
+.art { position:absolute; width: 61%; height: 99%; right: -3%; top: 0; background: radial-gradient(ellipse at center, #19333855, transparent 64%) }
+canvas { display:block; width:100%; height:100% }
+#motion { position:absolute; bottom: 6%; right: 5%; border-radius: 50%; width: 36px; height:36px; border:1px solid #43505a; letter-spacing:0; color: var(--muted) }
+#motion:hover { color:var(--green); border-color:currentColor }
+.intro { position: relative; padding-block: 54px 60px; pointer-events: none }
+.intro>* { pointer-events: auto }
+.eyebrow,.section-name { display:flex; align-items: center; gap: 14px; color:var(--green) }
+.eyebrow::before { content:""; display:block; background:var(--green); width:34px; height:2px }
+h1 { margin: 30px 0 16px -0.035em; font-weight:850; letter-spacing:-.055em; font-size:clamp(86px,8.75vw,135px); line-height:1.04 }
+h1 span { margin-left:.055em; font-family:Arial,sans-serif }
+.intro h2 { font-size:clamp(22px,2.1vw,30px); letter-spacing:.13em; font-weight:520 }
+p { color:var(--muted); line-height:1.9; font-size:16px; margin-top:20px; text-wrap: pretty }
+.cta { width:fit-content; gap:32px; margin-top:33px; font-weight:650; color:#10170b; padding:14px 21px; background:var(--green); font-size:15px; border-radius:4px }
+.cta span { font-size:20px; line-height:1 }
+.cta:hover { background:#dbffad; color:#0a0d11; transform:translateY(-2px) }
+.work { padding: 42px 0 85px; border-top: 1px solid var(--line) }
+.section-name { color: #acb7be; margin-bottom: 38px }
+.section-name span { color: var(--green); font-size:13px }
+.section-name span::after { content:"/"; color:#667481; margin-left:14px }
+.cols { display:grid; grid-template-columns: 39% 54%; align-items:start; justify-content: space-between }
+.type { font-size: 15px; color:var(--green); margin-left:-.45em }
+.text h2 { font-size:clamp(38px,3.8vw,60px); line-height:1.22; margin-top:16px; letter-spacing:-.04em }
+.text p { max-width: 29em }
+details { margin-top:24px; font-size:14px }
+summary { display:inline-flex; cursor:pointer; padding:4px 0; align-items:center; gap:8px; color: #d7dfe1 }
+summary::-webkit-details-marker { display:none }
+summary::before { content:'+'; font:18px var(--mono); color:var(--green) }
+details[open] summary::before { content:'−' }
+details p { font-size:14px; margin-top:12px }
+.refs { display:flex; flex-wrap:wrap; gap:12px; margin-top: 15px; align-items:center }
+.refs a { border-bottom:1px solid #50636e }
+.sim { background:#10171d; border:1px solid #2a363f; border-radius:10px; padding:clamp(22px,2.5vw,36px); font-size:14px }
+.line strong { font-size:19px; letter-spacing:.03em }
+.reset { font-size: 13px; color: var(--muted); padding-block:5px }
+fieldset { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:23px 0 28px; padding:0; border:none; min-width:0 }
+fieldset input, legend { position:absolute; opacity:0; width:1px; height:1px }
+fieldset label { cursor:pointer; position: relative }
+fieldset span { display:block; border-radius:4px; padding:8px 13px; color:var(--muted); border:1px solid #334048 }
+fieldset label:hover span { color:var(--text) }
+fieldset input:checked+span { color:var(--green); background:#bcff6413; border-color:#bcff6477 }
+#stats { margin-left:auto; font-size:12px; border:none; padding:0; font-variant-numeric:tabular-nums }
+.sliders { display: grid; grid-template-columns:1fr 1fr; gap:7% }
+.sliders label { display:grid; grid-template-columns:1fr auto; align-items:center; gap: 11px 5px; font-size:13px; color:#d6dfe4 }
+output { color:var(--green); font:14px var(--mono) }
+input[type=range] { appearance:none; cursor:pointer; width:100%; margin:0; height:24px; grid-column:1/-1; background:linear-gradient(to right, var(--green) var(--pos), #34404a var(--pos)) center / 100% 3px no-repeat }
+input::-webkit-slider-thumb { appearance:none; border-radius:50%; width:14px; height:14px; background:var(--green) }
+input::-moz-range-thumb { border-radius:50%; border:none; width:14px; height:14px; background:var(--green) }
+.times { padding-top:23px; margin-top:18px; border-top:1px solid #2d3841 }
+.result { display:grid; align-items:center; grid-template-columns:auto 1fr 7.5em; gap: 22px; color: #adbdc9; margin-bottom:19px }
+.result:nth-child(2) { color:var(--green) }
+.result strong { font: 14px var(--mono); text-align:right; white-space:nowrap }
+.track { position: relative; height:2px; background:#28333c }
+.track:before { content:""; position:absolute; left:var(--start); width:calc(var(--finish) - var(--start)); background:currentColor; height:2px }
+.track i { width:9px; height:9px; border-radius:50%; position:absolute; top:50%; transform: translate(-50%,-50%); background:currentColor }
+.track i:last-child { outline: 1px solid currentColor; outline-offset:3px }
+.verdict { font-size:clamp(18px,1.65vw,24px); color:var(--green); font-weight:650; margin-top:27px; flex-wrap:wrap; gap: 8px }
+.verdict.slower { color:#ffb484 }
+.verdict span { color:var(--muted); font-weight:400; font-size:13px }
+footer { height:85px; border-top:1px solid var(--line); color:var(--muted); font-size:13px }
+@media(max-width:1020px) {
+  .wrap { width:90% }
+  .art { width:57%; right:-4% }
+  .cols { grid-template-columns:39% 57% }
+  .intro p { max-width:24em }
+  .sliders { gap: 4% }
+  #stats { width:100%; margin-top:7px }
+}
+@media(max-width:800px) {
+  header { height:68px }
+  .brand { gap:8px; font-size:13px }
+  .brand img { width:29px; height:29px }
+  nav { gap:20px; font-size:13px }
+  .cols { grid-template-columns:1fr; gap:30px }
+  .text p { max-width:none }
+  .hero { display:flex; flex-direction:column; align-items:stretch }
+  .art { order:1; position:relative; width:100%; right:0; height:auto; aspect-ratio:1.32; max-height:430px; margin-top:-20px }
+  .intro { padding: 52px 0 12px; z-index:1; align-self:flex-start }
+  .intro p { max-width:100% }
+  h1 { font-size:clamp(74px,17vw,105px); margin-top:24px }
+  .micro { font-size:11px }
+  .intro p,.text p { font-size:15px; line-height:1.8; margin-top:15px }
+  .cta { margin-top:21px; padding:12px 17px }
+  .work { padding:32px 0 54px }
+  .section-name { margin-bottom:27px }
+  #stats { width:auto; margin:0 0 0 auto }
+  .sim { padding:24px }
+}
+@media(max-width:500px) {
+  .brand { font-size:12px }
+  nav { gap:14px }
+  .art { aspect-ratio:1.06; width:108%; left:-4%; margin:-3px 0 10px }
+  #motion { right:4%; bottom:0 }
+  .sim { padding:20px 17px }
+  #stats { width:100%; margin-top:8px }
+  .sliders { grid-template-columns:1fr; gap:13px }
+  .sliders label { gap:4px }
+  fieldset { margin-block:18px 22px }
+  .result { gap:15px; font-size:13px; grid-template-columns:auto 1fr 7em }
+  .result strong { font-size:12px }
+  footer .micro { font-size:10px; letter-spacing:.04em }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root { scroll-behavior:auto }
+  * { transition:none !important }
+}
+  </style>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img width="36" height="36" src="mark.svg" alt="">JINJING GU</a>
+    <nav aria-label="页面导航">
+      <a href="#work">数值研究</a>
+      <a class="git" href="https://github.com/Jinjing-Gu" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="me">
+      <div class="art">
+        <canvas aria-hidden="true"></canvas>
+        <button id="motion" class="micro" type="button" aria-label="暂停粒子动画" hidden>Ⅱ</button>
+      </div>
+      <div class="intro">
+        <div class="micro eyebrow">GAME DESIGN PORTFOLIO</div>
+        <h1 id="me">顾晋京<span>.</span></h1>
+        <h2>游戏数值策划</h2>
+        <p>我做粒子物理数据分析，也喜欢研究游戏。<br>一次升级能让玩家少打几刀？我用代码把它算出来。</p>
+        <a class="cta" href="#work">探索作品 <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="wrap work" id="work" aria-labelledby="case">
+      <div class="section-name micro"><span>01</span> COMBAT &amp; PROGRESSION</div>
+      <div class="cols">
+        <div class="text">
+          <div class="type">《明日方舟》战斗与养成拆解</div>
+          <h2 id="case">晋升一次，<br>能少打几刀？</h2>
+          <p>花 1 万龙门币把玫兰莎从精零 40 级升到精一 1 级，天赋让攻击力提升 4%，部署费用也从 13 涨到 15。</p>
+          <p>换一个敌人，或者让晋升后的首击晚一点，看看这笔投入什么时候能换来更快的击杀。</p>
+          <details>
+            <summary>模型假设与数据来源</summary>
+            <p>普通 1-8，潜能 1，基础攻击 583。两次对比的信赖加成相同。不开技能、无其他增益，假设玫兰莎存活并持续攻击同一满血目标。</p>
+            <p>每刀伤害取攻击力减防御力与攻击力的 5% 中较大者。击杀刀数向上取整。第一刀命中记为零时刻，之后每 1.5 秒一刀。晋升后的首击推迟量单独设置，无法直接用两点部署费用推算。</p>
+            <p>这是简化模型的预测，尚未实机验证。</p>
+            <div class="refs">PRTS
+              <a href="https://prts.wiki/w/玫兰莎">玫兰莎 ↗</a>
+              <a href="https://prts.wiki/w/1-8">1-8 ↗</a>
+              <a href="https://prts.wiki/w/基本公式">伤害公式 ↗</a>
+            </div>
+          </details>
+        </div>
+        <form class="sim" id="sim">
+          <div class="line"><strong>普攻击杀时间</strong><button class="reset" type="reset">↺ 重置</button></div>
+          <fieldset>
+            <legend>攻击目标</legend>
+            <label><input type="radio" name="enemy" value="shield" checked><span>机动盾兵</span></label>
+            <label><input type="radio" name="enemy" value="soldier"><span>士兵</span></label>
+            <span id="stats"></span>
+          </fieldset>
+          <div class="sliders">
+            <label>信赖加攻 <output id="bonus" for="trust"></output>
+              <input aria-label="信赖增加的攻击点数" id="trust" type="range" min="0" max="65" value="0">
+            </label>
+            <label>晋升后首击推迟 <output id="lag" for="delay"></output>
+              <input aria-label="晋升后首击推迟的秒数" id="delay" type="range" min="0" max="3" step="0.1" value="0">
+            </label>
+          </div>
+          <div class="times" aria-live="polite">
+            <div class="result"><span>晋升前</span><div class="track" id="before"></div><strong id="btime"></strong></div>
+            <div class="result"><span>晋升后</span><div class="track" id="after"></div><strong id="atime"></strong></div>
+            <div class="verdict" id="verdict"></div>
+          </div>
+          <noscript>启用 JavaScript 后可以调整参数。初始条件下，击杀机动盾兵从 7 刀降到 6 刀，节省 1.5 秒。</noscript>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span class="micro">JINJING GU &nbsp; / &nbsp; GAME DESIGN</span><a href="#top">回到顶部 ↑</a></footer>
+  <script>
+// 数据来源：https://prts.wiki/w/玫兰莎 、https://prts.wiki/w/1-8 、https://prts.wiki/w/基本公式
+// 精零 40 级 → 精一 1 级，潜能 1，无技能或外部增益。单体连续普攻，忽略生存与移动。
+// trust 是信赖增加的攻击点数。部署费用 13 → 15，delay 是晋升后首击相对推迟的秒数。
+window.comparePromotion = function comparePromotion({ trust = 0, delay = 0, enemy = 'shield' } = {}) {
+  const [hp, def] = enemy === 'soldier' ? [1650, 100] : [2050, 250];
+  const base = 583 + Math.max(0, Math.min(65, Math.round(Number(trust) || 0)));
+  const lag = Math.max(0, Math.min(3, Number(delay) || 0));
+
+  function evaluate(percent) {
+    // 按百分之一攻击点计算，避免临界一击受浮点误差影响。两种敌人均未触及 5% 保底。
+    const attack100 = base * percent;
+    const damage100 = attack100 - def * 100;
+    const hits = Math.ceil(hp * 100 / damage100);
+    return { attack: attack100 / 100, damage: damage100 / 100, hits, time: (hits - 1) * 1.5 };
+  }
+
+  const before = evaluate(100);
+  const after = evaluate(104);
+  const saved = Number((before.time - after.time - lag).toFixed(6));
+  return { hp, def, before, after, saved };
+};
+  </script>
+  <script>
+(() => {
+  const form = document.getElementById('sim');
+  const get = id => document.getElementById(id);
+  const number = value => value.toLocaleString('zh-CN');
+
+  function update() {
+    const trust = get('trust').valueAsNumber;
+    const delay = get('delay').valueAsNumber;
+    const enemy = form.elements.enemy.value;
+    const { hp, def, before, after, saved } = window.comparePromotion({ trust, delay, enemy });
+    get('stats').textContent = '生命 ' + number(hp) + '  /  防御 ' + def;
+    get('bonus').value = '+' + trust;
+    get('lag').value = delay.toFixed(1) + ' s';
+    for (const id of ['trust', 'delay']) {
+      const field = get(id);
+      field.style.setProperty('--pos', 100 * field.valueAsNumber / Number(field.max) + '%');
+    }
+
+    // Both rows share a time origin and one scale. Each marker is an actual hit.
+    const end = Math.max(before.time, after.time + delay);
+    function draw(key, hit, lag) {
+      const track = get(key);
+      const points = [];
+      for (let i = 0; i < hit.hits; i++) {
+        const point = document.createElement('i');
+        const t = lag + i * 1.5;
+        point.style.left = (100 * t / end) + '%';
+        point.title = '第 ' + (i + 1) + ' 刀，' + t.toFixed(1) + ' 秒';
+        points.push(point);
+      }
+      track.replaceChildren(...points);
+      track.style.setProperty('--start', 100 * lag / end + '%');
+      track.style.setProperty('--finish', 100 * (hit.time + lag) / end + '%');
+      get(key[0] + 'time').textContent = hit.hits + ' 刀 / ' + (hit.time + lag).toFixed(1) + ' s';
+    }
+    draw('before', before, 0);
+    draw('after', after, delay);
+    const diff = before.hits - after.hits;
+    const headline = saved === 0 ? '击杀时间不变' :
+      (saved > 0 ? '提前 ' : '推迟 ') + Math.abs(saved).toFixed(1) + ' 秒击杀';
+    const detail = document.createElement('span');
+    detail.textContent = diff > 0 ? '晋升后少打 ' + diff + ' 刀' : '晋升前后刀数相同';
+    get('verdict').replaceChildren(headline, detail);
+    get('verdict').classList.toggle('slower', saved < 0);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('reset', () => requestAnimationFrame(update));
+  form.addEventListener('submit', event => event.preventDefault());
+  update();
+})();
+  </script>
+  <script>
+// A stylised transverse view of a collision in a cylindrical detector.
+(() => {
+  const canvas = document.querySelector('.art canvas');
+  const motion = document.getElementById('motion');
+  if (!canvas || !motion) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const plate = document.createElement('canvas');
+  const bg = plate.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = 2 * Math.PI;
+  const lime = '#bcff64', cyan = '#71d5fa', white = '#e2f6ff';
+  const { sin, cos } = Math;
+  let unit, visible = true, playing = !reduce.matches;
+  let frame = 0, last = 0, elapsed = 0;
+  let seed = 1279;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const noise = () => random() + random() + random() - 1.5;
+
+  function glow(c, x, y, radius, color, strength) {
+    const fill = c.createRadialGradient(x, y, 0, x, y, radius);
+    fill.addColorStop(0, color);
+    fill.addColorStop(.28, color + '64');
+    fill.addColorStop(1, color + '00');
+    c.globalAlpha = strength;
+    c.fillStyle = fill;
+    c.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+  }
+
+  function arc(radius, color, opacity, width = 1, start = 0, end = tau) {
+    bg.globalAlpha = opacity;
+    bg.lineWidth = width;
+    bg.strokeStyle = color;
+    bg.beginPath();
+    bg.arc(0, 0, radius, start, end);
+    bg.stroke();
+  }
+
+  function ray(angle, from, to, color, opacity, width = 1) {
+    bg.globalAlpha = opacity;
+    bg.strokeStyle = color;
+    bg.lineWidth = width;
+    bg.beginPath();
+    bg.moveTo(from * cos(angle), from * sin(angle));
+    bg.lineTo(to * cos(angle), to * sin(angle));
+    bg.stroke();
+  }
+
+  // A track is a signed circular arc originating at the interaction point.
+  function point(track, t) {
+    const bend = track.turn * t;
+    const r = track.length * sin(bend) / track.turn;
+    const angle = track.angle + bend;
+    return [r * cos(angle), r * sin(angle)];
+  }
+
+  const tracks = [];
+  function jet(direction, spread, count, color) {
+    for (let i = 0; i < count; i++) {
+      const primary = i < 3;
+      const turn = primary ? .13 * (i - 1) + .025 : noise() * 1.24 || .01;
+      const length = primary ? 293 - i * 18 : 74 + 185 * random();
+      const angle = direction + spread * noise() - turn * .35;
+      tracks.push({
+        turn, length, angle, primary, color: random() < .18 ? white : color,
+        opacity: primary ? .93 : .16 + random() * .52,
+        phase: random(), speed: 48 + random() * 80
+      });
+    }
+  }
+  jet(-.65, .19, 37, lime);
+  jet(2.56, .28, 29, lime);
+  jet(-2.33, .45, 16, cyan);
+  jet(.88, .33, 14, cyan);
+  for (let i = 0; i < 18; i++) {
+    const angle = random() * tau, length = 225 + random() * 290;
+    const bend = 1.25 + 1.7 * random();
+    tracks.push({
+      angle, length: Math.min(length, 254 * bend),
+      turn: bend * (i % 2 ? 1 : -1),
+      color: i % 3 ? lime : cyan, opacity: .31 + .4 * random(),
+      phase: random(), speed: 70 + 50 * random()
+    });
+  }
+
+  function detector() {
+    glow(bg, -70, -68, 198, '#307791', .15);
+    glow(bg, 78, 20, 214, '#719740', .12);
+    for (let i = 0; i < 24; i++) ray(tau * i / 24, 23, 243, cyan, .095, .7);
+    for (const r of [30, 48, 65, 91, 124, 152, 165, 184, 209, 215, 245]) {
+      arc(r, white, r === 215 ? .28 : .13, .85);
+    }
+    bg.setLineDash([2, 4]);
+    arc(142, cyan, .56, 1.3);
+    arc(233, white, .32);
+    bg.setLineDash([]);
+    for (let i = 0; i < 360; i++) {
+      const a = i / 360 * tau;
+      const major = i % 30 === 0;
+      ray(a, 244, major ? 258 : i % 5 === 0 ? 252 : 247, white, major ? .8 : .36, major ? 1.6 : .88);
+      if (i % 3 === 0) ray(a, 154, 163, cyan, .26, .76);
+      if (i % 2 === 0) ray(a, 210, 214, white, .31, 1.05);
+    }
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * tau;
+      arc(221, i % 5 ? cyan : lime, .32, 1.6, a + .04, a + .32);
+      arc(100, white, .27, 1.4, a + .006, a + .29);
+      arc(71, cyan, .22, 4, a, a + .34);
+    }
+    // Thin readout channels flare around the jets. The heights are illustrative.
+    for (let i = 0; i < 256; i++) {
+      const a = i / 256 * tau;
+      const band = Math.exp(-34 * sin(a + .65) ** 2);
+      const side = Math.exp(-20 * sin(a - .9) ** 2);
+      const energy = band + .46 * side;
+      const height = 2 + 5 * random() + 74 * energy * random() ** 2;
+      const color = band > side ? lime : cyan;
+      ray(a, 187, 187 + height, color, .16 + energy * .6, 3.2);
+      if (height > 18) ray(a, 188 + height, 191 + height, white, .85, 3.4);
+    }
+    for (const [a, b, color] of [[-.48, -.16, lime], [.2, .38, cyan], [1.71, 2.13, lime], [3.34, 3.55, cyan], [4.23, 4.77, white]]) {
+      arc(245, color, .73, 1.6, a, b);
+      arc(242, color, .36, 1, a, b);
+    }
+  }
+
+  function drawPlate() {
+    seed = 9185;
+    bg.setTransform(unit, 0, 0, unit, plate.width / 2, plate.height / 2);
+    bg.globalCompositeOperation = 'lighter';
+    detector();
+    for (const track of tracks) {
+      const { color, primary, opacity } = track;
+      bg.beginPath();
+      bg.moveTo(0, 0);
+      for (let i = 1; i <= 56; i++) bg.lineTo(...point(track, i / 56));
+      bg.strokeStyle = color;
+      if (primary) {
+        bg.globalAlpha = .08;
+        bg.lineWidth = 6;
+        bg.stroke();
+      }
+      bg.globalAlpha = opacity;
+      bg.lineWidth = primary ? 1.42 : .83;
+      bg.stroke();
+
+      const [x, y] = point(track, 1);
+      bg.fillStyle = color;
+      const size = primary ? 3.6 : 1.9;
+      bg.fillRect(x - size / 2, y - size / 2, size, size);
+      if (primary) glow(bg, x, y, 13, color, .5);
+      for (let j = 0; j < 19; j++) {
+        const t = random();
+        const [u, v] = point(track, t);
+        const width = 4 + t * 38;
+        const s = .65 + random() ** 3 * 1.8;
+        bg.globalAlpha = .15 + random() * .58;
+        bg.fillStyle = color;
+        bg.fillRect(u + noise() * width, v + noise() * width, s, s);
+      }
+    }
+    glow(bg, 0, 0, 98, lime, .28);
+    glow(bg, 0, 0, 27, lime, .72);
+    glow(bg, 0, 0, 9, white, 1);
+  }
+
+  function paint() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(plate, 0, 0);
+    ctx.setTransform(unit, 0, 0, unit, canvas.width / 2, canvas.height / 2);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const track of tracks) {
+      if (!track.primary && track.opacity < .51) continue;
+      const t = (track.phase + elapsed * track.speed / track.length) % 1;
+      const [x, y] = point(track, t);
+      const pulse = Math.min(1, t * 9, (1 - t) * 8);
+      const r = track.primary ? 2.15 : 1.32;
+      glow(ctx, x, y, 5 * r, track.color, .55 * pulse);
+      ctx.globalAlpha = pulse;
+      ctx.strokeStyle = track.color;
+      ctx.lineWidth = r;
+      ctx.beginPath();
+      ctx.moveTo(...point(track, t * .95));
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.fillStyle = white;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, tau);
+      ctx.fill();
+    }
+  }
+
+  function resize() {
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    if (canvas.width === w && canvas.height === h && unit) return;
+    canvas.width = plate.width = w;
+    canvas.height = plate.height = h;
+    unit = Math.min(w / 602, h / 542);
+    drawPlate();
+    paint();
+  }
+
+  function tick(now) {
+    if (now - last >= 1000 / 30 - 1) {
+      elapsed += last ? Math.min(100, now - last) / 1000 : 0;
+      last = now;
+      if (unit) paint();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    last = 0;
+    if (visible && !document.hidden && playing) frame = requestAnimationFrame(tick);
+    motion.textContent = playing ? 'Ⅱ' : '▶';
+    motion.setAttribute('aria-label', playing ? '暂停粒子动画' : '播放粒子动画');
+  }
+
+  motion.addEventListener('click', () => { playing = !playing; sync(); });
+  reduce.addEventListener('change', () => { playing = !reduce.matches; sync(); });
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('resize', resize);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
+  }
+  resize();
+  sync();
+  motion.hidden = false;
+})();
+  </script>
+</body>
+</html>
