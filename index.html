@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>顾晋京 Jinjing Gu · 游戏数值策划作品集</title>
+<meta name="description" content="顾晋京的游戏数值策划作品集。关注战斗平衡、角色养成与数值模拟。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23f94917' d='M20 0L38 10V30L20 40L2 30V10L20 0M20 7L8 14V26L20 33L32 26V22H20V16H38V10Z' fill-rule='evenodd'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1a1a18;--accent:#fa4b18;--paper:#f9f8f4;--line:#d8d7cf;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+svg,canvas{display:block}
+h1,h2,p,ol,ul{margin:0}
+a,button{transition:color .18s,background-color .18s,transform .18s}
+:focus-visible{outline:3px solid #2872c7;outline-offset:5px}
+::selection{background:#ffccb8;color:var(--ink)}
+.wrap{width:min(86%,1200px);margin:auto}
+header{position:sticky;top:0;background:var(--paper);z-index:5}
+.bar,.brand,nav,nav a,.github,.kicker,.primary,.rotate,.section-bar,h2,.switcher,.code,.story ul,footer{display:flex;align-items:center}
+.bar{height:82px;border-bottom:1px solid var(--line);gap:clamp(28px,4.2vw,66px)}
+.brand{gap:11px;font-size:20px;letter-spacing:-.055em;font-weight:850;margin-right:auto}
+.brand svg,.brand:hover,.github:hover,nav a:hover,footer a:hover,.rotate:hover{color:var(--accent)}
+nav{gap:clamp(22px,3vw,46px);font-size:15px;font-weight:550}
+nav a{height:46px;position:relative}
+nav [aria-current]::before{content:"";position:absolute;left:-14px;background:var(--accent);width:6px;height:6px;border-radius:50%}
+.github{gap:8px;font-size:15px;font-weight:600;letter-spacing:-.02em;position:relative;height:44px}
+.github::before{content:"";position:absolute;left:clamp(-33px,-2.1vw,-14px);border-left:1px solid #c9c7bf;height:22px}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(20px,2.4vw,36px) 0}
+.intro{position:relative;z-index:1;padding:20px 0}
+.kicker{gap:12px;font-size:16px;letter-spacing:.08em;font-weight:650}
+.kicker i{width:16px;height:15px;background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 6px);transform:skew(-22deg);margin:0 1px 0 3px}
+.kicker span{font:500 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;display:flex;align-items:center;gap:12px;color:#686761}
+.kicker span::before{content:"";width:22px;border-top:1px solid #989690}
+h1{font-size:clamp(82px,8.35vw,121px);letter-spacing:-.07em;font-weight:900;line-height:1.13;margin:23px 0 20px -.05em}
+.period{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:var(--accent);margin-left:.12em;vertical-align:-.018em}
+.bio{color:#555651;font-size:clamp(16px,1.3vw,19px);letter-spacing:.02em;line-height:1.85}
+.primary{margin-top:32px;font-size:15px;background:var(--ink);color:white;gap:27px;font-weight:550;width:fit-content;padding:0 23px 0 26px;height:51px;border-radius:32px}
+.primary:hover{background:#d93c0d;transform:translateY(-2px)}
+.figure{width:100%;aspect-ratio:560/438;position:relative;user-select:none;-webkit-user-select:none;isolation:isolate}
+.figure::before{content:"";position:absolute;inset:-1% -6% -3% -9%;background:radial-gradient(#d5d3cb .85px,transparent 1.05px) center/16px 16px;mask-image:radial-gradient(ellipse,#000 22%,#0009 57%,transparent 73%);z-index:-1}
+.orbits{position:absolute;width:100%;inset:0;pointer-events:none}
+.shadow{position:absolute;bottom:7.6%;width:47%;height:7%;left:25%;border-radius:50%;background:radial-gradient(ellipse,#84350e52 0%,#cb571630 41%,transparent 70%);filter:blur(7px)}
+.die{position:absolute;width:67%;left:15.2%;top:3%;aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.die:active{cursor:grabbing}
+.die canvas{width:100%;height:100%;position:absolute;inset:0}
+.rotate{position:absolute;right:3.4%;bottom:4.7%;gap:7px;letter-spacing:.06em;font-size:12px;color:#66665f;padding:6px 0}
+#projects,#about,footer{border-top:1px solid var(--line)}
+#projects{padding:36px 0 68px}
+.section-bar,footer{justify-content:space-between}
+.section-bar{margin:0 0 24px}
+h2{font-size:clamp(27px,2.45vw,35px);font-weight:750;line-height:1.25;letter-spacing:-.045em;gap:17px}
+h2 em{font:italic 400 .77em/1 Georgia,"Times New Roman",serif;color:#74736d;letter-spacing:-.045em;padding-top:.12em}
+.switcher{gap:4px}
+.switcher button{display:grid;place-items:center;width:37px;height:35px;border-radius:7px;color:#777770}
+.switcher button:hover{background:#e8e7df}
+.switcher button[aria-pressed=true]{color:white;background:var(--ink)}
+.slots,.story ul{list-style:none;padding:0}
+.slots{display:grid;gap:clamp(16px,1.7vw,24px);grid-template-columns:repeat(3,1fr)}
+.slots li{--color:#ee4a17;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f8f1ea;border:1px solid #211b101f;border-radius:15px;padding:17px 19px 0;overflow:hidden}
+.slots li:nth-child(2){--color:#5265bb;background:#f0f1f7}
+.slots li:nth-child(3){--color:#207465;background:#edf3ee}
+.code{gap:9px;text-transform:uppercase;letter-spacing:.08em;font:600 12px/1.3 var(--mono)}
+.code::before{content:"";width:7px;height:7px;background:var(--color)}
+.status{color:#64635e;border-radius:18px;border:1px solid #2727282b;font-size:12px;padding:2px 10px;letter-spacing:.05em}
+.slots canvas{width:calc(100% + 38px);max-width:calc(100% + 38px);flex-shrink:0;margin:-4px -19px 10px;aspect-ratio:368/190}
+.slots[data-layout=list]{grid-template-columns:1fr;gap:12px}
+.slots[data-layout=list] li{padding:20px}
+.slots[data-layout=list] canvas{display:none}
+#about{display:grid;grid-template-columns:37% auto;align-items:start;padding:58px 0 67px}
+.story{max-width:660px}
+.story p{line-height:1.95;color:#43443f;font-size:17px}
+.story ul{gap:8px;margin-top:22px}
+.story li{font:13px/1 var(--mono);padding:8px 13px;border:1px solid var(--line);border-radius:20px}
+footer{font:13px/1.5 var(--mono);color:#62625c;padding:25px 0 32px}
+footer a{font:14px/1.5 "Helvetica Neue",Arial,"PingFang SC",sans-serif}
+@media(min-width:1600px){.hero{padding-block:53px}}
+@media(max-width:1050px){
+  .wrap{width:89%}.kicker{gap:9px;font-size:15px}.kicker span{font-size:11px;gap:9px}
+  .hero{padding-block:26px}.bio{font-size:15px}.primary{margin-top:24px}
+  .slots li{padding:14px 13px 0}.slots canvas{margin:0 -13px 8px;width:calc(100% + 26px)}
+  .status{font-size:11px;padding-inline:8px}.code{font-size:11px}
+}
+@media(max-width:860px){
+  h1{font-size:9.5vw}.kicker span{font-size:10px;letter-spacing:.04em}
+  .bio{font-size:1.75vw}.hero{grid-template-columns:46% 54%}
+  .rotate{bottom:0}.section-bar{margin-bottom:20px}#about{grid-template-columns:34% auto}
+  .story p{font-size:16px}
+}
+@media(max-width:720px){
+  html{scroll-padding-top:66px}.wrap{width:89.5%}.bar{height:66px;gap:24px}
+  .brand{gap:6px;font-size:16px;letter-spacing:-.045em}.brand svg{width:29px;height:31px}
+  nav{font-size:14px;gap:22px}nav [aria-current]::before{width:5px;height:5px;left:-9px}
+  .github span,.github .external,.github::before{display:none}
+  .hero{display:flex;flex-direction:column;align-items:start;padding:0 0 20px}
+  .intro{padding:44px 0 0}.kicker{font-size:14px}.kicker span{font-size:10px;letter-spacing:.08em}
+  h1{font-size:clamp(76px,18vw,97px);margin:17px 0 14px -.05em}
+  .bio{font-size:clamp(14px,3.8vw,17px)}.primary{margin-top:22px;font-size:14px;gap:20px;height:44px;padding-inline:21px}
+  .figure{align-self:center;width:min(100%,440px);margin-top:8px}.rotate{right:1%;font-size:11px;bottom:0;gap:4px}
+  .rotate svg{width:19px}.shadow{filter:blur(4px)}
+  #projects{padding:25px 0 39px}h2{gap:12px;font-size:25px}.section-bar{margin-bottom:18px}
+  .slots{grid-template-columns:1fr}.slots li{padding:17px 18px 0}.slots canvas{margin:-6px auto 10px;width:100%;max-width:380px}
+  .code,.status{font-size:12px}.switcher button{width:34px;height:33px}
+  #about{grid-template-columns:1fr;gap:21px;padding:34px 0 40px}.story p{font-size:15px}
+}
+@media(max-width:390px){.bar{gap:17px}nav{gap:17px;font-size:13px}.brand{font-size:14px}.brand svg{width:26px}.bio{letter-spacing:0;font-size:3.8vw}}
+@media(max-width:350px){.bar{gap:12px}.brand span{display:none}.kicker span{letter-spacing:0}}
+@media(min-width:861px) and (max-height:790px){
+  html{scroll-padding-top:72px}.bar{height:72px}.hero{padding-block:14px}
+  .figure{max-width:515px;justify-self:center}h1{margin-top:18px;margin-bottom:16px;font-size:min(8.35vw,105px)}
+  .primary{margin-top:25px}#projects{padding-top:27px}.section-bar{margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="顾晋京，回到首页">
+      <svg width="37" height="38" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+        <path d="M20 0 37.4 10l-6.8 3.9L20 7.8 9.3 14v12L20 32.2l10.7-6.1v-3L20 29.3v-7.9L37.5 11.3V30L20 40 2.5 30V10Z"/>
+      </svg>
+      <span>JINJING GU</span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#projects">项目</a>
+      <a href="#about">关于我</a>
+    </nav>
+    <a class="github" href="https://github.com/Jinjing-Gu" aria-label="访问顾晋京的 GitHub" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="21" height="21"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.8-.25.8-.56v-2.24c-3.25.71-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.7-1.3-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.6-.3-5.31-1.3-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.49.12-3.09 0 0 1-.32 3.2 1.19a11 11 0 0 1 5.84 0c2.21-1.51 3.2-1.19 3.2-1.19.64 1.6.24 2.79.12 3.09.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.32 5.74.42.37.79 1.08.79 2.18v3.25c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub</span><svg class="external" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="home" class="hero" aria-labelledby="name">
+    <div class="intro">
+      <div class="kicker"><i aria-hidden="true"></i>游戏数值策划<span lang="en">Game Balance Design</span></div>
+      <h1 id="name">顾晋京<span aria-hidden="true" class="period"></span></h1>
+      <p class="bio">从粒子物理数据分析到游戏数值设计，<br>我用建模和模拟研究战斗平衡与角色成长。</p>
+      <a href="#projects" class="primary">浏览项目<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M10 1.5v16m-7-7 7 7 7-7"/></svg></a>
+    </div>
+    <div class="figure">
+      <svg class="orbits" aria-hidden="true" viewBox="0 0 560 438" fill="none">
+        <g stroke="#65615c" stroke-width=".8" opacity=".8">
+          <ellipse cx="273" cy="215" rx="261" ry="78" transform="rotate(-21 273 215)"/>
+          <ellipse cx="273" cy="215" rx="241" ry="126" transform="rotate(29 273 215)" stroke-dasharray="3 5"/>
+        </g>
+        <g fill="#fa4b18">
+          <circle cx="67.07" cy="240.97" r="5.6"/><circle cx="508.89" cy="110.88" r="5.5"/>
+          <path d="M112 51c2 19 6 23 25 25-19 2-23 6-25 25-2-19-6-23-25-25 19-2 23-6 25-25"/>
+        </g>
+        <g fill="#211f1b">
+          <path d="M468 259c1.8 14 5 17 19 19-14 2-17 5-19 19-2-14-5-17-19-19 14-2 17-5 19-19"/>
+          <circle cx="165.22" cy="326.75" r="3.5"/>
+        </g>
+        <path stroke="#22201d" stroke-width="1.3" d="M484 44h12m-6-6v12M67 363h12m-6-6v12"/>
+      </svg>
+      <div class="shadow"></div>
+      <button class="die" type="button" aria-label="旋转二十面骰。拖动调整角度，或点击切换朝向。"><canvas id="d20" aria-hidden="true"></canvas></button>
+      <button type="button" class="rotate" aria-label="点击旋转二十面骰">
+        <svg width="23" height="19" viewBox="0 0 24 20" stroke="currentColor" stroke-width="1.35" fill="none" aria-hidden="true"><path d="M7.6 5C3.9 5.8 1.5 7.5 1.5 10c0 3 4.7 5.3 10.5 5.3S22.5 13 22.5 10c0-2.5-2.7-4.3-6.5-5M8.8 11.9l3.5 3.5-3.5 3.4M8 3.3l3.9-2 4 2v4.6l-4 2L8 7.9z"/></svg>拖动旋转
+      </button>
+    </div>
+  </section>
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="section-bar">
+      <h2 id="projects-title">项目目录<em lang="en">Projects</em></h2>
+      <div class="switcher" role="group" aria-label="项目展示方式">
+        <button type="button" data-view="grid" aria-label="网格视图" aria-pressed="true" title="网格视图">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M1 1h6.6v6.6H1zM10.4 1H17v6.6h-6.6zM1 10.4h6.6V17H1zM10.4 10.4H17V17h-6.6z"/></svg>
+        </button>
+        <button type="button" data-view="list" aria-label="列表视图" aria-pressed="false" title="列表视图">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 3h16M1 9h16M1 15h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- 预留项目位。添加作品时可将对应的 canvas 替换为封面，并补充标题、说明和链接。 -->
+    <ol class="slots" data-layout="grid">
+      <li><span class="code">Project 01</span><span class="status">待补充</span><canvas data-sketch="0" aria-hidden="true"></canvas></li>
+      <li><span class="code">Project 02</span><span class="status">待补充</span><canvas data-sketch="1" aria-hidden="true"></canvas></li>
+      <li><span class="code">Project 03</span><span class="status">待补充</span><canvas data-sketch="2" aria-hidden="true"></canvas></li>
+    </ol>
+  </section>
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">关于我<em lang="en">About</em></h2>
+    <div class="story">
+      <p>我是顾晋京（Jinjing Gu），从事粒子物理数据分析。我想把分析实验数据的方法用在游戏设计里。比如，花同样的养成资源，提升攻击力和缩短技能冷却，哪种选择更划算？战斗时长又会怎样改变答案？</p>
+      <ul aria-label="常用工具"><li>Python</li><li>C++</li><li>ROOT</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Jinjing Gu</span><a href="#home">回到顶部 ↑</a></footer>
+<script>
+// 页面导航与目录布局
+(() => {
+  const links = [...document.querySelectorAll('nav a')];
+  const sections = links.map(a => document.querySelector(a.hash));
+  function updateNav() {
+    let current = sections.findLastIndex(section => section.getBoundingClientRect().top <= 110);
+    const bottom = document.documentElement.scrollHeight - innerHeight;
+    if (bottom < 3) current = sections.findIndex(s => '#'+s.id === location.hash);
+    else if (scrollY >= bottom-2) {
+      current = location.hash === '#projects' && sections[1].getBoundingClientRect().top >= 60 ? 1 : 2;
+    }
+    links.forEach((a,i) => {
+      if (i === Math.max(0,current)) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  ['scroll','resize','hashchange'].forEach(event => window.addEventListener(event,updateNav,{passive:true}));
+  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click',() => {
+    document.querySelector('.slots').dataset.layout = button.dataset.view;
+    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(b===button)));
+    updateNav();
+  }));
+  updateNav();
+})();
+
+// 正二十面体。用顶点和面法线计算投影、光照与数字的方向。
+(() => {
+  const canvas = document.querySelector('#d20'), button = canvas.parentElement;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const {sin,cos,hypot,sqrt,PI} = Math;
+  const add = (a,b) => a.map((v,i) => v+b[i]);
+  const sub = (a,b) => a.map((v,i) => v-b[i]);
+  const mul = (a,s) => a.map(v => v*s);
+  const dot = (a,b) => a.reduce((s,v,i) => s+v*b[i],0);
+  const unit = a => mul(a,1/hypot(...a));
+  const cross = ([x,y,z],[u,v,w]) => [y*w-z*v,z*u-x*w,x*v-y*u];
+  const center = ([a,b,c]) => mul(add(add(a,b),c),1/3);
+  const turn = ([x,y,z],a,b,c=0) => {
+    const v=y*cos(a)-z*sin(a), w=z*cos(a)+y*sin(a);
+    const u=x*cos(b)+w*sin(b);
+    return [u*cos(c)-v*sin(c),v*cos(c)+u*sin(c),w*cos(b)-x*sin(b)];
+  };
+  const phi=(1+sqrt(5))/2, vertices=[], faces=[];
+  for(const a of [-1,1]) for(const b of [-phi,phi]) vertices.push([0,a,b],[a,b,0],[b,0,a]);
+  for(let i=0;i<10;i++) for(let j=i+1;j<11;j++) for(let k=j+1;k<12;k++){
+    const [a,b,c] = [vertices[i],vertices[j],vertices[k]];
+    if([sub(a,b),sub(b,c),sub(c,a)].every(v => Math.abs(hypot(...v)-2)<.001)){
+      faces.push({index:dot(cross(sub(b,a),sub(c,a)),a)>0?[i,j,k]:[i,k,j],normal:unit(center([a,b,c]))});
+    }
+  }
+  const front=faces[0], axis=front.normal, up=unit(sub(vertices[0],mul(axis,dot(vertices[0],axis))));
+  const right=cross(up,axis);
+  const project = ([x,y,z]) => [200+178*x/(1-.15*z),200-178*y/(1-.15*z)];
+  let points = vertices.map(unit).map(p => turn([dot(right,p),dot(up,p),dot(axis,p)],.09,-.10,.155));
+  const digits=[18,5,12,16,3,14,9,19,7,20];
+  for(const f of faces){
+    if(f.number) continue;
+    f.number=digits.pop();
+    faces.find(g => dot(g.normal,f.normal)<-.999).number=21-f.number;
+  }
+  faces.forEach(f => {
+    f.top=f.index.reduce((i,j)=>points[i][1]>points[j][1]?i:j);
+  });
+  // 同一张细纹理贴在各个面上，无需网络资源。
+  const grain=document.createElement('canvas');
+  grain.width=grain.height=256;
+  const gc=grain.getContext('2d'), pixels=gc.createImageData(256,256);
+  let seed=594;
+  for(let i=0;i<pixels.data.length;i+=4){
+    seed=(seed*16807)%2147483647;
+    const v=seed%2?255:0;
+    pixels.data.set([v,v,v,seed%23],i);
+  }
+  gc.putImageData(pixels,0,0);
+  const texture=ctx.createPattern(grain,'repeat');
+  function path(poly,inset=0,radius=0){
+    const mid=center(poly);
+    const [a,b,c]=poly.map(v=>add(mul(v,1-inset),mul(mid,inset)));
+    ctx.beginPath();
+    ctx.moveTo(...mul(add(a,c),.5));
+    for(const [p,q] of [[a,b],[b,c],[c,a]]) ctx.arcTo(...p,...q,radius);
+    ctx.closePath();
+  }
+  function draw(){
+    const px=canvas.width/400;
+    ctx.setTransform(px,0,0,px,0,0);
+    ctx.clearRect(0,0,400,400);
+    const mapped=points.map(project);
+    const visible=faces.map(f=>{
+      const mid=center(f.index.map(i=>points[i]));
+      return {...f,mid,n:unit(mid),poly:f.index.map(i=>mapped[i])};
+    }).filter(f=>f.mid[2]>.15*dot(f.mid,f.mid)).sort((a,b)=>a.mid[2]-b.mid[2]);
+    ctx.lineJoin='round';
+    for(const f of visible){
+      path(f.poly);
+      ctx.fillStyle=ctx.strokeStyle='#bd2609';
+      ctx.lineWidth=4;ctx.fill();ctx.stroke();
+    }
+    for(const {n,poly,mid,top,number} of visible){
+      const light=dot(n,[-.54,.72,.44]);
+      const [x,y]=center(poly), [u,v]=project(mid);
+      const gradient=ctx.createLinearGradient(x-60,y-85,x+65,y+88);
+      const color = d => 'rgb('+Math.min(255,248+light*103+d)+','+(55+light*78+d*.65)+','+(9+light*15+d*.27)+')';
+      gradient.addColorStop(0,color(23));gradient.addColorStop(.55,color(-3));gradient.addColorStop(1,color(-26));
+      path(poly);ctx.fillStyle=gradient;ctx.fill();ctx.lineWidth=1.6;ctx.strokeStyle=gradient;ctx.stroke();
+      path(poly,.004,3.8);ctx.strokeStyle='rgba(121,19,0,.26)';ctx.lineWidth=3.5;ctx.stroke();
+      path(poly,.016,3.8);ctx.strokeStyle='rgba(255,195,99,.6)';ctx.lineWidth=1.8;ctx.stroke();
+      path(poly,.031,4);ctx.strokeStyle='rgba(255,228,193,.19)';ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle=texture;ctx.fill();
+      const ey=unit(sub(points[top],mid)),ex=cross(ey,n);
+      const dx=sub(project(add(mid,mul(ex,.02))),[u,v]);
+      const dy=sub(project(sub(mid,mul(ey,.02))),[u,v]);
+      ctx.save();
+      path(poly,.065,1);ctx.clip();
+      ctx.transform(dx[0]/3.56,dx[1]/3.56,dy[0]/3.56,dy[1]/3.56,u,v);
+      ctx.font='900 '+(number>9?67:73)+'px "Arial Black","Helvetica Neue",Arial,sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      ctx.scale(.96,1);
+      const label=String(number), base=number>9?23:24;
+      ctx.fillStyle='rgba(102,12,0,.64)';ctx.fillText(label,0,base-1.6);
+      ctx.fillStyle='#fffcdf';ctx.fillText(label,0,base);
+      if(number===6||number===9)ctx.fillRect(-13,31,26,4);
+      ctx.restore();
+    }
+  }
+  function resize(){
+    canvas.width=canvas.height=Math.round(canvas.clientWidth*Math.min(3,window.devicePixelRatio||1.5));
+    draw();
+  }
+  resize();
+  new ResizeObserver(resize).observe(button);
+  let drag=null, animation=0, moved=false;
+  function spin(){
+    cancelAnimationFrame(animation);
+    const initial=points,start=performance.now();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frame(time){
+      const t=reduced?1:Math.min(1,(time-start)/740), s=1-(1-t)**3;
+      points=initial.map(p=>turn(p,s*1.08,s*PI*.65,-s*.25));
+      draw();
+      if(t<1)animation=requestAnimationFrame(frame);
+    }
+    animation=requestAnimationFrame(frame);
+  }
+  button.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    cancelAnimationFrame(animation);
+    button.setPointerCapture(e.pointerId);
+    drag=[e.clientX,e.clientY];moved=false;
+  });
+  button.addEventListener('pointermove',e=>{
+    if(!drag||!button.hasPointerCapture(e.pointerId))return;
+    const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+    if(!moved&&hypot(dx,dy)<4)return;
+    moved=true;drag=[e.clientX,e.clientY];
+    const k=3/button.clientWidth;
+    points=points.map(p=>turn(p,dy*k,dx*k));
+    draw();
+  });
+  button.addEventListener('lostpointercapture',()=>drag=null);
+  button.addEventListener('click',e=>{if(!moved||!e.detail)spin()});
+  document.querySelector('.rotate').addEventListener('click',spin);
+})();
+
+(() => {
+  const {cos, sin, exp, PI} = Math;
+  const colors = ['#ec5126', '#5265bb', '#207465'];
+  function draw(canvas) {
+    const ctx = canvas.getContext('2d');
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!ctx || !width || !height) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    const id = Number(canvas.dataset.sketch);
+    if (canvas.width === w && canvas.height === h && ctx.strokeStyle === colors[id]) return;
+    canvas.width = w;
+    canvas.height = h;
+    const scale = Math.min(canvas.width / 368, canvas.height / 190);
+    ctx.setTransform(scale, 0, 0, scale, canvas.width / 2, canvas.height / 2 + 3 * scale);
+    ctx.strokeStyle = colors[id];
+    ctx.lineWidth = .78;
+    ctx.globalAlpha = .9;
+    function family(count, steps, point) {
+      for (let i = 0; i <= count; i++) {
+        ctx.beginPath();
+        for (let j = 0; j <= steps; j++) ctx.lineTo(...point(i / count, j / steps));
+        ctx.stroke();
+      }
+    }
+    if (id === 0) {
+      family(24, 280, (s, t) => {
+        const a = 2 * PI * t, v = 2 * s - 1;
+        const b = a + .48 * v, c = 2 * a + .28, r = 2 + .65 * v;
+        return [35 * (sin(b) + r * sin(c)) - 7, 23 * (cos(b) - r * cos(c)) + 9];
+      });
+    } else if (id === 1) {
+      function wave(i, j) {
+        const u = 2 * i - 1, v = 2 * j - 1;
+        const z = 62 * sin(4.55 * u + 1.8 * v - .4) * exp(-1.35 * u * u - 1.5 * v * v);
+        return [110 * u + 37 * v, 44 * v - 12 * u - z];
+      }
+      family(48, 64, wave);
+      family(28, 96, (s, t) => wave(t, s));
+    } else {
+      for (let i = 0; i < 57; i++) {
+        const t = i / 56, r = 60 - 39 * t;
+        ctx.save();
+        ctx.translate(-43 + 136 * t, 6 - 23 * t);
+        ctx.rotate(1.87 * t - .19);
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(-r, -r, 2 * r, 2 * r, 5);
+        else ctx.rect(-r, -r, 2 * r, 2 * r);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+  const cards = document.querySelectorAll('canvas[data-sketch]');
+  const observer = window.ResizeObserver && new ResizeObserver(entries => entries.forEach(e => draw(e.target)));
+  cards.forEach(canvas => { draw(canvas); observer?.observe(canvas); });
+  window.addEventListener('resize', () => cards.forEach(draw));
+})();
+</script>
+</body>
+</html>
