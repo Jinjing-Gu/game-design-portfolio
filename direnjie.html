@@ -200,6 +200,58 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
 #verify output{white-space:pre-line;color:#f4c77f;line-height:1.34}
 @media(max-width:860px){#verify .cmp-pair{grid-template-columns:1fr;gap:12px}}
 @media(max-width:490px){#verify .cmp-readings{padding:13px 10px}#verify .cmp-pair,#verify strong{font-size:12px}#verify .cmp-metrics{gap:9px 4px}#verify .cmp-screen{min-height:158px}}
+#verify .cmp-readings,#results{font-size:13px;color:#aec2da;line-height:1.65}
+#verify h3{font-size:17px;color:var(--white);margin:0}
+#verify ol{margin:0;padding-left:1.6em}
+#verify li{padding-left:5px;font-size:14px}
+#verify li::marker,#verify .gold{color:var(--gold)}
+#verify li b{color:var(--white);margin-right:9px}
+#verify li:last-child{margin:0}
+#verify #scanState{color:var(--gold);padding:5px 0}
+#verify #scanBar{width:100%;height:7px;accent-color:var(--jade)}
+#verify #movieTime{font:13px ui-monospace,monospace}
+#verify .read-fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#verify #enemyValues{grid-template-columns:1.55fr 1fr 1fr 1fr;border-top:1px solid var(--rule);padding-top:10px}
+#verify #selfValues label:nth-child(5){grid-column:1}
+#verify #selfValues label:nth-child(9){grid-column:5;grid-row:1}
+#verify #selfValues label:nth-child(6){grid-column:span 2}
+#verify select{font:inherit;height:35px}
+#verify .read-fields :is(input,select){display:block;margin-top:3px;width:100%;padding:4px!important;text-align:center}
+#verify input:placeholder-shown,#verify #rawake:has(option:first-child:checked){border-color:#97784d}
+#verify #results{margin:22px 0;border-top:1px solid var(--rule);padding-top:18px}
+#verify #assumptions{margin:10px 0}
+#verify #metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);overflow:hidden;border-radius:10px;margin:14px 0}
+#verify #metrics div{background:#111e32;padding:12px;text-align:center}
+#verify #metrics b{display:block;color:var(--white);font-size:20px;font-weight:550}
+#verify #metrics div:nth-child(2) b,#verify i{color:var(--jade)}
+#verify #metrics div:nth-child(3) b{color:var(--gold)}
+#verify .cmp-plot{border:1px solid var(--rule);border-radius:10px;padding:12px 14px 0;margin-bottom:14px}
+#verify #trace{display:block;width:100%;height:205px;font-size:12px}
+#verify #compareNote{color:var(--gold)}
+#verify #hitList{max-height:485px;margin:10px 0}
+#verify #hitList th{position:sticky;top:0;background:var(--paper)}
+#verify #hitList td,#verify #hitList th{padding:5px 7px}
+#verify #hitList button{padding:4px}
+#verify #hitList tr:hover,#verify #hitList tr.live{background:#163344}
+#verify #hitList input{width:73px;height:31px;padding:4px!important}
+#verify #hitList input[data-field=t]{width:86px}
+#verify #hitList td:nth-child(6) input{color:var(--jade)}
+#verify #hitList td:nth-child(7){color:var(--gold)}
+#verify #hitList [data-del]{color:#abbcd0;font-size:13px}
+#verify #manual .cmp-readings{max-width:780px}
+@media(max-width:600px){
+ #verify .read-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #verify #selfValues label:nth-child(n){grid-column:auto;grid-row:auto}
+ #verify #metrics{grid-template-columns:1fr 1fr}
+ #verify #trace{height:172px}
+ #verify .cmp-plot{padding:10px 6px 0}
+ #verify .cmp-tools{gap:4px}
+}
+#verify .ocr-method p{margin:0 0 12px;font-size:14px;max-width:78ch}
+#verify #peak{color:var(--jade);background:#173342;padding-inline:12px}
+#verify #keyResult{gap:6px 14px}
+#verify #compareNote{flex:1 1 330px}
+#verify #manual{margin-top:0}
 
 </style>
 </head>
@@ -354,26 +406,89 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
   </section>
 <section class="chapter" id="verify">
   <h2><small>04</small>录像验证</h2>
-  <p>用相同阵容和装备复现模拟条件。暂停在第一次普攻命中的画面，设为零点，再对照同一时刻的累计值。没有录像也可以手动输入统计时长。</p>
+  <p>选择一段狄仁杰单挑录像，自动读取开战面板与逐击飘字，对比模型预测。视频只在本机处理。</p>
   <div class="cmp-pair">
     <div>
       <div class="cmp-screen">
-        <video data-recording="" controls playsinline preload="metadata" aria-label="实战录像" hidden></video>
+        <video controls playsinline preload="metadata" aria-label="实战录像" hidden></video>
         <div id="pick">
           <svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="42" height="32" rx="5"/><path d="M19 13v14l12-7z"/></svg>
           <button type="button">选择本地录像</button>
-          <span role="status">仅在浏览器中播放，不会上传</span>
+          <span>自动开始识别　·　推荐横屏 MP4</span>
         </div>
       </div>
       <input id="clip" type="file" accept="video/*" hidden>
-      <div class="cmp-tools" hidden>
-        <button type="button" id="anchor">设为首击</button>
-        <span>等待定位</span>
-        <button type="button" id="discard">移除录像</button>
+      <div class="cmp-tools" id="movieTools" hidden>
+        <span id="movieTime"></span>
+        <button id="showPanel" disabled>回看详情</button>
+        <button id="again" disabled>重新识别</button>
+        <button id="discard">移除录像</button>
       </div>
+      <progress id="scanBar" max="100" hidden aria-label="识别进度"></progress>
+      <div id="scanState" role="status"></div>
     </div>
+    <div class="cmp-readings" id="guide">
+      <h3>怎样录制</h3>
+      <ol>
+        <li><b>展示详情</b>开战前点开狄仁杰，停留约 2 秒，拍清觉醒、等级、物攻、攻速、生命与法力。</li>
+        <li><b>保留飘字</b>收起详情，以正常速度录完整场单挑，保留橙色伤害数字和右侧战斗统计。</li>
+        <li><b>核对结果</b>检查识别到的面板和对手。点击表格里的序号可以回看，数字和时间都能修改。</li>
+      </ol>
+      <div>建议用清晰的原始横屏录屏，一段只录一场。多人混战、倍速、裁切和遮挡会影响识别。</div>
+    </div>
+    <div class="cmp-readings" id="panelBox" hidden>
+      <div class="cmp-tools"><h3>狄仁杰 · 开战面板</h3><button id="readHere">读取当前帧</button></div>
+      <div class="read-fields" id="selfValues">
+        <label>等级<input id="rlevel" min="1" max="999" type="number"></label>
+        <label>觉醒<select id="rawake"><option value="">待核对</option><option value="yes">已觉醒</option><option value="no">未觉醒</option></select></label>
+        <label>物攻<input id="ratk" min="0" max="999999" step="any" type="number"></label>
+        <label>攻速<input id="rspeed" min=".01" max="10" step="any" type="number"></label>
+        <label>生命<input id="rhp" min="1" type="number"></label>
+        <label>生命上限<input id="rmaxHp" min="1" type="number"></label>
+        <label>法力<input id="rmana" min="0" type="number"></label>
+        <label>法力上限<input id="rmaxMana" min="1" type="number"></label>
+        <label>法攻<input id="rap" min="0" type="number"></label>
+      </div>
+      <div id="panelInfo"></div>
+      <div class="read-fields" id="enemyValues">
+        <label>对手<select id="rivalName"></select></label>
+        <label>等级<input type="number" id="rlv" min="1" max="999"></label>
+        <label>物防<input type="number" id="rdef" min="0" max="99999"></label>
+        <label>生命<input type="number" id="rlife" min="1"></label>
+      </div>
+      <div id="scanEnemyInfo"></div>
+    </div>
+  </div>
+  <div id="results" hidden>
+    <div class="cmp-tools">
+      <h3>逐击对照</h3>
+      <label>理论来源 <select id="basis"><option value="panel">录像面板</option><option value="lab">03 模拟配置</option></select></label>
+      <div><button id="addHit">补入当前帧</button><button id="exportHits">导出逐击 CSV ↓</button></div>
+    </div>
+    <div class="fine" id="assumptions"></div>
+    <div id="metrics"></div>
+    <div class="cmp-plot" hidden>
+      <div class="cmp-tools"><b>累计伤害</b><span><i>━</i> 实测飘字　<span class="gold">┄</span> 理论预测</span></div>
+      <svg id="trace" role="img" aria-label="以首次命中为零秒的累计飘字和累计预测伤害阶梯图"></svg>
+    </div>
+    <div class="cmp-tools" id="keyResult"><div class="fine" id="compareNote"></div><button id="peak" hidden></button></div>
+    <div class="scroll" id="hitList">
+      <table><thead><tr><th>回看</th><th>原片 / 秒</th><th>首击后 / 秒</th><th>预测 / 秒</th><th>时差 / 秒</th><th>飘字</th><th>预测伤害</th><th>伤害差</th><th>有效扣血</th><th>识别状态</th><th>操作</th></tr></thead>
+      <tbody></tbody></table>
+    </div>
+    <div class="fine">按击次配对，时差与伤害差均为预测减实测。平均绝对时差不含对齐用的首击。命中时间取橙色飘字首次检出的采样帧，可能晚于真实命中。有效扣血取右侧累计统计的增量，可能受剩余生命限制。漏击会影响后续配对，请先补行或删除误识别。</div>
+  </div>
+  <details class="ocr-method">
+    <summary>识别原理与适用范围</summary>
+    <p>按原片时间戳抽帧，在详情卡上定位文字，与数字字形比对。已觉醒标记须清晰可见，缺少标记时请手动确认。当前只对狄仁杰的横屏单挑布局做过实录验证，对手头像只支持识别亚瑟，其他棋子请从图鉴选择。装备、棋手和天赋不能完整自动识别。</p>
+    <p>在棋盘上追踪橙色飘字，用连续帧投票判断数值。普通 H.264 MP4 可回查相邻帧，其他格式可能使用播放器约每秒 15 次的采样。记录的是飘字出现时间，不能由此确定抬手或发射时间。暴击特效、高攻速重叠、多段伤害和画面遮挡都可能造成误读。</p>
+    <p>累计伤害按已配对的击次比较，不把预测值填进实测。右侧统计仅用于核对有效伤害，可能合并或延后刷新。需要更换装备、技能假设或防御公式时，可在 <a href="#lab">03 模拟</a> 调整，并切换理论来源。</p>
+  </details>
+  <details id="manual">
+    <summary>手动验证单个时点 · 使用 03 模拟配置</summary>
     <div class="cmp-readings">
       <div class="cmp-tools">
+        <button type="button" id="anchor" disabled>设为首击</button><span id="syncTime">可直接输入时长</span>
         <label>统计时长 <input type="number" id="when" min="0" step="any"> 秒</label>
         <div><button type="button" id="erase">清空实测</button><button type="button" id="saveRow" disabled>导出 CSV</button></div>
       </div>
@@ -387,7 +502,7 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
       </div>
       <div>偏差为预测减实测，百分比以实测为分母。伤害按扣防后含溢出统计。更改时点会清空实测值。</div>
     </div>
-  </div>
+  </details>
 </section>
 </main>
 <footer class="wrap line"><a href="./index.html#projects">‹　项目目录</a><a href="#unit">回到棋子介绍 ↑</a></footer>
@@ -594,6 +709,16 @@ const Lab = (() => {
   }
   function run(c) {
     const a=stats(ROSTER[0],c.level,c.gear,c),b=stats(c.enemy,c.enemyLevel,c.enemyGear,c.target);
+    // 录像已包含静态加成，攻速换算成相对于同等级基础攻速的加成，供迅捷继续使用。
+    if(c.panel){
+      const p=c.panel;
+      a.atk=p.atk;
+      a.bonus=p.speed/a.as-1;
+      a.hp=p.hp??a.hp;
+      a.maxMana=p.maxMana??a.maxMana;
+      a.mana=Math.min(p.mana??a.mana,a.maxMana);
+      a.ap=p.ap??a.ap;
+    }
     const end=c.duration, active=c.mode!=='off', opening=c.mode==='start',eps=1e-8;
     const coins=c.before*.05+c.after*.1;
     let hp=a.hp,enemyHP=b.hp,mana=a.mana,earned=0,slowEnd=-1,swiftEnd=-1;
@@ -674,10 +799,896 @@ const Lab = (() => {
   return {stats,run};
 })();
 
+// 读取普通 AVC MP4 的显示时间戳。剪辑列表、分片等复杂封装交回浏览器播放器。
+const FrameScan=(()=>{
+  function avc(buffer){
+    const data=new DataView(buffer),u=i=>data.getUint32(i),tag=i=>String.fromCharCode(...new Uint8Array(buffer,i,4));
+    const check=b=>{if(!b)throw Error('unsupported MP4')};
+    function* boxes(i,end){
+      while(i+8<=end){
+        const length=u(i)||end-i;
+        check(length>=8&&i+length<=end);
+        yield {i,end:i+length,type:tag(i+4)};
+        i+=length;
+      }
+    }
+    const children=({i,end},skip=8)=>boxes(i+skip,end);
+    const find=(parent,type,skip)=>Array.from(children(parent,skip)).find(b=>b.type===type);
+    const moov=find({i:0,end:data.byteLength},'moov',0);
+    const track=Array.from(children(moov)).find(t=>t.type==='trak'&&tag(find(find(t,'mdia'),'hdlr').i+16)==='vide');
+    const media=find(track,'mdia'),mdhd=find(media,'mdhd').i,scale=u(mdhd+(data.getUint8(mdhd+8)?28:20));
+    const edits=find(track,'edts'),edit=edits&&find(edits,'elst');
+    if(edit)check(u(edit.i+12)===1&&!data.getUint8(edit.i+8));
+    const stbl=find(find(media,'minf'),'stbl'),box=t=>find(stbl,t);
+    const entry=find(box('stsd'),'avc1',16),cfg=find(entry,'avcC',86);
+    const description=new Uint8Array(buffer,cfg.i+8,cfg.end-cfg.i-8);
+    const codec='avc1.'+Array.from(description.slice(1,4),b=>b.toString(16).padStart(2,'0')).join('');
+    const size=box('stsz').i,same=u(size+12),n=u(size+16);
+    check(scale>0&&n>0&&n<=50000&&entry&&description.length>4);
+    function rows(b,k=1){
+      const count=u(b.i+12);
+      check(count<=n&&b.i+16+count*k*4<=b.end);
+      return Array.from({length:count},(_,j)=>b.i+16+j*k*4);
+    }
+    function expand(b){
+      const a=[];
+      for(const i of rows(b,2)){
+        const count=u(i),val=data.getUint8(b.i+8)===1?data.getInt32(i+4):u(i+4);
+        check(a.length+count<=n);
+        for(let j=0;j<count;j++)a.push(val);
+      }
+      check(a.length===n);
+      return a;
+    }
+    const dt=expand(box('stts')),ct=box('ctts')&&expand(box('ctts'));
+    const keys=box('stss')&&new Set(rows(box('stss')).map(u)),map=rows(box('stsc'),3),chunks=rows(box('stco'));
+    let dts=0,first=Infinity,r=0;
+    const samples=[];
+    chunks.forEach((pos,k)=>{
+      if(r+1<map.length&&k+1===u(map[r+1]))r++;
+      let offset=u(pos);
+      const count=u(map[r]+4);
+      check(count+samples.length<=n&&u(map[r]+8)===1);
+      for(let j=0;j<count;j++){
+        const i=samples.length,length=same||u(size+20+i*4),pts=dts+(ct?ct[i]:0);
+        first=Math.min(pts,first);
+        samples.push({pts,type:!keys||keys.has(i+1)?'key':'delta',data:new Uint8Array(buffer,offset,length)});
+        offset+=length;dts+=dt[i];
+      }
+    });
+    check(samples.length===n&&(!edit||data.getInt32(edit.i+20)===first));
+    for(const s of samples)s.timestamp=Math.round((s.pts-first)*1e6/scale);
+    return {samples,config:{codec,description}};
+  }
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  async function decode(file,signal,onFrame){
+    const {samples,config}=avc(await file.arrayBuffer());
+    signal.throwIfAborted();
+    // 采样帧出现新飘字后，回查相邻的原始视频帧，缩短首帧时间误差。
+    const skipped=[];
+    const release=()=>{for(const f of skipped)f.close();skipped.length=0};
+    let error,prev=-1;
+    const decoder=new VideoDecoder({
+      output(frame){
+        try{
+          const t=frame.timestamp/1e6;
+          if(signal.aborted||error)return;
+          if(t-prev<.049){
+            if(skipped.length===4)skipped.shift().close();
+            skipped.push(frame.clone());
+            return;
+          }
+          const targets=onFrame(frame,t);
+          if(targets?.length)for(const f of skipped)onFrame(f,f.timestamp/1e6,targets);
+          release();
+          prev=t;
+        }catch(e){error=e}
+        finally{frame.close()}
+      },error:e=>error=e
+    });
+    const close=()=>{if(decoder.state!=='closed')decoder.close()};
+    signal.addEventListener('abort',close);
+    try{
+      decoder.configure(config);
+      for(const s of samples){
+        const start=performance.now();
+        while(decoder.decodeQueueSize>=9&&!error){
+          signal.throwIfAborted();
+          if(performance.now()-start>5500)throw Error('decode timeout');
+          await wait(3);
+        }
+        if(error)throw error;
+        decoder.decode(new EncodedVideoChunk(s));
+      }
+      await decoder.flush();
+      if(error)throw error;
+      if(prev<0)throw Error('empty video');
+    }finally{signal.removeEventListener('abort',close);release();close()}
+  }
+  async function seek(url,signal,onFrame){
+    const video=document.createElement('video');
+    video.muted=true;video.playsInline=true;
+    function once(event,start){
+      return new Promise((resolve,reject)=>{
+        const stop=()=>finish(Error('浏览器无法读取视频帧'));
+        const timer=setTimeout(stop,10000);
+        function finish(err){
+          clearTimeout(timer);video[event]=video.onerror=null;
+          signal.removeEventListener('abort',stop);
+          if(err)reject(err);else resolve();
+        }
+        signal.addEventListener('abort',stop,{once:true});
+        video[event]=()=>finish();video.onerror=stop;
+        start();
+      });
+    }
+    try{
+      await once('onloadeddata',()=>{video.src=url;video.load()});
+      if(!Number.isFinite(video.duration))throw Error('无有效时长');
+      onFrame(video,0);
+      for(let i=1;i/15<video.duration;i++){
+        signal.throwIfAborted();
+        await once('onseeked',()=>video.currentTime=i/15);
+        onFrame(video,video.currentTime);
+      }
+    }finally{video.removeAttribute('src');video.load()}
+  }
+  async function scan(file,url,video,signal,reset){
+    const canvas=document.createElement('canvas');
+    const h=900,w=Math.round(video.videoWidth*h/video.videoHeight);
+    if(!(w>=1000&&w<=2600))throw Error('请使用横屏原始录像，保留两侧游戏界面。');
+    canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:false});
+    const reader=method=>{
+      const read=reset(method);
+      return (frame,t,targets)=>{
+        ctx.drawImage(frame,0,0,w,h);
+        return read(ctx.getImageData(0,0,w,h).data,w,h,t,targets);
+      };
+    };
+    if(window.VideoDecoder&&file.size<192*1024**2){
+      try{await decode(file,signal,reader('帧时间戳'));return}
+      catch(e){signal.throwIfAborted();console.info('改用播放器采样',e.message)}
+    }
+    await seek(url,signal,reader('播放器采样'));
+  }
+  return {scan,avc};
+})();
+
+// Local OCR for the left-hand piece panel, in coordinates of a 900 px high frame.
+// Only positive matches are returned. Missing or ambiguous data stays null.
+const readPanel = (() => {
+  // 8×12 masks of individual glyphs. Include both the bold level and the thin HUD font.
+  const masks = {
+    "0": "3c66c2c383838383c3c2663c 3c7e67e3c3c3c3c3e3677e3c 3c7c66c6c3c3c3c3c6667e3c 7ec2c3c38383838383c3c27e 08fe8381818181818181c3fe 7c828383838383838383fe18 7ec2c3c3c3c3c3c3c3c3c27e 18fec381818181818181c3fe 7c828383838383838383fe38",
+    "1": "0307ff070303030303030303 070f3fff0f0f0f0f0f0f0f0f 077fff4f0f0f0f0f0f0f0f07 3fff0f0f0f0f0f0f0f0f0f0f 1f3f87070707070707070707 ffff0f0f0f0f0f0f0f0f0f0f",
+    "2": "3c66c3c303060c183040c0ff 3c7e67e343070e1c7060ffff 7ec3810303061870c0c0ff7e 7ec3810303061870c0c0ff7f",
+    "3": "3c66c3c3061c0603c1c3673c 3c7ee7c3061e0f03c3e77e3c 7e43c1010107070101c1633e 7c428303020606020383423c",
+    "4": "040c1c14246444c6ff040404 0c0c1c3c2c6cccffff0e0c0c",
+    "5": "3f6060407c67030101c3663c 7f7f6060fee70303c3e77e3c ffc08080fee7010101817e18 ffc08080fee701010181fe18 ffc08080fee701018181ff1c ffc08080feef01018181fe18",
+    "6": "3c66c3c09cfec3c3c3c3663c 1c7e67c0fee7e7c3e3677e3c",
+    "7": "ff0302040c08181030303030 ffff060e0c1c183830303030 0cff0206041c181830606040 8eff0606041c181830606040",
+    "8": "3c66c2c2467c66c383c3e63c 3c7ee6c6667ceec3c3e7fe3c",
+    "9": "3c66c3c3c3c37f3903c3663c 3c7ee7c3c3e7677f03e67e3c 7c42c383c3c37f030303027c 7c42c3c3c3c37f030303027c",
+    "/": "0306060c081810302060c0c0 03060e0c1c181830707060c0 0707041c1c1818202020c0c0 0707041c1c1818202020e0c0",
+  };
+  function bits(hex) {
+    return Uint8Array.from([...hex].flatMap(c => Array.from(parseInt(c, 16).toString(2).padStart(4, '0'), Number)));
+  }
+  const digits = Object.entries(masks).map(([key, rows]) => [key, rows.split(' ').map(bits)]);
+  const nameMask = bits('000c000000006c240c0000403c200dfe1fff3a2219fe0fff7b26180001f059ad380003f819fc3800064c387078001c4778701800384368701800000008d8180008000d8c180009361f0e1bff19337f0618001113000000000000');
+  const awakeMask = bits('02000000060fff7006031e30070208200f0308600b0118401b811c401f8194c1308084812080820360c08207d980000f');
+  // 10×10 quantized green-channel signature of the 寒霜侵袭 icon.
+  const frostMask = Uint8Array.from('311224882112245a84611348c878622489698642342239475224579568422446576632131314542223233342112222222113', x => parseInt(x, 16));
+
+  // Locate the green health bar. Its right edge changes with HP and text length.
+  function anchor(rgba, w, h) {
+    const scale = h / 900;
+    const start = Math.round(112 * scale), end = Math.min(w, Math.round(484 * scale));
+    let left, top, height = 0;
+    for (let y = Math.round(478 * scale); y < 628 * scale; y++) {
+      let length = 0, longest = 0, x0;
+      for (let x = start, i = 4 * (y * w + start); x < end; x++, i += 4) {
+        const g = rgba[i + 1];
+        length = g > 115 && g < 196 && g - rgba[i] > 45 && g - rgba[i + 2] > 19 ? length + 1 : 0;
+        if (length > longest) {
+          longest = length;
+          x0 = x - length + 1;
+        }
+      }
+      if (longest < 12 * scale || x0 > 315 * scale) {
+        height = 0;
+        continue;
+      }
+      if (!height || Math.abs(left - x0) > 1) {
+        left = x0;
+        top = y;
+        height = 0;
+      }
+      if (++height >= 9 * scale) return [left, top];
+    }
+    return null;
+  }
+
+  function recognize(mask, stride, left, top, width, height) {
+    const raster = new Uint8Array(96);
+    const aspect = width / height;
+    for (let y = 0, k = 0; y < 12; y++) {
+      for (let x = 0; x < 8; x++, k++) {
+        let count = 0;
+        for (let j = y * 3; j < y * 3 + 3; j++) {
+          const row = (top + Math.floor((j + .5) * height / 36)) * stride + left;
+          for (let i = x * 3; i < x * 3 + 3; i++) count += mask[row + Math.floor((i + .5) * width / 24)];
+        }
+        raster[k] = count >= 5;
+      }
+    }
+    let value = '', best = Infinity, next = Infinity;
+    for (const [digit, shapes] of digits) {
+      if ((digit === '1' || digit === '/') ? aspect > .55 : aspect < .39) continue;
+      let difference = 96;
+      for (const shape of shapes) {
+        let bad = 0;
+        for (let i = 0; i < 96; i++) bad += shape[i] ^ raster[i];
+        difference = Math.min(difference, bad);
+      }
+      if (difference < best) {
+        next = best;
+        best = difference;
+        value = digit;
+      } else next = Math.min(next, difference);
+    }
+    return best <= 27 && next - best >= 2 ? value : null;
+  }
+
+  function segment(mask, width, height, bold) {
+    let value = '', start = -1, minY, maxY;
+    for (let x = 0; x <= width; x++) {
+      let active = false;
+      for (let y = 0; x < width && y < height; y++) {
+        if (!mask[y * width + x]) continue;
+        if (start < 0) {
+          start = x;
+          minY = maxY = y;
+        }
+        active = true;
+        minY = Math.min(y, minY);
+        maxY = Math.max(y, maxY);
+      }
+      if (active || start < 0) continue;
+      const w = x - start, h = maxY - minY + 1;
+      if (h <= 4 && w <= 4 && minY >= 13 && w * h >= 2) value += '.';
+      else if (w > 1 || h > 3) {
+        if (h < (bold ? 15 : 10) || h > (bold ? 23 : 18) || w > (bold ? 18 : 13)) return null;
+        const digit = recognize(mask, width, start, minY, w, h);
+        if (!digit) return null;
+        value += digit;
+      }
+      start = -1;
+    }
+    return value;
+  }
+
+  function read(rgba, w, h) {
+    const origin = anchor(rgba, w, h);
+    if (!origin) return null;
+    const scale = h / 900;
+    const index = (x, y) => 4 * ((origin[1] + Math.round((y - 548) * scale)) * w + origin[0] + Math.round((x - 197) * scale));
+    const white = i => Math.min(rgba[i], rgba[i + 1], rgba[i + 2]);
+    function number(x0, y0, width, height, pattern, bold = false) {
+      const gray = new Uint8Array(width * height);
+      for (let y = 0, i = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) gray[i++] = white(index(x0 + x, y0 + y));
+      }
+      const votes = new Map();
+      for (const cutoff of [148, 136, 159, 170, 124, 116, 129]) {
+        const value = segment(gray.map(t => t > cutoff), width, height, bold);
+        if (value && pattern.test(value)) votes.set(value, (votes.get(value) || 0) + 1);
+      }
+      const [first, second] = [...votes].sort((a, b) => b[1] - a[1]);
+      return first && first[1] >= 2 && first[1] > (second?.[1] || 0) ? first[0] : null;
+    }
+    function pair(y) {
+      const text = number(340, y, 134, 17, /^\d{1,5}\/\d{1,5}$/);
+      if (text) {
+        const [current, max] = text.split('/').map(Number);
+        if (current <= max) return [current, max];
+      }
+      return [null, null];
+    }
+    const [hp, maxHp] = pair(547);
+    const [mana, maxMana] = pair(565);
+    if (hp === null && mana === null) return null;
+    const level = Number(number(151, 549, 44, 32, /^[1-9]\d{0,2}$/, true)) || null;
+    const stat = x => number(x, 601, 50, 24, /^\d{1,4}$/);
+    const attack = stat(276), magic = stat(356);
+    const atk = attack === null ? null : Number(attack);
+    const ap = magic === null ? null : Number(magic);
+    const speed = Number(number(435, 601, 51, 24, /^\d{1,2}\.\d{1,2}$/)) || null;
+    const count = [level, hp, mana, atk, ap, speed].filter(v => v !== null).length;
+    if (count < 3) return null;
+
+    // Match the piece name and the AWAKENED lettering independently. The card
+    // tilts slightly as it animates, while the stats underneath stay fixed.
+    function match(x0, y0, width, mask, foreground, dx, dy) {
+      const height = mask.length / width;
+      const stride = width * 2 + dx * 2;
+      const plane = new Uint8Array(stride * (height * 2 + dy * 2));
+      for (let k = 0; k < plane.length; k++) {
+        const i = index(x0 - dx + k % stride, y0 - dy + Math.floor(k / stride));
+        plane[k] = foreground(i);
+      }
+      let best = 0;
+      for (let y = 0; y <= 2 * dy; y++) {
+        for (let x = 0; x <= 2 * dx; x++) {
+          let overlap = 0, sum = 0;
+          for (let v = 0, k = 0; v < height; v++) {
+            for (let u = 0, p = (y + 2 * v) * stride + x; u < width; u++, k++, p += 2) {
+              const on = Number(plane[p] + plane[p + 1] + plane[p + stride] + plane[p + stride + 1] >= 2);
+              overlap += mask[k] & on;
+              sum += mask[k] + on;
+            }
+          }
+          best = Math.max(best, 2 * overlap / sum);
+        }
+      }
+      return best;
+    }
+    function frostAt(cx) {
+      let blue = 0, diff = 0;
+      for (let k = 0; k < frostMask.length; k++) {
+        let green = 0;
+        const x = cx - 20 + 4 * (k % 10), y = 677 + 4 * Math.floor(k / 10);
+        for (let dy = 0; dy < 4; dy++) {
+          for (let dx = 0; dx < 4; dx++) {
+            const i = index(x + dx, y + dy);
+            green += rgba[i + 1];
+            if (rgba[i + 2] - rgba[i] > 48) blue++;
+          }
+        }
+        diff += Math.abs(green / 256 - .5 - frostMask[k]);
+      }
+      return blue > 500 && diff < 100;
+    }
+    const character = match(285, 292, 48, nameMask, i => white(i) > 157, 14, 6) > .78 ? '狄仁杰' : null;
+    let gold = 0;
+    for (let y = 40; y < 90; y += 2) {
+      for (let x = 225; x < 300; x += 2) {
+        const i = index(x, y);
+        if (rgba[i] > 180 && rgba[i + 1] > 156 && rgba[i] - rgba[i + 2] > 36) gold++;
+      }
+    }
+    const awake = gold > 550 && match(234, 46, 32, awakeMask, i => rgba[i + 1] < 210, 8, 6) > .65 ? true : null;
+    const frost = [282, 358, 435].some(frostAt) ? true : null;
+    // Field coverage only. No validated reference for an unawakened card.
+    const score = (count + Number(!!character) + Number(awake !== null)) / 8;
+    return {score, level, awake, hp, maxHp, mana, maxMana, atk, ap, speed, character, frost};
+  }
+  return read;
+})();
+
+// 仅识别横屏 1 对 1 的「战斗统计」。按 900 px 高度对齐，输入为 RGBA。
+// 记录面板累计有效伤害，无法由此拆分同帧多段伤害或恢复溢出值。
+const readScore = (() => {
+  // 低分辨率字形特征，依次为 0 到 9，每个 6 × 9，按行排列。
+  const unpack = s => Array.from(s, c => parseInt(c, 16))
+  const glyphs = [
+    '6bddb3d7227cd2002ed2002ed2002ed2002ed2002ed4004d7dbbd7',
+    '036aca9dbbfe2102ee0002ee0002fe0002ee0002ee0002ee0002ed',
+    '6bcca3e5128cb1004d00008b001ab205d8109b4000e40000fcbbb9',
+    '5bdda3c7128ba2004d00005c005ce600028b82004dd5005c6dbbd6',
+    '0007b1003de100a5c105b0c11c30d17900d1ea77e86667e80000c1',
+    'bddddbd62222e40000ea9983c9448d00002d62002ce5002d7dbbda',
+    '5bccc4c72110d20000e74420ebaad7d2004dd2003dd4004d7dbbd6',
+    'adddcc22227e0000a90003c4000aa0002e40008b1002d50007c000',
+    '5bcca2e5228bd1003cd2004badbbe5d4127ad1003dd2004cacbbc6',
+    '5cdda2e622aad1005cd1005cd8449c39aadc00005c00007b8bbcd5'
+  ].map(unpack)
+  // 头像只用 6 × 6 个网格的平均色，辨认不到就保留未知。
+  const direnjie = unpack('7893333343223223237ab867a88534322323578a89766645533444345aabb9a86754445547968ca8986753455748e237a9a645534324')
+  const arthur = unpack('987764753963c84974887432642853b74753433544743743c96753432221633954d96532321311522743954422311431531743642963')
+  // 标题文字的亮点和暗点，用来跟随面板滑入和安全区偏移。
+  const light = [101,69,175,62,146,63,100,61,139,66,150,56,125,68,140,62,166,71,165,63,154,63,91,64,89,72,95,71,165,67,165,56,91,58,106,73,105,60,119,57,117,63,100,65,175,58,99,56]
+  const dark = [114,75,88,77,129,53,134,75,129,61,100,75,119,75,85,70,129,74,85,62,132,57,137,54,115,52,140,75,93,76,109,57,110,53,109,75,108,66,122,62,159,57,124,77,113,65,87,58]
+
+  function similarity(a, b) {
+    let xx = 0, yy = 0, xy = 0, sx = 0, sy = 0
+    for (let i = 0; i < a.length; i++) {
+      const x = a[i], y = b[i]
+      sx += x
+      sy += y
+      xx += x * x
+      yy += y * y
+      xy += x * y
+    }
+    const n = a.length
+    const norm = (xx - sx * sx / n) * (yy - sy * sy / n)
+    return norm > 0 ? (xy - sx * sy / n) / Math.sqrt(norm) : 0
+  }
+
+  // 按像素覆盖面积归一到 6 × 9，降低重采样和亚像素偏移的影响。
+  function recognizeGlyph(samples, width, height, narrow, shade) {
+    const cells = new Array(54).fill(0)
+    for (let x=0; x<width; x++) {
+      for (let y=0; y<height; y++) {
+        const ink = shade(x,y)
+        if (!ink) continue
+        const u=x*6, v=y*9
+        for (let i=Math.floor(u/width); i*width<u+6; i++) {
+          const dx = Math.min(u+6,(i+1)*width)-Math.max(u,i*width)
+          for (let j=Math.floor(v/height); j*height<v+9; j++) {
+            const dy = Math.min(v+9,(j+1)*height)-Math.max(v,j*height)
+            cells[j*6+i] += ink*dx*dy
+          }
+        }
+      }
+    }
+    const ranks=samples.map((g,k) => (k===1) === (width<narrow) ? similarity(cells,g) : -1)
+    const score=Math.max(...ranks)
+    const digit=ranks.indexOf(score)
+    if (score<.68 || ranks.some((r,k) => k!==digit && score-r<.055)) return null
+    return {digit,score}
+  }
+
+  // 血条上的等级字号较小，另用粗体字形。定位红血条及其黑框，
+  // 多个敌方血条、缺字或轮廓不够清晰时不推测等级。
+  const levels = [
+    '09ee806faaf6cf11fbed00defd00deed00eecf11fb7faaf608ee80',
+    '135ccc89bdef3338cf0007bf0006bf0007bf0006bf0006bf00037a',
+    '08efb26fb9fb8c10ce0001eb001bf301bf500bf4007febbbdffffe',
+    '1aee808f9bf55703f7005dd2009ec30001ec9a00dd8f9af919ee90',
+    '000ae0005fe001dfe008d9e03f49e0bd4be4effffe333ae30009e0',
+    '0efff82fdbb65f40007fdfa1af9af90100deab00dd9faaf81aee90',
+    '07efa15fb9f7be1063ed9c70efdcf7ee10dcce10cd6fb9f808ee91',
+    'fffffdbcccfb0009e1003f6000ad0002f80006f30009f1000be000',
+    '1bfe909f79f7bd01f95fabe33eded3dd01ebfb00ddbf78f91aeea1',
+    '1aee80af9bf6eb01fcec01fe8fcdff08c9de4601fb9f9bf51bfd70'
+  ].map(unpack)
+
+  function boardLevel(rgba,w,h) {
+    const s = h/900
+    const px = (x,y) => 4*(Math.round(y*s)*w+Math.round(x*s))
+    const red = p => rgba[p]>85 && rgba[p+1]<85 && rgba[p+2]<95 && rgba[p]>1.75*rgba[p+1]
+    function levelAt(cx,y) {
+      const tone = (x,j) => {
+        const i = px(cx+x,y+j)
+        return Math.min(rgba[i],rgba[i+1],rgba[i+2])
+      }
+      const lit = x => {
+        for (let j=-15; j<=-5; j++) if (tone(x,j)>153) return true
+        return false
+      }
+      let str='', first, last
+      for (let x=-17; x<=17; x++) {
+        if (!lit(x)) continue
+        const a=x
+        while (x<=17 && lit(x)) x++
+        const width=x-a
+        if (width < 3 || width>11) return null
+        first ??= a
+        last=x-1
+        const glyph = recognizeGlyph(levels,width,11,7,(i,j) => Math.max(0,tone(a+i,j-15)-90))
+        if (!glyph) return null
+        str+=glyph.digit
+      }
+      return str && !str.startsWith('0') && Math.abs(first+last)<=4 && str.length<=3 ? Number(str) : null
+    }
+    const width = w/s
+    let found=null
+    for (let y=125; y<736; y++) {
+      const base=px(0,y), fill=px(0,y+3), mid=px(0,y+5), end=px(0,y+10)
+      for (let x=Math.round(width*.16); x<width*.84; x+=8) {
+        const dx=4*Math.round(x*s)
+        if (rgba[base+dx]>55 || !red(fill+dx) || !red(mid+dx) || rgba[end+dx]>52) continue
+        let left = x
+        while (left>x-14 && red(px(left-1,y+3))) left--
+        if (left < x-12) continue
+        if ([5,22,61,81].some(a => rgba[px(left+a,y)]>60 || rgba[px(left+a,y+10)]>60)) continue
+        if (rgba[px(left-2,y+5)]>65 || rgba[px(left+89,y+5)]>65) continue
+        const cx=left+44
+        if (found && (Math.abs(found.cx-cx)>5 || y-found.y>3)) return null
+        if (!found || !found.level) found={cx,y,level:levelAt(cx,y)}
+        x+=86
+      }
+    }
+    return found?.level ?? null
+  }
+
+  return (rgba, w, h) => {
+    if (!rgba || rgba.length < w * h * 4 || h < 360 || w < h) return null
+    const scale = h / 900
+    const at = (x,y) => 4 * (Math.round((150+y)*scale) * w + w + Math.round((x-340)*scale))
+    const white = i => Math.min(rgba[i], rgba[i+1], rgba[i+2])
+    const offsets = a => {
+      const v = []
+      for (let i=0; i<a.length; i+=2) v.push(at(a[i],a[i+1]))
+      return v
+    }
+    const on = offsets(light), off = offsets(dark)
+    let contrast = 62, delta = null
+    for (let y=-Math.round(46*scale); y<=46*scale; y++) {
+      for (let x=-Math.round(115*scale); x<=115*scale; x++) {
+        const d = 4*(y*w+x)
+        if (white(on[0]+d)<115 || white(on[1]+d)<115 || white(on[2]+d)<115) continue
+        let sum = 0
+        for (let k=0; k<on.length; k++) sum += white(on[k]+d) - white(off[k]+d)
+        if (sum > contrast * on.length) {
+          contrast = sum/on.length
+          delta = d
+        }
+      }
+    }
+    if (delta === null) return null
+
+    function portrait(row) {
+      const cells = []
+      for (let y=105+row; y<141+row; y+=6) {
+        for (let x=163; x<199; x+=6) {
+          let r=0, g=0, b=0
+          for (let i=0; i<6; i++) {
+            for (let j=0; j<6; j++) {
+              const p = at(x+j,y+i)+delta
+              r += rgba[p]
+              g += rgba[p+1]
+              b += rgba[p+2]
+            }
+          }
+          cells.push(r,g,b)
+        }
+      }
+      return cells
+    }
+    const icons = [portrait(0),portrait(50)]
+    const match = icons.map(c => similarity(c,direnjie))
+    const self = match[0] > match[1] ? 0 : 1
+    if (match[self] < .77 || match[1-self] > .77) return null
+    // 检查当前行是我方绿色条还是敌方橙色条，不能单凭上下顺序归属伤害。
+    function teamColor(index) {
+      let red=0, green=0
+      for (let x=150; x<=154; x++) {
+        for (let y=133; y<=135; y++) {
+          const p=at(x,y+index*50)+delta
+          red+=rgba[p]
+          green+=rgba[p+1]
+        }
+      }
+      if (green-red>15*18 && green>15*100) return 'ally'
+      if (red-green>15*15 && red>15*120) return 'enemy'
+      return null
+    }
+    if (teamColor(self)!=='ally') return null
+    const visibleEnemy=teamColor(1-self)==='enemy'
+    const enemyId=visibleEnemy && similarity(icons[1-self],arthur)>.78 ? '1661' : null
+
+    function readRow(row) {
+      const gray = (x,y) => white(at(x,111+row+y)+delta)
+      let peak = 0
+      for (let y=0; y<18; y++) {
+        for (let x=144; x<156; x++) peak = Math.max(peak, gray(x,y))
+      }
+      if (peak < 130) return null
+      const bright = peak*.59
+      function ink(x) {
+        for (let y=0; y<18; y++) if (gray(x,y)>bright) return true
+        return false
+      }
+      let x=156, value='', score=1
+      while (x>=40) {
+        const from = x
+        while (x>=40 && !ink(x)) x--
+        if (from-x > 6 || x < 40) break
+        const end = x
+        while (x>=40 && ink(x)) x--
+        const width = end-x
+        // 淡入阶段半透明背景偶尔漏出零碎亮点。完整数字至少跨过半行。
+        if (width<4 && value) {
+          let litRows=0
+          for (let y=0; y<18; y++) {
+            for (let j=x+1; j<=end; j++) {
+              if (gray(j,y)>bright) { litRows++; break }
+            }
+          }
+          if (litRows<8) break
+        }
+        if (width<4 || width>14) return null
+        const glyph=recognizeGlyph(glyphs,width,18,8,(j,y) =>
+          Math.min(1,Math.max(0,(gray(x+1+j,y)/peak-.26)/.62)))
+        if (!glyph) return null
+        score = Math.min(score,glyph.score)
+        value = glyph.digit + value
+      }
+      return value && (value.length===1 || !value.startsWith('0')) ? {value:Number(value),score} : null
+    }
+    const mine = readRow(self*50)
+    if (!mine) return null
+    const other = visibleEnemy ? readRow((1-self)*50) : null
+    const score = Math.min(match[self], mine.score, other?.score ?? 1)
+    return {total:mine.value, opponent:other?.value ?? null, score, enemyId, enemyLevel: boardLevel(rgba,w,h)}
+  }
+})()
+
+// 橙色伤害飘字。输入为等比缩放到高 900 的整帧 RGBA，坐标仍在该帧内。
+// 只读当前帧，不依赖模拟器、伤害表或时间。跨帧确认与去重由调用方处理。
+const readHits = (() => {
+  // 0–9 各一张 10×12 灰度字模。0、3、4 参考实录字形，其余为同风格手绘。
+  // 用归一化相关系数匹配，减小字体发光和渐隐带来的亮度差异。
+  const templates = [
+    '0002687520 0037989963 0288324785 1595001596 2782001596 4871002596 7950002685 8950012874 7951026962 5984238830 2798888510 0278872000',
+    '0000026998 0001589998 0259999996 6999889994 8851369991 2000279980 0000499950 0000699920 0002899800 0004999600 0006999300 0006998000',
+    '0025788741 0289999996 0597223799 0211001798 0000037984 0001589851 0027997100 0589841000 2896200000 6974222220 8999999970 7888888860',
+    '0013577742 0158877887 0265212598 0011001487 0000124773 0001688830 0001468851 0000014873 1110002783 5752125861 5887788720 1367763100',
+    '0011114664 0011148886 0011488885 0013786784 0026843783 0167412872 1485103861 4896336973 7998889986 4555679974 0001138830 0000026610',
+    '0006888888 0008999998 0029832221 0049700000 0079888630 0199988983 0355101796 0100000797 2310001885 7950026971 6988899710 1378873000',
+    '0000368873 0005899998 0059811374 0289300000 0598578730 0999899984 2982003985 6980001886 7980002994 5982027971 2989899710 0278873000',
+    '0288888888 0499999997 0422223982 0000018960 0000079800 0000499200 0002897000 0007981000 0029940000 0069810000 0199700000 0389500000',
+    '0002688742 0038999997 0188402598 0188201797 0079715852 0058999840 0398779983 1984001986 6990001885 6983025982 3989899810 0378873000',
+    '0002687530 0038999984 0298313697 0697001598 0995001997 0798236995 0289998993 0027765980 0000018940 6850059810 5999998100 1478751000'
+  ].map(line => {
+    const t = [...line.replaceAll(' ', '')].map(Number);
+    const mean = t.reduce((a, b) => a + b) / t.length;
+    const norm = Math.sqrt(t.reduce((a, b) => a + (b - mean) ** 2, 0));
+    return t.map(v => (v - mean) / norm);
+  });
+  const patch = new Float32Array(120);
+  let mask = new Uint8Array(0), stack = new Int32Array(0);
+
+  function classify(rgba, stride, box) {
+    const {x, y, w, h} = box;
+    function ink(i) {
+      const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+      return r - g > 23 && g - b > 8 ? Math.min(111, Math.max(0, r - 81)) : 0;
+    }
+    let sum = 0, sum2 = 0;
+    for (let j = 0; j < 12; j++) {
+      const v = (j + .5) * h / 12 - .5;
+      const row = Math.floor(v), dy = v - row;
+      for (let k = 0; k < 10; k++) {
+        const u = (k + .5) * w / 10 - .5;
+        const col = Math.floor(u), dx = u - col;
+        const a = ((y + row) * stride + x + col) * 4, b = a + stride * 4;
+        const s = (ink(a) * (1 - dx) + ink(a + 4) * dx) * (1 - dy)
+                + (ink(b) * (1 - dx) + ink(b + 4) * dx) * dy;
+        patch[j * 10 + k] = s;
+        sum += s;
+        sum2 += s * s;
+      }
+    }
+    const norm = Math.sqrt(Math.max(1, sum2 - sum * sum / patch.length));
+    let score = 0, second = 0, digit = null;
+    for (let i = 0; i < templates.length; i++) {
+      if (i === 1 ? w > h * .79 : w < h * .52) continue;
+      let dot = 0;
+      for (let j = 0; j < patch.length; j++) dot += patch[j] * templates[i][j];
+      const c = dot / norm;
+      if (c > score) { second = score; score = c; digit = i; }
+      else if (c > second) second = c;
+    }
+    return {score, digit, margin: score - second};
+  }
+
+  // 数字并排时，个别字会先淡出或与技能特效相连。若相邻字位仍有较多
+  // 带描边的橙色笔画，就把此次读数留给相邻帧确认，避免只读到几位。
+  function clipped(rgba, stride, box, side) {
+    const width = Math.round(box.h * .85);
+    const x = side < 0 ? box.x - width - 1 : box.x + box.w + 1;
+    let count = 0;
+    for (let j = box.y; j < box.y + box.h; j++) {
+      for (let i = (j * stride + x) * 4, end = i + width * 4; i < end; i += 4) {
+        const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+        if (r >= 110 && r - g > 34 && g - b > 12 && b < 124 &&
+            (rgba[i - 8] < 107 || rgba[i + 8] < 107)) count++;
+      }
+    }
+    return count > width * box.h * .14;
+  }
+
+  return (rgba, w, h) => {
+    if (mask.length !== w * h) {
+      mask = new Uint8Array(w * h);
+      stack = new Int32Array(w * h);
+    }
+    mask.fill(0);
+    // 跳过固定边栏。仅每隔两像素寻找两侧都有深色描边的亮橙色笔画。
+    // 确定种子点后，在原分辨率按较宽的颜色范围做八连通分割。
+    const left = Math.round(.09 * w), right = Math.round(.89 * w);
+    const top = Math.round(.1 * h), bottom = Math.round(.88 * h);
+    const boxes = [], around = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1];
+    for (let sy = top; sy < bottom; sy += 2) {
+      for (let start = sy * w + left, end = sy * w + right; start < end; start += 2) {
+        const i = start * 4;
+        if (rgba[i] < 149 || rgba[i] - rgba[i + 1] < 45 || rgba[i + 1] - rgba[i + 2] < 15 ||
+            rgba[i + 1] < 43 || rgba[i + 1] >= 181 || rgba[i + 2] >= 124 || mask[start]) continue;
+        if (rgba[i - 4] >= 113 && rgba[i - 8] >= 113 && rgba[i - 12] >= 113) continue;
+        if (rgba[i + 4] >= 113 && rgba[i + 8] >= 113 && rgba[i + 12] >= 113) continue;
+        let x0 = w, x1 = 0, y0 = h, y1 = 0, count = 1, bright = 0, rim = 0, dark = 0;
+        stack[0] = start;
+        mask[start] = 1;
+        for (let j = 0; j < count; j++) {
+          const p = stack[j], y = Math.floor(p / w), x = p - y * w;
+          x0 = Math.min(x0, x);
+          x1 = Math.max(x1, x);
+          y0 = Math.min(y0, y);
+          y1 = Math.max(y1, y);
+          if (rgba[p * 4] >= 150) bright++;
+          for (let k = 0; k < 8; k++) {
+            const n = p + around[k];
+            if (mask[n]) continue;
+            const r = rgba[n * 4], g = rgba[n * 4 + 1], b = rgba[n * 4 + 2];
+            if (r >= 117 && r - g > 32 && g - b > 12 && r - b > 57 && g >= 43 && g < 181 && b < 124) {
+              stack[count++] = n;
+              mask[n] = 1;
+            } else if (k === 1 || k === 3 || k === 4 || k === 6) {
+              rim++;
+              if (r < 103) dark++;
+            }
+          }
+        }
+        const bh = y1 - y0 + 1, bw = x1 - x0 + 1, fill = count / (bw * bh);
+        if (bh < 8 || bh > 26 || bw < .30 * bh || bw > 1.14 * bh ||
+          fill < .22 || fill > .9 || bright < .32 * count || dark < .185 * rim) continue;
+        const box = {x: x0, y: y0, w: bw, h: bh, faint: dark < .4 * rim};
+        boxes.push({...box, ...classify(rgba, w, box)});
+      }
+    }
+
+    const result = [];
+    boxes.sort((a, b) => a.x - b.x);
+    for (const first of boxes) {
+      if (first.used || first.score < .34) continue;
+      const group = [first];
+      let last = first;
+      for (const b of boxes) {
+        if (b.used || b.x < last.x + last.w - .25 * last.h || b.score < .34) continue;
+        const gap = b.x - last.x - last.w;
+        if (gap > first.h * .53) break;
+        if (Math.abs(b.h - first.h) <= first.h * .26 &&
+            Math.abs(b.y + b.h / 2 - first.y - first.h / 2) <= first.h * .18) {
+          b.used = true;
+          group.push(b);
+          last = b;
+        }
+      }
+      let score = Math.min(1, ...group.map(b => b.score));
+      const margin = Math.min(...group.map(b => b.margin));
+      // 特效遮挡或转码会冲淡黑边。孤立的浅色笔画只用于向前定位，不参与投票。
+      const hint=group.length===1&&first.faint;
+      if (hint&&first.h<12)continue;
+      if (group.length>1&&group.some(b=>b.faint)&&
+          (score<.54||!group.some(b=>b.score>.71)))continue;
+      if (score < (group.length === 1 ? .74 : .45)) continue;
+      if (clipped(rgba, w, first, -1) || clipped(rgba, w, last, 1)) score *= .55;
+      const value = !hint && score >= .59 && margin > .025 ? group.reduce((s, b) => s * 10 + b.digit, 0) : null;
+      result.push({x: (first.x + last.x + last.w) / 2, y: first.y + first.h / 2, value, score, hint});
+    }
+    return result;
+  };
+})();
+
+// 识别只使用画面，不让预测值介入字形投票或补读。
+const Measures=(()=>{
+  function vote(frames,key){
+    const votes=new Map();
+    for(const f of frames){
+      const value=f[key];
+      if(value==null)continue;
+      const a=votes.get(value)||{value,count:0,weight:0};
+      a.count++;a.weight+=(f.score??1)**2;
+      votes.set(value,a);
+    }
+    return [...votes.values()].sort((a,b)=>b.weight-a.weight);
+  }
+  function track(points){
+    const tracks=[];
+    for(const p of points){
+      let best=null,cost=Infinity;
+      for(let j=tracks.length-1;j>=0;j--){
+        const seq=tracks[j],last=seq.at(-1),dt=p.t-last.t;
+        if(p.t-seq[0].t>.56)break;
+        if(dt<=0||dt>.16)continue;
+        const d=Math.hypot(p.x-last.x,p.y-last.y);
+        if(d<=10+dt*225&&d<cost){best=seq;cost=d}
+      }
+      if(best)best.push(p);else tracks.push([p]);
+    }
+    return tracks.filter(s=>s.filter(f=>!f.hint).length>=2).map(s=>{
+      const [a,b]=vote(s,'value');
+      const reliable=a&&a.count>=2&&(!b||a.weight>b.weight*1.4);
+      return {t:s[0].t,value:reliable?a.value:null,frames:s.length,uncertain:!reliable||a.count<Math.min(3,s.length)||a.count<s.length*.45};
+    });
+  }
+  function stable(scores,key){
+    const groups=[];
+    for(const f of scores){
+      const value=f[key];
+      if(value==null)continue;
+      const last=groups.at(-1);
+      if(last&&last.value===value&&f.t-last.end<.4){last.count++;last.end=f.t}
+      else groups.push({t:f.t,end:f.t,value,count:1});
+    }
+    const steps=[];
+    for(const g of groups){
+      if(g.count<2||g.value<=(steps.at(-1)?.value??0))continue;
+      steps.push(g);
+    }
+    return steps;
+  }
+  function match(hits,steps){
+    // 统计可能延迟或合并多击。只在时间窗内唯一匹配且没有缺口时拆分有效值。
+    for(const h of hits){delete h.effective;delete h.update}
+    // 在压缩录像上，统计跳变有时恰好落在下一条飘字之前。总数与逐条时间都吻合时按序分配。
+    if(hits.length===steps.length&&hits.every((h,i)=>steps[i].t>=h.t-.14&&steps[i].t<h.t+.75)){
+      hits.forEach((h,i)=>{
+        h.effective=steps[i].value-(steps[i-1]?.value??0);
+        h.update=steps[i].t;
+      });
+      return;
+    }
+    let prev=0,idx=0;
+    for(const s of steps){
+      const start=idx;
+      while(idx<hits.length&&hits[idx].t<=s.t+.07)idx++;
+      if(idx===start+1&&s.t-hits[start].t<.75){
+        hits[start].effective=s.value-prev;
+        hits[start].update=s.t;
+      }
+      prev=s.value;
+    }
+  }
+  const fields=['level','awake','atk','speed','hp','maxHp','mana','maxMana','ap','character','frost'];
+  function summary(panels,points,scores){
+    const hits=track(points),steps=stable(scores,'total'),other=stable(scores,'opponent');
+    const before=panels.filter(p=>!hits.length||p.t<hits[0].t);
+    // 优先取最后一次开战前展开的详情。跳过构图切换帧。
+    const named=before.filter(p=>p.character==='狄仁杰');
+    const possible=named.length?named:before;
+    let start=possible.length-1;
+    while(start>0&&possible[start].t-possible[start-1].t<.55&&possible.at(-1).t-possible[start-1].t<=2.5)start--;
+    const segment=possible.slice(start);
+    const panel=Object.fromEntries(fields.map(k=>{
+      const [a,b]=vote(segment,k);
+      return [k,a&&(!b||a.weight>1.3*b.weight)?a.value:null];
+    }));
+    const best=segment.sort((a,b)=>fields.filter(k=>panel[k]!=null&&b[k]===panel[k]).length-fields.filter(k=>panel[k]!=null&&a[k]===panel[k]).length||b.score-a.score)[0];
+    panel.t=best?.t;
+    const enemy=vote(scores,'enemyId')[0],level=vote(scores,'enemyLevel')[0];
+    const confirmed=level?.count>=3&&level.count>=.7*scores.filter(s=>s.enemyLevel!=null).length;
+    return {panel,hits,enemyId:enemy?.count>=2?enemy.value:null,enemyLevel:confirmed?level.value:null,
+      effective:steps.at(-1)?.value,opponent:other.at(-1)?.value,steps};
+  }
+  function create(){
+    const panels=[],points=[],scores=[];
+    let previous=-1,lastHits=[];
+    return {
+      read(data,w,h,t,targets){
+        const detections=readHits(data,w,h);
+        if(targets){
+          for(const d of detections){
+            if(targets.some(a=>Math.hypot(a.x-d.x,a.y-d.y)<23))points.push({...d,t});
+          }
+          return;
+        }
+        if(t-previous>=.18){
+          previous=t;
+          const p=readPanel(data,w,h);
+          if(p)panels.push({...p,t});
+        }
+        const score=readScore(data,w,h);
+        if(score)scores.push({...score,t});
+        const starts=detections.filter(d=>!lastHits.some(a=>Math.hypot(a.x-d.x,a.y-d.y)<26));
+        for(const hit of detections)points.push({...hit,t});
+        lastHits=detections.filter(h=>!h.hint);
+        return starts;
+      },
+      finish:()=>summary(panels,points.sort((a,b)=>a.t-b.t),scores)
+    };
+  }
+  return {create,summary,track,stable,match,fields};
+})();
+
 ;(()=>{
-  const q=s=>document.querySelector('#verify '+s), v=q('video'), file=q('#clip'), pick=q('#pick'), tools=q('.cmp-tools'), time=q('#when');
-  const inputs=[q('#vSum'),q('#vHits')], predicted=document.querySelectorAll('#verify strong'), errors=document.querySelectorAll('#verify output');
-  let model,src='',zero=null,follow=false,row;
+  const q=s=>document.querySelector('#verify '+s), v=q('video'), file=q('#clip'), pick=q('#pick'), time=q('#when');
+  const inputs=[q('#vSum'),q('#vHits')], predicted=document.querySelectorAll('#manual strong'), errors=document.querySelectorAll('#manual output');
+  let model,zero=null,follow=false,row;
   const save=q('#saveRow');
   const fmt=x=>String(+x.toFixed(2)), signed=x=>(x>=.005?'+':'')+fmt(x);
   const clear=()=>inputs.forEach(i=>i.value='');
@@ -703,11 +1714,7 @@ const Lab = (() => {
   }
   save.onclick=()=>{
     const head='模拟总秒数,统计时长,含右端点,预测伤害,实测伤害,伤害差,伤害差%,预测次数,实测次数,次数差,次数差%';
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob(['\ufeff'+head+'\r\n'+row.join(',')],{type:'text/csv;charset=utf-8'}));
-    a.download='狄仁杰-实战对照.csv';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+    download('狄仁杰-实战对照.csv',head+'\r\n'+row.join(','));
   };
   function sync(){
     if(!model||!follow)return;
@@ -720,6 +1727,7 @@ const Lab = (() => {
     const atEnd=!model||time.valueAsNumber===model.duration;
     if(model&&atEnd&&m.duration!==model.duration)clear();
     model=m;
+    if(result)render();
     time.max=m.duration;
     if(follow)sync();
     else{if(atEnd)time.value=m.duration;refresh()}
@@ -731,43 +1739,299 @@ const Lab = (() => {
   time.onfocus=()=>v.pause();
   time.oninput=()=>{follow=false;clear();refresh()};
   q('#erase').onclick=()=>{clear();refresh()};
-  function load(url=''){
-    v.pause();
-    if(src)URL.revokeObjectURL(src);
-    src=url.startsWith('blob:')?url:'';
-    zero=null;
-    follow=false;
-    clear();
+  const byId=id=>q('#'+id),put=(id,s)=>byId(id).textContent=s;
+  const val=id=>{const el=byId(id);return el.validity.valid&&Number.isFinite(el.valueAsNumber)?el.valueAsNumber:null};
+  const fixed=x=>x==null?'—':x.toFixed(3),show=x=>x==null?'—':fmt(x);
+  const panelKeys=['level','atk','speed','hp','maxHp','mana','maxMana','ap'];
+  const panelInputs=()=>Object.fromEntries(panelKeys.map(k=>[k,val('r'+k)]));
+  const enemy=()=>ROSTER.find(a=>String(a.id)===byId('rivalName').value);
+  let src='',recording,controller,result,decoderName='',plotData,exportRows;
+  const setStatus=s=>put('scanState',s);
+  const manualReset=()=>{
+    zero=null;follow=false;clear();put('syncTime','可直接输入时长');
     if(model)time.value=model.duration;
-    tools.hidden=v.hidden=!url;
-    pick.hidden=!!url;
-    q('#anchor').disabled=true;
-    q('.cmp-tools span').textContent='等待定位';
-    if(url)v.src=url;
-    else{v.removeAttribute('src');v.load()}
     refresh();
+  };
+  function jump(t){
+    v.pause();
+    v.currentTime=Math.max(0,Math.min(v.duration,t));
+    if(v.getBoundingClientRect().top<60)v.scrollIntoView({block:'center'});
+  }
+  function position(){
+    put('movieTime',fixed(v.currentTime)+' s');
+    sync();
+    if(!result)return;
+    const i=result.hits.findLastIndex(h=>v.currentTime>=h.t-.001&&v.currentTime-h.t<.48);
+    const active=i>=0?q('tbody').rows[i]:null;
+    if(q('tr.live')!==active){q('tr.live')?.classList.remove('live');active?.classList.add('live')}
+  }
+  function remove(){
+    controller?.abort();controller=null;
+    recording=result=plotData=exportRows=null;
+    v.pause();v.removeAttribute('src');v.load();
+    if(src)URL.revokeObjectURL(src);
+    src='';
+    manualReset();setStatus('');
+    for(const id of ['movieTools','scanBar','results','panelBox'])byId(id).hidden=true;
+    byId('guide').hidden=pick.hidden=false;
+    v.hidden=byId('anchor').disabled=byId('showPanel').disabled=byId('again').disabled=true;
+    q('tbody').replaceChildren();q('#trace').replaceChildren();
+    for(const el of q('#panelBox').querySelectorAll('input,select'))el.value='';
+  }
+  function setPanel(p){
+    result.panel=p;
+    for(const k of panelKeys)byId('r'+k).value=p[k]??'';
+    byId('rawake').value=p.awake==null?'':p.awake?'yes':'no';
+    byId('showPanel').disabled=p.t==null;
+    put('panelInfo',(p.t!=null?(p.character?'详情在 ':'棋子名未确认，请核对 ')+fixed(p.t)+' 秒的画面。':'未读到开战详情，请暂停在详情画面后重读或手填。')+
+      (p.frost?'检测到疑似寒霜侵袭，易伤效果未建模。':'装备与天赋请另行核对。'));
+    byId('basis').value='panel';
+  }
+  function enemyStats(){
+    const e=enemy(),lv=val('rlv');
+    const stats=e&&lv?rosterAt(e,lv):{def:+document.getElementById('woodDef').value,hp:+document.getElementById('woodHP').value};
+    byId('rdef').value=stats.def??'';
+    byId('rlife').value=stats.hp??'';
+  }
+  function present(report){
+    result=report;
+    byId('guide').hidden=true;
+    byId('panelBox').hidden=byId('results').hidden=false;
+    setPanel(report.panel);
+    const e=byId('rivalName');
+    e.value=report.enemyId??'';
+    if(!enemy())e.value='';
+    byId('rlv').value=report.enemyLevel??1;
+    enemyStats();
+    put('scanEnemyInfo', (enemy()?'头像推测为'+enemy().name+'，物防和生命按图鉴估算。':'未读到对手，暂用 03 木桩参数，请核对物防和生命。')+
+      (report.enemyLevel?'请核对等级。':'等级暂按 1 级，请核对。'));
+    render();
+    if(report.panel.t!=null)v.currentTime=report.panel.t;
+    else if(report.hits.length)v.currentTime=report.hits[0].t+.045;
+  }
+  async function analyze(){
+    const job=new AbortController(),signal=job.signal;
+    controller=job;
+    v.pause();manualReset();result=null;
+    byId('results').hidden=byId('panelBox').hidden=byId('again').disabled=byId('showPanel').disabled=true;
+    byId('guide').hidden=byId('scanBar').hidden=false;
+    byId('scanBar').value=0;setStatus('正在本地读取视频…');
+    let reader;
+    try{
+      await FrameScan.scan(recording,src,v,signal,method=>{
+        reader=Measures.create();decoderName=method;
+        let last=-1;
+        return (data,w,h,t,targets)=>{
+          const hits=reader.read(data,w,h,t,targets);
+          if(targets)return;
+          const percent=Math.min(99,Math.floor(100*t/v.duration));
+          if(percent!==last){
+            last=byId('scanBar').value=percent;
+            setStatus('本地识别中　'+percent+'%　·　'+method+'　·　移除录像可中止');
+          }
+          return hits;
+        };
+      });
+      if(signal.aborted)return;
+      const report=reader.finish();
+      present(report);
+      setStatus('识别完成　·　'+decoderName+'　·　'+(report.hits.length?'检出 '+report.hits.length+' 次疑似命中':'未找到连续橙色飘字，请核对画面或手动补入'));
+    }catch(err){
+      if(signal.aborted)return;
+      console.warn(err);
+      present(Measures.summary([],[],[]));
+      setStatus('自动识别未完成。'+(err.message.includes('横屏')?err.message:'请换用 H.264 横屏 MP4，或暂停录像手动补入。'));
+    }finally{
+      if(!signal.aborted){
+        byId('scanBar').hidden=true;
+        byId('again').disabled=false;
+        controller=null;
+      }
+    }
   }
   q('#pick button').onclick=()=>file.click();
   file.onchange=()=>{
-    if(file.files[0])load(URL.createObjectURL(file.files[0]));
-    file.value='';
+    const f=file.files[0];if(!f)return;
+    remove();file.value='';recording=f;src=URL.createObjectURL(f);
+    pick.hidden=true;v.hidden=byId('movieTools').hidden=false;
+    v.src=src;setStatus('正在打开录像…');
   };
-  q('#discard').onclick=()=>{load();q('#pick span').textContent='仅在浏览器中播放，不会上传'};
-  v.onloadedmetadata=()=>q('#anchor').disabled=false;
+  v.onloadedmetadata=()=>{
+    if(!recording||v.src!==src)return;
+    if(!(v.videoWidth&&v.duration>0&&Number.isFinite(v.duration))){remove();setStatus('没有可用画面，请重新选择视频。');return}
+    byId('anchor').disabled=false;position();analyze();
+  };
   v.onerror=()=>{
     if(!v.hasAttribute('src'))return;
-    load();
-    q('#pick span').textContent='无法播放，请选择浏览器支持的录像';
+    remove();setStatus('无法播放，请选择浏览器支持的 MP4 录像。');
   };
-  q('#anchor').onclick=()=>{
-    v.pause();
-    zero=v.currentTime;
-    q('.cmp-tools span').textContent='首击在 '+fmt(zero)+' 秒';
+  v.ontimeupdate=position;
+  v.onplay=v.onseeked=()=>{if(zero!==null)follow=true;position()};
+  byId('discard').onclick=remove;
+  byId('again').onclick=analyze;
+  byId('anchor').onclick=()=>{
+    v.pause();zero=v.currentTime;put('syncTime','首击在 '+fixed(zero)+' 秒');
     follow=true;clear();sync();
   };
-  v.ontimeupdate=sync;
-  v.onplay=v.onseeked=()=>{if(zero!==null){follow=true;sync()}};
-  if(v.dataset.recording)load(v.dataset.recording);
+  byId('showPanel').onclick=()=>jump(result.panel.t);
+  byId('readHere').onclick=()=>{
+    v.pause();
+    if(v.readyState<2||v.seeking){put('panelInfo','请等待画面加载完成后重试。');return}
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(v.videoWidth*900/v.videoHeight);canvas.height=900;
+    if(canvas.width>2600||canvas.width<1000){put('panelInfo','需要横屏录像，请手填面板。');return}
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(v,0,0,canvas.width,900);
+    const p=readPanel(ctx.getImageData(0,0,canvas.width,900).data,canvas.width,900);
+    if(!p){put('panelInfo','这一帧未读到详情，已保留原值。请换一帧或手动修正。');return}
+    setPanel({...p,t:v.currentTime});
+    render();
+  };
+  for(const el of q('#panelBox').querySelectorAll('input'))el.placeholder='待填';
+  const rival=byId('rivalName');
+  rival.add(new Option('手填 / 木桩',''));
+  for(const a of ROSTER)rival.add(new Option(a.name,a.id));
+  rival.onchange=byId('rlv').onchange=()=>{
+    enemyStats();put('scanEnemyInfo',enemy()?'物防和生命按当前等级图鉴估算，可手动修正。':'请填写实际物防和生命。');
+  };
+  byId('panelBox').onchange=e=>{
+    if(e.target===byId('rdef')||e.target===byId('rlife'))put('scanEnemyInfo','已调整对手面板，请确认与录像一致。');
+    byId('basis').value='panel';render();
+  };
+  byId('basis').onchange=()=>render();
+  function forecast(){
+    const panel=panelInputs(),def=val('rdef'),hp=val('rlife');
+    if(byId('basis').value==='lab'){
+      put('assumptions','正在使用 03 的全部模拟参数（'+model.config.level+' 级，'+(model.config.enemy?.name||'木桩')+'，'+model.duration+' 秒）。请确认配置与录像相符，或补齐面板后切换来源。');
+      return model.events;
+    }
+    if(!panel.level||panel.atk==null||!panel.speed||def==null||!hp||!val('rlv')||
+       panel.mana>(panel.maxMana??ROSTER[0].maxMana)||panel.hp>(panel.maxHp??Infinity)||
+       q('#panelBox input:invalid')){
+      put('assumptions','请检查等级、物攻、攻速、对手等级、物防和生命，以及各项上限。参数齐全后会自动计算。');
+      return [];
+    }
+    const last=result.hits.at(-1)?.t??0;
+    const duration=Math.max(10,last-(result.hits[0]?.t??0)+2,Math.min(1800,v.duration));
+    const config={level:panel.level,panel,gear:[],before:0,after:0,enemy:enemy()||null,enemyLevel:val('rlv'),
+      enemyGear:[],target:{def,hp},duration,mode:'auto',blue:'replace',crit:'none',stackBase:'total',
+      skillTo:'blue',life:'lock',enemyLife:'stop',gain:5,K:40,counter:0};
+    put('assumptions','初始物攻 '+panel.atk+'，攻速 '+panel.speed+'，对手物防 '+def+'，生命 '+hp+'。按 K = 40、普攻回蓝 5、满蓝自动施放、蓝牌替代普攻推演。'+
+      (panel.mana==null||panel.maxMana==null?'缺失法力取同级基础值。':'')+
+      '觉醒影响后续古币收益，已体现在面板的加成不再叠加。未计暴击、装备触发、敌方技能及受击回蓝。');
+    return Lab.run(config).events;
+  }
+  function plot(){
+    if(!plotData)return;
+    const {hits,pairs}=plotData,svg=byId('trace'),w=svg.clientWidth,h=svg.clientHeight;
+    if(!w||!h)return;
+    const total=pairs.at(-1).total,raw=hits.at(-1).sum;
+    const left=Math.max(38,Math.ceil(Math.log10(Math.max(10,total,raw)))*8+13);
+    const xmax=Math.max(.1,hits.at(-1).relative,pairs.at(-1).t)*1.05,ymax=Math.max(1,total,raw)*1.08;
+    const x=t=>left+t/xmax*(w-left-17),y=d=>h-30-d/ymax*(h-43);
+    let out='';
+    for(let i=0;i<=4;i++){
+      const d=ymax*i/4,t=xmax*i/4;
+      out+='<path stroke="#2a4059" d="M'+left+' '+y(d)+'H'+(w-10)+'"/><text fill="#a5bad1" text-anchor="end" x="'+(left-7)+'" y="'+(y(d)+4)+'">'+Math.round(d)+'</text>'+
+        '<text fill="#a5bad1" text-anchor="'+(i===4?'end':'middle')+'" x="'+x(t)+'" y="'+(h-8)+'">'+fmt(t)+'s</text>';
+    }
+    const stairs=(points,tx,dy,color,dash='')=>'<path fill="none" stroke-width="2.3" stroke="'+color+'" '+dash+' d="M'+left+' '+y(0)+points.map(p=>'H'+x(p[tx])+'V'+y(p[dy])).join('')+'H'+x(xmax)+'"/>';
+    svg.innerHTML=out+stairs(hits,'relative','sum','#60e8db')+stairs(pairs,'t','total','#ffcf86','stroke-dasharray="5 4"');
+  }
+  new ResizeObserver(plot).observe(byId('trace'));
+  function render(){
+    if(!result)return;
+    const hits=result.hits,events=forecast(),matched=events.slice(0,hits.length);
+    const valid=hits.filter(h=>h.value!=null),complete=valid.length===hits.length;
+    const ok=hits.length>0&&complete&&matched.length===hits.length;
+    const measureSum=valid.reduce((sum,h)=>sum+h.value,0),predSum=matched.at(-1)?.total;
+    let sum=0,known=true,abs=0;
+    const headers=['击次','原片秒','首击后秒','预测秒','时差秒','飘字','预测伤害','伤害差','累计飘字','累计预测','有效扣血','统计刷新秒','识别状态','理论来源',
+      '录像等级','录像觉醒','录像物攻','录像攻速','录像生命','生命上限','录像法力','法力上限','录像法攻','对手','对手等级','物防','对手生命'];
+    const p=panelInputs(),f=byId('basis').selectedOptions[0].textContent;
+    const context=[f,p.level,byId('rawake').selectedOptions[0].textContent,p.atk,p.speed,p.hp,p.maxHp,p.mana,p.maxMana,p.ap,rival.selectedOptions[0].textContent,val('rlv'),val('rdef'),val('rlife')];
+    exportRows=[headers];
+    Measures.match(hits,result.steps);
+    q('tbody').innerHTML=hits.map((h,i)=>{
+      const e=matched[i],n=i+1,dt=h.t-hits[0].t,delta=e?e.t-dt:null,d=e&&h.value!=null?e.damage-h.value:null;
+      h.relative=dt;
+      if(h.value==null)known=false;
+      sum+=h.value??0;h.sum=known?sum:null;
+      if(i&&e)abs+=Math.abs(delta);
+      const flag=h.value==null?'待补读':h.manual?'已编辑':h.uncertain||h.effective!=null&&h.value!==h.effective?'请复核':'多帧一致';
+      exportRows.push([n,h.t,dt,e?.t,delta,h.value,e?.damage,d,h.sum,e?.total,h.effective,h.update,flag,...context]);
+      return '<tr><td><button data-jump="'+i+'" aria-label="回看第 '+n+' 击">▷ '+n+'</button></td>'+
+        '<td><input aria-label="第 '+n+' 击时间" type="number" step="any" min="0" max="'+v.duration+'" data-field="t" value="'+fixed(h.t)+'"></td>'+
+        '<td>'+fixed(dt)+'</td><td>'+fixed(e?.t)+'</td><td>'+fixed(delta)+'</td>'+
+        '<td><input aria-label="第 '+n+' 击飘字" type="number" step="any" min="0" data-field="value" placeholder="待填" value="'+(h.value??'')+'"></td>'+
+        '<td>'+show(e?.damage)+'</td><td>'+(d==null?'—':signed(d))+'</td><td>'+show(h.effective)+'</td>'+
+        '<td class="'+(flag==='请复核'||flag==='待补读'?'gold':'')+'">'+flag+'</td>'+
+        '<td><button data-del="'+i+'" aria-label="删除第 '+n+' 击">删除</button></td></tr>';
+    }).join('');
+    byId('hitList').hidden=byId('exportHits').disabled=!hits.length;
+    const stats=[['已读 / 命中',valid.length+' / '+hits.length],['实测飘字',complete&&hits.length?show(measureSum):'—'],['同击次预测',ok?show(predSum):'—'],
+      ['累计伤害差',ok?signed(predSum-measureSum):'—'],['平均绝对时差',ok&&hits.length>1?fixed(abs/(hits.length-1))+' s':'—'],
+      ['面板有效伤害',show(result.effective)]];
+    byId('metrics').innerHTML=stats.map(([label,value])=>'<div>'+label+'<b>'+value+'</b></div>').join('');
+    const peak=byId('peak'),notes=[];
+    peak.hidden=!ok;
+    if(ok){
+      const worst=hits.reduce((best,h,i)=>Math.abs(h.value-matched[i].damage)>Math.abs(hits[best].value-matched[best].damage)?i:best,0);
+      const diff=matched[worst].damage-hits[worst].value;
+      peak.hidden=Math.abs(diff)<.005;
+      peak.textContent='最大单击偏差　▷ 第 '+(worst+1)+' 击　'+signed(diff);
+      peak.onclick=()=>jump(hits[worst].t+.05);
+    }
+    if(!hits.length)notes.push('未检出命中，可暂停在飘字出现时补入。');
+    else{
+      notes.push('以原片 '+fixed(hits[0].t)+' 秒为首击。');
+      if(!complete)notes.push('有未读出的飘字，补齐后计算总差。');
+      if(matched.length<hits.length)notes.push('仅能配对 '+matched.length+' 击，请检查参数、模拟时长或对手生命。');
+      if(result.opponent!=null)notes.push('对手累计有效伤害 '+result.opponent+'。');
+      if(result.steps.length>hits.length||complete&&measureSum<result.effective){
+        notes.push('有效统计与飘字不符，可能漏击，请先核对。');
+      }
+      if(result.effective==null)notes.push('未读到稳定的右侧战斗统计。');
+      else if(hits.some(h=>h.effective==null))notes.push('部分统计更新无法对应到单次命中，已留空。');
+      else if(hits.at(-1).value>hits.at(-1).effective)notes.push('末击飘字 '+hits.at(-1).value+'，有效扣血 '+hits.at(-1).effective+'，请核对剩余生命。');
+    }
+    put('compareNote',notes.join(' '));
+    plotData=ok?{hits,pairs:matched}:null;
+    q('.cmp-plot').hidden=!ok;plot();position();
+  }
+  function updateHits(){
+    result.hits.sort((a,b)=>a.t-b.t);
+    render();
+  }
+  byId('addHit').onclick=()=>{
+    v.pause();
+    const item={t:v.currentTime,value:null,manual:true};
+    result.hits.push(item);
+    updateHits();
+    q('tbody').rows[result.hits.indexOf(item)].querySelector('[data-field=value]').focus();
+  };
+  q('tbody').onclick=event=>{
+    const el=event.target;
+    if(el.dataset.jump!=null)jump(result.hits[+el.dataset.jump].t+.05);
+    if(el.dataset.del!=null){result.hits.splice(+el.dataset.del,1);updateHits()}
+  };
+  q('tbody').onchange=event=>{
+    const el=event.target,k=el.dataset.field;
+    if(!k)return;
+    const h=result.hits[el.closest('tr').sectionRowIndex];
+    if(!el.validity.valid||k==='t'&&!el.value){el.value=h[k]??'';return}
+    h[k]=el.value===''?null:el.valueAsNumber;
+    h.manual=true;updateHits();
+  };
+  byId('exportHits').onclick=()=>{
+    const rows=exportRows.map(r=>r.map(x=>typeof x==='number'?+x.toFixed(6):x).join(','));
+    download('狄仁杰-逐击验证.csv',rows.join('\r\n'));
+  };
+  function download(name,csv){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+    a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
 })();
 
 (() => {
@@ -896,7 +2160,7 @@ const Lab = (() => {
     $('onoff').innerHTML='<span>关闭 <b>'+fmt(off.total)+'</b> · '+off.events.length+' 击</span><span>'+(config.mode==='start'?'开局施放':'满蓝施放')+' <b>'+fmt(on.total)+'</b> · '+on.events.length+' 击</span><strong>'+(diff>0?'+':'')+fmt(diff)+(off.total?' ('+fmt(diff/off.total*100)+'%)':'')+'</strong>';
     put('firstCast',on.casts.length?'首次施放 '+fmt(on.casts[0].t,3)+' 秒，窗口内共 '+on.casts.length+' 次。对照组保留蓝牌和黄牌。':'窗口内未满蓝。可增加时长或选择「开局施放」。');
     renderRows();
-    window.setPrediction({duration,events});rewind();
+    window.setPrediction({duration,events,config});rewind();
   }
   function shot(e){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
