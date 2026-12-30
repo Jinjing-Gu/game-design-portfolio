@@ -3,614 +3,1005 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>以棋子狄仁杰为例 · 顾晋京的数值策划作品集</title>
-  <meta name="description" content="《王者万象棋》攻速收益与技能强化节点研究。以棋子狄仁杰为例，用一枚古币比较 10、40、100 级强化，拆分攻速、蓝牌伤害与黄牌控制的收益。附可复算的 Python 模型和实验方案。">
   <meta name="theme-color" content="#0b1221">
+  <title>狄仁杰的成长与伤害模拟 · 《王者万象棋》</title>
+  <meta name="description" content="拆分《王者万象棋》中狄仁杰的等级、古币、攻速与技能收益。配置双方棋子和装备，逐击回放，并用实战录像检验预测。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTI0IDEgOSA5LTQgNC01LTUtNSA1LTQtNFoiIGZpbGw9IiNGRkRGOTgiLz4KICA8cGF0aCBkPSJNMTEgMTMgMiAyMmwyMiAyNCAyMi0yNC05LTktNCA0IDUgNS0xNCAxNS0xNC0xNSA1LTVaIiBmaWxsPSIjRURCNjVFIi8+CiAgPHBhdGggZD0ibTE0IDIxIDEwLTkgMTAgOS0xMCAxMloiIGZpbGw9IiM4M0Y3RUQiLz4KICA8cGF0aCBkPSJtMTQgMjEgMTAgMiAxMC0yLTEwIDEyWiIgZmlsbD0iIzI4QjhDRSIvPgogIDxwYXRoIGQ9Im0yNCAxMiAxMCA5LTEwIDJaIiBmaWxsPSIjREZmZmZmIi8+Cjwvc3ZnPgo=">
   <style>
-:root {
-  color-scheme: dark;
-  --bg:#0b1221;
-  --panel:#111d32;
-  --slot:#1a2c47;
-  --ink:#edf4ff;
-  --body:#c9d7e9;
-  --muted:#a3b5ce;
-  --line:#253750;
-  --accent:#60e8db;
-  --blue:#88bdff;
-  --gold:#f4c77f;
-  --purple:#beb4ff;
-  --on-color:#091728;
-  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  scroll-padding-top:64px;
-  scroll-behavior:smooth;
+:root{color-scheme:dark;--bg:#0b1221;--paper:#111e32;--rule:#2c405b;--jade:#60e8db;--gold:#ffcf86;--muted:#9eb4ce;--white:#f4f7fc;scroll-behavior:smooth;scroll-padding-top:68px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{background:var(--bg);color:var(--white);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{text-decoration:none;color:var(--jade)}a:hover{color:var(--gold)}
+.wrap{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0a1220f5;backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.line,nav,.toggle,.row,.transport,.fast{display:flex;align-items:center;gap:12px}
+.line{justify-content:space-between}
+header .line{height:63px}nav{gap:36px}nav a,.back{color:#dce8f8;font-size:15px}.back{color:var(--gold);font-weight:650}
+.intro{padding:59px 0 46px}.eyebrow,h2 small,.nodes b{font:650 13px/1.4 "SF Mono",ui-monospace,monospace;letter-spacing:.085em;color:var(--jade)}
+h1{font-size:clamp(34px,4vw,55px);letter-spacing:.015em;line-height:1.23;margin:16px 0}
+.intro p{font-size:18px;max-width:40em;margin-bottom:23px}
+p,li{color:#c3d1e5}li{margin-bottom:10px}ul{padding-left:1.3em}
+.chapter{padding:44px 0 50px;border-top:1px solid var(--rule)}
+h2{display:flex;align-items:center;gap:17px;font-size:clamp(23px,2.45vw,32px);line-height:1.38;letter-spacing:.035em;margin-bottom:24px}
+h2 small{font-size:18px;font-weight:500;color:var(--gold);border-right:2px solid #9b7e54;padding-right:16px}
+h3{font-size:18px;line-height:1.45;letter-spacing:.015em}
+h3 span{font-size:14px;margin-left:10px;font-weight:400;color:var(--muted)}
+h3+p{margin-top:9px}.unit,.mathbox,.logicgrid,.bench{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.unit{align-items:center}.unit h3{font-size:23px}
+.sheet,.mathbox,.bench,.totals,#verify .cmp-readings{background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+.sheet{padding:15px 22px}.sheet a,.fine,.delta small,#period{font-size:13px;color:var(--muted)}
+.sheet dl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+dt{color:#adc1da;font-size:12px}dd{font-weight:600;font-size:17px}
+.nodes{display:grid;grid-template-columns:repeat(4,1fr);margin:29px 0 14px;gap:22px}
+.nodes article{padding:16px 0 0;border-top:2px solid #376a75;position:relative}
+.nodes article:before{content:"";width:8px;height:8px;background:var(--jade);transform:rotate(45deg);position:absolute;left:1px;top:-5px}
+.nodes h3{margin:7px 0}.nodes p,.rules p,.logic p,.logic li{font-size:14px}
+.mathbox{padding:26px;margin:24px 0 15px;align-items:center;gap:32px}
+.math{font:500 14px/1.85 ui-monospace,"SF Mono",monospace;color:var(--gold);margin:9px 0;overflow-wrap:anywhere}
+.rules h3:not(:first-child){margin-top:15px}
+.plot{min-width:0}.plot svg{width:100%;display:block;margin:18px 0 10px;overflow:visible}
+.sample{font-size:14px;color:#c7ddf3;flex-wrap:wrap;gap:5px}.sample output{color:var(--jade)}
+details{border-top:1px solid var(--rule);margin-top:16px}summary{cursor:pointer;font-weight:600;padding:15px 0;color:#dfebfc}summary:hover{color:var(--jade)}
+.logicgrid{padding:5px 0 16px}.lead{margin-bottom:16px}.lead p{font-size:15px}
+button,select,input,.action{font:inherit;font-size:14px;color:#ecf4ff}
+button,.action,select,input:not([type=range],[type=checkbox]){border:1px solid #38516f;background:#192b43;border-radius:5px;padding:7px 12px;line-height:1.45;min-height:37px}
+button,.action,select,input[type=range],input[type=checkbox]{cursor:pointer}
+button,.action{white-space:nowrap;touch-action:manipulation}
+.action{display:inline-flex;gap:23px;align-items:center;font-weight:650;background:var(--gold);border-color:var(--gold);color:#201b15;padding:10px 20px}
+button:not(:disabled):hover,.action:hover{background:#2b455f;border-color:#73ccb9;color:var(--white)}
+button.action:hover,.action:hover{background:#ffe1a8;color:#151715;border-color:#ffe1a8}
+:focus-visible{outline:2px solid var(--jade);outline-offset:3px}
+button:disabled{opacity:.43;cursor:default}
+button.text{color:var(--jade);background:transparent;border:0;padding:4px}
+input[type=range]{margin:6px 0;width:100%;height:20px;accent-color:var(--jade)}
+select,input[type=number]{background:#0d1a2b!important;color:var(--white);max-width:100%;padding:7px 8px!important;min-width:0}
+.toggle{gap:3px;background:#0b1628;padding:4px;border-radius:6px}
+.toggle button{flex:1;padding:6px 8px;border:1px solid transparent;background:none;color:#b5c5dd}
+.toggle button[aria-pressed=true]{color:var(--jade);background:#1a3846;border-color:#34636b}
+.bench{grid-template-columns:324px minmax(0,1fr);gap:0;align-items:start}
+aside{border-right:1px solid var(--rule);padding:18px;font-size:14px;align-self:stretch}
+.sides{margin-bottom:17px}.sides button{overflow:hidden;text-overflow:ellipsis}
+aside label{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ccd9e9;font-size:14px}
+aside label:not(.check),.row,.fast{margin-top:11px}
+aside select{max-width:68%;flex:1}aside input[type=number]{width:106px}
+.check input{accent-color:var(--jade);height:16px;width:16px}
+em{color:var(--gold);font:650 21px/1.4 ui-monospace,monospace;margin-left:4px}
+.number{gap:5px}.number label{flex:1;margin:0!important}.number input[type=number]{width:78px;text-align:center}
+.number button{min-width:39px}.fast,.row{gap:5px}
+.fast button{flex:1;min-height:31px;font-size:13px;padding:3px 4px}
+.row:not(.number) button{flex:1;padding:7px 6px}
+.coins .amber{background:#5a422c;border-color:#997448;color:#ffda9c;font-weight:600;flex:1.45!important}
+aside .fine{margin:9px 0;line-height:1.6}
+.gear{margin:13px 0;border-block:1px solid var(--rule);padding-bottom:12px}
+.gear label{font-size:13px}.gear label+label{margin-top:6px!important}
+.gear a{color:var(--gold)}.gear .fine:empty{display:none}
+aside summary{padding:12px 0 0}aside details{margin-top:12px}
+#buffs>strong{display:block;margin-top:13px;color:var(--jade)}
+.screen{padding:22px;min-width:0;position:sticky;top:65px}
+.readouts{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:17px}
+.readouts div{padding-left:18px;border-left:1px solid var(--rule)}.readouts div:first-child{padding:0;border:0}
+.readouts small{display:block;color:#aec2da;font-size:13px}
+.readouts b{font-size:clamp(19px,2vw,26px);font-weight:600;line-height:1.4}.readouts div:last-child b{color:var(--gold)}
+.arena{position:relative;height:286px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 72% 95% at 45% 60%,#1c3a4b,#0b1728);border:1px solid #36536c;border-radius:6px}
+.arena .line{padding:13px 17px;color:var(--jade);font:500 14px/1.6 ui-monospace,monospace}
+#status{font:500 13px/1.5 system-ui;text-align:right;color:#fbd290}
+.board{position:absolute;inset:17% -8% 6%;transform:perspective(420px) rotateX(52deg);background:repeating-linear-gradient(90deg,#71dadd36 0 1px,transparent 1px 12.5%),repeating-linear-gradient(0deg,#71dadd36 0 1px,transparent 1px 25%),conic-gradient(#4e909222 25%,transparent 25% 50%,#4e909222 50% 75%,transparent 75%) 0 0/25% 50%;mask-image:radial-gradient(ellipse 57% 65%,#000 43%,transparent 100%);z-index:-1}
+.actor{position:absolute;left:21%;top:49%;width:34%;max-width:180px;text-align:center;transform:translate(-50%,-41%)}
+.dummy{left:79%}.actor svg{display:block;margin:auto;width:clamp(71px,8vw,106px);filter:drop-shadow(0 4px 10px #06101e)}
+.actor .name{font-size:14px;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.actor small{display:block;color:#d1dff1;font-size:11px}
+meter{display:block;margin:1px auto;width:92%;max-width:105px;height:11px;background:none;border:0}
+meter::-webkit-meter-bar{background:#071319;border:none}
+meter::-webkit-meter-optimum-value{background:var(--jade)}
+.dummy meter::-webkit-meter-optimum-value{background:var(--gold)}
+#hit{position:absolute;inset:auto 6px 11px;text-align:center;font-size:14px;font-weight:500;color:#e0edf8}
+#fx{position:absolute;inset:0;pointer-events:none}
+#fx i{position:absolute;top:60%;left:26%;width:11%;height:4px;background:linear-gradient(90deg,transparent,currentColor);box-shadow:2px 0 11px currentColor;transform-origin:right}
+#fx i:after{content:"";position:absolute;right:-4px;top:-5px;width:9px;height:14px;transform:skew(-18deg);background:currentColor;border:1px solid white}
+#fx b{position:absolute;left:66%;top:38%;text-shadow:0 2px 3px #041425;font-size:23px}
+.transport{margin:17px 0 4px;gap:7px;flex-wrap:wrap}.transport .action{min-height:38px;padding:8px 17px}.transport label{font-size:13px;color:#c4d5ec;margin-left:auto}
+.transport select{margin-left:4px;padding:6px!important}
+.delta{margin-top:14px;padding-top:15px;border-top:1px solid var(--rule)}.delta h3{font-size:16px}
+#onoff{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin:10px 0;flex-wrap:wrap}
+#onoff strong{font-size:21px;color:var(--jade)}#onoff b{color:#edf4ff}
+.totals{padding:20px 24px;margin:18px 0 22px}.totals .fine{margin-top:12px}
+.scroll{overflow:auto}.log{max-height:360px;margin:10px 0 22px}
+table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap;text-align:right}
+td,th{padding:12px;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:0}
+.log th{position:sticky;top:0;background:#0e1c2f}.log button{color:var(--jade);background:none;border:0;min-height:25px;padding:0}
+.log tr.current{background:#234450}.log td{padding-block:6px}
+#verify{padding-bottom:45px}footer{border-top:1px solid var(--rule);font-size:14px;padding:24px 0}
+@media(max-width:970px){
+ .bench{grid-template-columns:286px minmax(0,1fr)}aside,.screen{padding:15px}
+ .unit,.mathbox,.logicgrid{gap:22px}
+ .nodes{grid-template-columns:repeat(2,1fr)}
+ .sheet dl{grid-template-columns:repeat(4,1fr)}
+ .readouts div{padding-left:10px}
+ .readouts b{font-size:18px}
+ .transport label{margin-left:0}
+ .toggle button{font-size:13px;padding-inline:5px}
+ .transport button{padding:6px 7px}
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:16px/1.92 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;
-  font-variant-numeric:tabular-nums;
+@media(max-width:820px){
+ .bench,.unit,.mathbox,.logicgrid{grid-template-columns:1fr}
+ .screen{position:relative;top:auto}
+ aside{border-right:0;border-bottom:1px solid var(--rule)}
+ aside select{flex:0 1 62%}
+ .plot{max-width:550px;width:100%;margin:auto}
+ .sheet dl{grid-template-columns:repeat(5,1fr)}
+ .intro{padding:43px 0 36px}
+ .lead{align-items:start;font-size:14px}
+ .readouts b{font-size:21px}
 }
-a {color:inherit;text-decoration:none}
-button,input {font:inherit;color:inherit;cursor:pointer}
-button {border:none;background:none}
-a,button,summary {transition:background-color .15s,color .15s}
-a:hover,button:hover,summary:hover {color:var(--accent)}
-:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
-::selection {background:var(--accent);color:var(--on-color)}
-h1,h2,h3,p,figure,ol,ul {margin:0}
-.wrap {width:min(88%,1160px);margin:auto}
-.mast,footer,.brand,.tools,.tools button,.kicker,nav .wrap,nav a,figcaption,.slide,.lineHead,.legend,.legend span,.downloads a {
-  display:flex;
-  align-items:center;
+@media(max-width:580px){
+ body{font-size:15px}.wrap{width:92%}
+ header .line{height:55px}nav{gap:16px}nav a,.back{font-size:13px}
+ .intro p{font-size:16px}
+ h1{font-size:clamp(26px,7.45vw,35px);text-wrap:balance}
+ h2{font-size:22px;gap:12px;margin-bottom:16px}h2 small{font-size:16px;padding-right:11px}
+ .chapter{padding:32px 0}
+ .sheet,.mathbox,.totals{padding:14px}
+ .nodes{gap:18px 14px}.nodes h3{font-size:16px}
+ .nodes p,.fine{font-size:13px}
+ .sheet dl{gap:9px 4px}.sheet dt{font-size:11px}.sheet dd{font-size:15px}
+ .readouts div{padding-left:5px}.readouts b{font-size:16px}.readouts small{font-size:11px}
+ .readouts{grid-template-columns:.88fr .86fr 1fr 1.26fr}
+ .arena{height:239px}.arena .line{padding:11px}.actor{top:47%}.actor .name{font-size:12px}
+ .transport{gap:5px}.transport button,.transport select,.transport .action{font-size:13px}
+ .transport label{margin-left:auto}.transport select{margin:0}
+ .delta .line,.totals .line{flex-wrap:wrap;gap:4px}.delta h3{font-size:15px}
+ .lead{flex-wrap:wrap;gap:3px}.lead button{padding-left:0}
+ aside,.screen{padding:13px}.math{font-size:13px}
+ #fx b{font-size:18px}
+ .sample{font-size:13px}
+ .logic .line{align-items:start}
 }
-.mast,footer,nav .wrap,figcaption,.slide,.lineHead,.downloads a {justify-content:space-between}
-header {background:rgba(9,16,30,.96);border-bottom:1px solid #677c9b45}
-.mast {height:75px}
-.brand {gap:11px;font-size:18px;font-weight:700;line-height:1.12;letter-spacing:.12em}
-.brand small {display:block;font:600 9px/1.05 Arial,sans-serif;letter-spacing:.22em;color:#b0c3de;margin-top:6px}
-.tools,footer {gap:25px;font-size:14px;color:var(--body)}
-.tools button {font-size:13px;gap:8px;background:var(--slot);padding:8px 15px;line-height:1.6;border-radius:4px}
-.tools button:hover {background:var(--accent);color:var(--on-color)}
+@media(max-width:380px){.toggle button{padding-inline:3px;font-size:12px}.readouts b{font-size:14px}.sheet dl{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 
-/* 封面 */
-.cover {
-  display:grid;
-  grid-template-columns:minmax(0,56fr) minmax(0,44fr);
-  align-items:center;
-  padding-block:clamp(24px,2.6vw,40px);
-  position:relative;
-  isolation:isolate;
-}
-.cover::before,.cover::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-.cover::before {
-  background:radial-gradient(ellipse 33% 72% at 79% 51%,#22376688,transparent),
-    radial-gradient(ellipse 28% 50% at 67% 42%,#26647930,transparent);
-}
-.cover::after {
-  background-image:linear-gradient(90deg,#7ab6ef18 1px,transparent 1px),linear-gradient(#7ab6ef18 1px,transparent 1px);
-  background-size:42px 42px;
-  mask-image:radial-gradient(ellipse 46% 65% at 76% 48%,black 10%,transparent);
-}
-.cover>img {width:100%;height:auto}
-.kicker {gap:14px;color:var(--body);font-size:14px;font-weight:500;letter-spacing:.045em}
-.kicker em {
-  display:inline-flex;align-items:center;gap:11px;
-  font:700 13px/1.5 var(--mono);color:var(--accent);letter-spacing:.13em;text-transform:uppercase;
-}
-.kicker em::before {
-  content:"";width:13px;height:12px;
-  background:linear-gradient(90deg,var(--accent) 4px,transparent 4px 7px,var(--accent) 7px 11px,transparent 11px);
-  transform:skewX(-23deg);margin-left:3px;
-}
-.kicker span {border-left:1px solid var(--line);padding-left:10px;line-height:1.15}
-h1 {font-size:clamp(34px,5.48vw,70px);font-weight:800;line-height:1.22;margin:19px 0 15px;letter-spacing:.012em}
-h1 span {color:var(--accent)}
-.sub {font-size:clamp(16px,1.66vw,22px);letter-spacing:.055em;font-weight:500}
-nav {position:sticky;top:0;z-index:10;background:#0b1221f5;backdrop-filter:blur(14px);border-block:1px solid var(--line)}
-nav .wrap {counter-reset:chapter}
-nav a {justify-content:center;position:relative;min-height:56px;gap:10px;font-size:15px;color:var(--body);counter-increment:chapter}
-nav a::before {content:counter(chapter,decimal-leading-zero);font:12px var(--mono);color:var(--muted)}
-nav a[aria-current],nav a[aria-current]::before {color:var(--gold);font-weight:650}
-nav a[aria-current]::after {content:"";width:100%;height:2px;position:absolute;bottom:-1px;background:linear-gradient(90deg,transparent,var(--gold) 20% 80%,transparent)}
+.example{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:21px 24px;border-left:3px solid var(--jade);background:#102632;margin-bottom:20px}
+.example small{color:#94ccc9}.example strong{display:block;font-size:23px;margin-top:6px}.example em{color:var(--jade);font-size:18px}.example b{color:var(--gold)}.example p{font-size:14px}
+@media(max-width:820px){.example{grid-template-columns:1fr;gap:10px;padding:16px}.example strong{font-size:21px}}
 
-/* 章节和强化节点 */
-section {display:grid;grid-template-columns:20% minmax(0,1fr);padding:clamp(42px,4.5vw,68px) 0;border-bottom:1px solid var(--line)}
-section>div {min-width:0;max-width:825px}
-aside {display:flex;align-items:center;align-self:start;gap:12px;color:var(--muted);font-size:14px;letter-spacing:.05em;line-height:1.4}
-aside em {font:600 18px/1.25 var(--mono);color:var(--accent);padding-right:12px;border-right:1px solid var(--line)}
-h2 {font-size:clamp(24px,2.5vw,34px);line-height:1.48;letter-spacing:.01em;text-wrap:balance}
-h3 {font-size:17px;line-height:1.65;margin-bottom:5px}
-p {color:var(--body);text-wrap:pretty}
-h2+p,p+p,details+p {margin-top:15px}
-strong {font-weight:650;color:var(--ink)}
-article p a,.sources a {color:var(--blue);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.caption,.note,.legend,figcaption small {font-size:13px;color:var(--muted);font-weight:400;line-height:1.75}
-.caption {display:flex;align-items:center;gap:10px;color:var(--gold);margin-bottom:10px}
-.dot {width:7px;height:7px;transform:rotate(45deg);background:currentColor;margin-left:2px}
-.nodes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin:30px 0 18px}
-.nodes div {--tone:var(--accent);padding-top:14px;border-top:1px solid var(--line);position:relative}
-.nodes div::before {content:"";position:absolute;left:0;top:-1px;width:38px;height:2px;background:var(--tone)}
-.nodes div+div {--tone:var(--blue)}
-.nodes div:last-child {--tone:var(--gold)}
-.nodes b {font:700 35px/1.1 var(--mono);letter-spacing:-.04em;color:var(--tone)}
-.nodes small {font:500 14px/1.3 sans-serif}
-.nodes h3 {margin-top:6px}
-.nodes p,.protocol p,.sources p {font-size:15px}
-
-/* 交互演算 */
-figure {
-  margin:28px 0 20px;background:var(--panel);padding:clamp(18px,2.35vw,30px);
-  clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,0 100%);
-}
-figcaption {font-size:19px;font-weight:600;flex-wrap:wrap;gap:2px 14px;margin-bottom:18px}
-.seg,.legend {display:flex;flex-wrap:wrap;gap:8px}
-.seg button {font-size:14px;line-height:1.5;min-height:39px;background:var(--slot);padding:8px 15px;color:var(--body);border-radius:4px}
-.seg button:hover {color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.seg button[aria-pressed=true] {background:var(--accent);color:var(--on-color);font-weight:650}
-.slide {flex-wrap:wrap;font-size:14px;gap:3px;margin:20px 0 15px;font-weight:500;color:var(--body)}
-input[type=range] {width:100%;min-width:0;height:28px;margin:0;accent-color:var(--accent)}
-output {color:var(--accent);font-weight:650;font-size:16px}
-.lineHead {font-size:14px;flex-wrap:wrap;gap:2px 10px;margin:14px 0 6px}
-.lineHead b {font-weight:600}
-.lineHead small {font-size:13px;color:var(--muted);margin-left:12px}
-.seq {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.5vw,7px)}
-.seq.nine {grid-template-columns:repeat(9,minmax(0,1fr))}
-.hit {display:grid;place-items:center;background:var(--slot);color:var(--body);text-align:center;min-height:45px;border-radius:3px;font:500 15px var(--mono)}
-.hit.blue,.hit.yellow,.hit.extra {color:var(--on-color);font-weight:700}
-.hit.blue {background:var(--blue)}
-.hit.yellow {background:var(--gold);box-shadow:inset 0 -4px var(--blue)}
-.hit.extra {background:var(--purple)}
-.hit.off {opacity:.38}
-.legend {margin-top:16px;gap:9px 18px}
-.legend span::before {content:"";width:11px;height:11px;background:var(--slot);border-radius:2px;margin-right:7px}
-.legend span+span::before {background:var(--blue)}
-.legend span:last-child::before {background:var(--gold)}
-.insight {border-top:1px solid var(--line);margin-top:19px;padding-top:15px;font-size:15px;color:var(--ink);line-height:1.85;font-weight:500}
-details {margin-top:21px;border-top:1px solid var(--line);font-size:15px}
-summary {list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;color:var(--blue);font-weight:500;padding:14px 0 6px;gap:14px}
-summary::-webkit-details-marker {display:none}
-summary::after {content:"＋";color:var(--accent);font-size:18px}
-details[open] summary::after {content:"−"}
-details ol {padding:12px 0 12px 26px;color:var(--body)}
-.math {padding:15px 20px;border-left:2px solid var(--accent);background:var(--panel);margin:14px 0;line-height:2;overflow-wrap:anywhere}
-.pairs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
-.pairs .slide {margin-top:0}
-.timeline {
-  height:22px;position:relative;border-radius:3px;overflow:hidden;
-  background:linear-gradient(90deg,var(--line) 1px,transparent 1px) repeat-x 0 0/10% 100% var(--slot);
-}
-.timeline i {position:absolute;height:100%;background:var(--blue)}
-.timeline.current i {background:var(--gold)}
-.time-axis {display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted);margin:7px 0 16px}
-table {width:100%;margin:16px 0;border-collapse:collapse;text-align:right;font-size:15px}
-th,td {padding:8px 5px;border-bottom:1px solid var(--line)}
-th {font-size:14px;font-weight:500}
-td:first-child,th:first-child {text-align:left}
-td:first-child,th,#speedBody tr:first-child {color:var(--muted)}
-tbody tr:last-child td {border:none}
-#speedBody tr:last-child {color:var(--accent);font-weight:650}
-.protocol h3 {margin-top:24px;color:var(--ink)}
-.downloads {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:24px 32px}
-.downloads a {background:var(--panel);border-radius:4px;padding:13px 15px;font-size:15px;gap:5px}
-.downloads span {font:600 13px var(--mono);color:var(--accent);white-space:nowrap}
-.downloads a:hover {background:var(--slot)}
-code {font:14px var(--mono);color:var(--accent)}
-.sources {list-style:none;padding:0 0 20px}
-.sources li {padding:13px 0;border-top:1px solid var(--line)}
-.sources li>a {font-weight:500}
-.sources li p {font-size:14px}
-footer {padding:26px 0 42px;color:var(--muted)}
-
-@media screen and (max-width:960px) {
-  .wrap {width:90%}
-  section {grid-template-columns:minmax(0,1fr);gap:15px;padding:38px 0}
-  section>div {max-width:none}
-  .nodes {gap:20px}
-  .seg button {padding-inline:12px}
-  .cover {padding-block:32px}
-}
-@media screen and (max-width:850px) {
-  .mast {height:65px}
-}
-@media screen and (max-width:650px) {
-  .mast {height:59px}
-  .brand {font-size:15px;gap:6px;letter-spacing:.08em}
-  .brand img {width:28px;height:28px}
-  .brand small {font-size:7px;letter-spacing:.13em;margin-top:3px}
-}
-@media screen and (max-width:700px) {
-  .tools {gap:15px;font-size:13px}
-  .tools button {padding:9px}
-  .tools button span {display:none}
-  .cover {grid-template-columns:minmax(0,1fr);padding-block:34px 13px;text-align:center}
-  .cover::before,.cover::after {inset:26% 0 0;background-position:center}
-  .cover::after {mask-image:radial-gradient(ellipse 55% 54%,black,transparent)}
-  .kicker {justify-content:center;gap:12px;font-size:13px}
-  .kicker em {font-size:12px}
-  h1 {margin:13px 0 7px;font-size:clamp(26px,9.85vw,48px)}
-  .sub {font-size:16px}
-  .cover>img {width:min(80%,310px);margin:10px auto 0}
-  nav a {padding:0;min-height:48px;font-size:13px;letter-spacing:0}
-  nav a::before {display:none}
-  section {gap:10px;padding-block:32px}
-  aside {font-size:13px}
-  aside em {font-size:16px}
-  .caption {margin-bottom:8px;font-size:12px}
-  body {font-size:15px;line-height:1.86}
-  h2 {font-size:clamp(21px,5.6vw,25px);text-wrap:pretty}
-  h3 {font-size:16px}
-  .nodes {grid-template-columns:minmax(0,1fr);gap:16px;margin:22px 0 15px}
-  .nodes div {display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;padding-top:12px}
-  .nodes b {grid-row:span 2;font-size:28px}
-  .nodes small {font-size:12px}
-  .nodes h3 {margin:0 0 3px}
-  .nodes p {font-size:14px}
-  figure {margin:22px -5px 16px;padding:17px 12px}
-  figcaption {font-size:17px;margin-bottom:13px}
-  figcaption small {font-size:12px}
-  .seg {gap:6px}
-  .seg button {padding:7px 10px;font-size:13px;min-height:40px}
-  .slide {margin:15px 0 9px}
-  .lineHead {font-size:13px}
-  .lineHead small {margin-left:6px;font-size:12px}
-  .hit {min-height:35px;font-size:12px}
-  .legend {font-size:12px;margin-top:11px}
-  .insight {font-size:14px;margin-top:12px;padding-top:11px}
-  .pairs {gap:10px;grid-template-columns:minmax(0,1fr)}
-  .pairs .slide {gap:0;margin-bottom:4px}
-  table {font-size:13px}
-  th {font-size:12px}
-  td,th {padding:7px 2px}
-  .downloads {grid-template-columns:minmax(0,1fr);gap:8px}
-  .math {padding:11px;font-size:14px}
-}
-@media (prefers-reduced-motion:reduce) {
-  :root {scroll-behavior:auto}
-  * {transition:none}
-}
-@media print {
-  :root {
-    color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact;
-    --bg:white;--panel:#f2f6fb;--slot:#d9e3f0;--ink:#0b1221;--body:#1a2941;
-    --muted:#435775;--line:#cbd7e4;--accent:#00695f;--blue:#15518e;--gold:#8d4b03;
-    --purple:#6448a4;--on-color:white;
-  }
-  nav,.tools,footer,input[type=range],.seg button[aria-pressed=false],.downloads,.cover::before,.cover::after,summary::after {display:none}
-  .wrap {width:100%}
-  header {background:white}
-  .brand small {color:var(--muted)}
-  .mast {height:48px}
-  .cover {grid-template-columns:60% 40%;padding:15px 0}
-  h1 {font-size:23pt}
-  h2 {font-size:18pt}
-  body,p,.nodes p,.note,details,.sources li p,.protocol p {font-size:10pt}
-  section {display:block;padding:18px 0}
-  aside {margin-bottom:10px}
-  aside,h2,h3,summary {break-after:avoid}
-  figure,.nodes,.math,table,.sources li,.protocol p {break-inside:avoid}
-  figure {padding:14px;margin:14px 0;clip-path:none}
-  .hit {min-height:28px}
-  .nodes {gap:16px}
-}
+.monitor{margin:0 0 16px;font-size:13px;color:#adbed5}
+.monitor strong{color:#d7ecff;font-size:14px}.monitor svg{display:block;width:100%;height:66px;background:repeating-linear-gradient(0deg,#354d623b 0 1px,transparent 1px 21px);margin:6px auto}
+#latest{color:var(--jade)}.monitor small{color:var(--gold);font-size:12px}
+@media(max-width:820px){.monitor{display:none}}
+.screen{overflow-wrap:anywhere}
+@media(min-width:821px) and (max-width:1000px){.readouts b{font-size:16px}}
 
 </style>
-  </head>
-<body id="top">
-<header><div class="wrap mast">
-  <a class="brand" href="./index.html"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTI0IDEgOSA5LTQgNC01LTUtNSA1LTQtNFoiIGZpbGw9IiNGRkRGOTgiLz4KICA8cGF0aCBkPSJNMTEgMTMgMiAyMmwyMiAyNCAyMi0yNC05LTktNCA0IDUgNS0xNCAxNS0xNC0xNSA1LTVaIiBmaWxsPSIjRURCNjVFIi8+CiAgPHBhdGggZD0ibTE0IDIxIDEwLTkgMTAgOS0xMCAxMloiIGZpbGw9IiM4M0Y3RUQiLz4KICA8cGF0aCBkPSJtMTQgMjEgMTAgMiAxMC0yLTEwIDEyWiIgZmlsbD0iIzI4QjhDRSIvPgogIDxwYXRoIGQ9Im0yNCAxMiAxMCA5LTEwIDJaIiBmaWxsPSIjREZmZmZmIi8+Cjwvc3ZnPgo=" alt="" width="36" height="36"><span>顾晋京<small lang="en">PORTFOLIO</small></span></a>
-  <div class="tools"><a href="./index.html#projects">← 项目目录</a><button id="print" type="button" aria-label="打印或存为 PDF"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg><span>打印 / 存为 PDF</span></button></div>
+  <style>
+#verify [hidden]{display:none!important}
+#verify .cmp-pair{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;margin-top:22px;color:#a3b5ce;font:inherit;font-size:13px;line-height:1.65;font-variant-numeric:tabular-nums}
+#verify .cmp-pair>*{min-width:0}
+#verify .cmp-screen,#verify .cmp-readings{background:#111d32;border:1px solid #293b53;border-radius:12px;overflow:hidden}
+#verify .cmp-screen{display:grid;grid-template:100%/100%;place-items:center;aspect-ratio:16/9;background:linear-gradient(145deg,#15273d,#091422)}
+#verify video{display:block;width:100%;height:100%;min-height:0;object-fit:contain;background:#060c16}
+#verify #pick{display:grid;justify-items:center;gap:10px;text-align:center}
+#verify svg{color:#60e8db}
+#verify button{font:inherit;padding:5px 9px;min-height:34px;color:#60e8db;background:none;border:0;border-radius:6px;cursor:pointer}
+#verify button:disabled{opacity:.48;cursor:default;text-decoration:none}
+#verify #pick button{background:#60e8db;color:#0b1221;font-size:14px;padding:7px 18px;font-weight:650}
+#verify button:hover{filter:brightness(1.15);text-decoration:underline}
+#verify .cmp-readings{padding:18px 21px;display:grid;align-content:space-evenly;gap:9px}
+#verify .cmp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between;color:#edf4ff}
+#verify .cmp-metrics{display:grid;align-items:center;grid-template-columns:.89fr 1.14fr 1fr 1fr;gap:10px 6px;text-align:right;padding:11px 0;border-block:1px solid #293b53;overflow-wrap:anywhere}
+#verify .cmp-metrics>:nth-child(4n+1){text-align:left}
+#verify label{color:#edf4ff}
+#verify input{min-width:0;width:100%;height:35px;padding:4px 6px;text-align:right;appearance:textfield;border-radius:5px;border:1px solid #415677;background:#0b1221;color:#edf4ff;font:inherit}
+#verify input::-webkit-inner-spin-button{appearance:none}
+#verify input:invalid{border-color:#ffa585}
+#verify #when{width:76px}
+#verify strong{font-size:15px;color:#60e8db}
+#verify output{white-space:pre-line;color:#f4c77f;line-height:1.34}
+@media(max-width:860px){#verify .cmp-pair{grid-template-columns:1fr;gap:12px}}
+@media(max-width:490px){#verify .cmp-readings{padding:13px 10px}#verify .cmp-pair,#verify strong{font-size:12px}#verify .cmp-metrics{gap:9px 4px}#verify .cmp-screen{min-height:158px}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap line">
+  <a class="back" href="./index.html#projects">‹　作品集</a>
+  <nav aria-label="研究目录"><a href="#unit">棋子</a><a href="#math">模型</a><a href="#lab">模拟</a><a href="#verify">验证</a></nav>
 </div></header>
-<main>
-  <div class="wrap cover">
-    <div>
-      <div class="kicker"><em lang="en">Project 01</em> <span>《王者万象棋》 S2</span></div>
-      <h1>以棋子<span>狄仁杰</span>为例</h1>
-      <p class="sub">攻速收益与技能强化节点研究</p>
-    </div>
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTQwIDM2NiIgZmlsbD0ibm9uZSI+Cjx0aXRsZT7nrKwgM+OAgTYg5Ye755qE6JOd54mM5LiO56ysIDEwIOWHu+eahOm7hOeJjDwvdGl0bGU+CjxkZWZzPgogIDxyYWRpYWxHcmFkaWVudCBpZD0iaGFsbyI+PHN0b3Agc3RvcC1jb2xvcj0iIzM4OWJmZiIgc3RvcC1vcGFjaXR5PSIuNTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjZkZjciIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbGVhbSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZmZmYyIvPjxzdG9wIG9mZnNldD0iLjI1IiBzdG9wLWNvbG9yPSIjZmZmYmQ0IiBzdG9wLW9wYWNpdHk9Ii41NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZGE4YSIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIuMTgiIHgyPSIuODkiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNzhkZGQiLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iIzE1NDliMyIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMwODFkNjEiLz48c3RvcCBvZmZzZXQ9Ii43NiIgc3RvcC1jb2xvcj0iIzE2NDliZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwOGFkZCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJhbWJlciIgeDI9Ii43NyIgeTI9IjEiPgogICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjBhMyIvPjxzdG9wIG9mZnNldD0iLjIxIiBzdG9wLWNvbG9yPSIjZWZhMDMyIi8+PHN0b3Agb2Zmc2V0PSIuNDEiIHN0b3AtY29sb3I9IiNhZTU1MTYiLz48c3RvcCBvZmZzZXQ9Ii43MiIgc3RvcC1jb2xvcj0iI2U3OGYyMyIvPjxzdG9wIG9mZnNldD0iLjkiIHN0b3AtY29sb3I9IiNmZmQzNjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmExMjciLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0icmltIiB4Mj0iLjMiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIuMjYiIHN0b3AtY29sb3I9IiNmZmRmODQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDU3YzFmIi8+PHN0b3Agb2Zmc2V0PSIuNzIiIHN0b3AtY29sb3I9IiNmZmZiZDIiLz48c3RvcCBvZmZzZXQ9Ii44OSIgc3RvcC1jb2xvcj0iI2VmOWUzZSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZGI2NiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJpY2UiIHgyPSIuMzMiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiM4NGZhZmEiLz48c3RvcCBvZmZzZXQ9Ii40NiIgc3RvcC1jb2xvcj0iIzJjNzVlNSIvPjxzdG9wIG9mZnNldD0iLjc2IiBzdG9wLWNvbG9yPSIjNmFkOWZmIi8+PHN0b3Agb2Zmc2V0PSIuOTMiIHN0b3AtY29sb3I9IiMyNDgyZmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5YmZmZmEiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZmxhcmUiIHgxPSIxIiB4Mj0iLjIiIHkyPSIxIj4KICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjA2Ii8+PHN0b3Agb2Zmc2V0PSIuMTkiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iLjI5Ii8+PHN0b3Agb2Zmc2V0PSIuMTk1IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4wOCIvPjxzdG9wIG9mZnNldD0iLjQ5IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii4wOCIvPjxzdG9wIG9mZnNldD0iLjgxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxwYXRoIGlkPSJzdGFyIiBkPSJNMC0xOFExLTEgMTQgMFExIDEgMCAxOFEtMSAxLTE0IDBRLTEtMSAwLTE4WiIvPgogIDxwYXRoIGlkPSJjdXQiIGQ9Ik0tODAtMTAzLTY0LTExOUg2NEw4MC0xMDNWMTAzTDY0IDExOUgtNjRMLTgwIDEwM1oiLz4KICA8cGF0aCBpZD0idHJpbSIgZD0iTS03Mi02MEgtNDhMLTI3LTgxVi0xMDlNNzItNjBINDhMMjctODFWLTEwOU0tNjgtNjhILTUxTC0zNS04NFYtMTAwTTY4LTY4SDUxTDM1LTg0Vi0xMDBNLTE0LTk2IDAtMTEwIDE0LTk2IDAtODJaIi8+CiAgPGcgaWQ9ImZhY2UiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIj4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2N1dCIgdHJhbnNmb3JtPSJzY2FsZSguOTMgLjk1KSIgc3Ryb2tlLW9wYWNpdHk9Ii45MiIvPgogICAgPHBhdGggZD0iTS03NC01OVY1Nk03NC01OVY1Nk0tNTktMTE0SC0zNE0zNCAxMTRINTkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN0cmltIi8+PHVzZSB4bGluazpocmVmPSIjdHJpbSIgdHJhbnNmb3JtPSJyb3RhdGUoMTgwKSIvPgogICAgPHBhdGggZD0iTTAtOTcgNjggMCAwIDk3LTY4IDBaTTAtODAgNjggMCAwIDgwLTY4IDBaTS02OC01MCA2OCA1ME02OC01MC02OCA1MCIgb3BhY2l0eT0iLjQzIi8+CiAgICA8cGF0aCBkPSJNMC05Ni02NyAwLTM5LTU5Wk0wIDk2IDY3IDAgMzkgNTlaTS02NyAwLTM4IDU3LTY1IDM5Wk02NyAwIDM4LTU3IDY1LTM5WiIgZmlsbD0iY3VycmVudENvbG9yIiBvcGFjaXR5PSIuMTkiLz4KICAgIDxwYXRoIGQ9Ik0tNjggNDMgMCA5NCA2OCA0M00tNjgtNDMgMC05NCA2OC00MyIgc3Ryb2tlLWRhc2hhcnJheT0iMS41IDQiIG9wYWNpdHk9Ii42MiIvPgogICAgPHBhdGggZD0iTTAtMTA0IDctOTYgMC04OC03LTk2Wk0wIDEwNCA3IDk2IDAgODgtNyA5NlpNLTY5LTEwMFYtOTJMLTUzLTEwOEgtNjFaTTY5IDEwMFY5Mkw1MyAxMDhINjFaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICAgIDxwYXRoIGQ9Ik0tODAtNDhWLTk3TC01OC0xMTlILTM2TTgwIDQ4Vjk3TDU4IDExOUgzNiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIHI9IjU3IiBzdHJva2UtZGFzaGFycmF5PSIxNiAxOS44MSIvPgogICAgPGNpcmNsZSByPSI1MiIgc3Ryb2tlLWRhc2hhcnJheT0iMSA0LjEiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgICA8cGF0aCBkPSJNMC02NyAxNC01MSAwLTYwLTE0LTUxWk0wIDY3IDE0IDUxIDAgNjAtMTQgNTFaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICA8L2c+CiAgPGcgaWQ9ImdlbSI+CiAgICA8Y2lyY2xlIHI9IjQ1IiBzdHJva2U9IiM3ZWVhZmEiIGZpbGw9IiMwNzFjNWMiLz4KICAgIDxjaXJjbGUgcj0iNDUiIGZpbGw9InVybCgjaGFsbykiLz4KICAgIDxwYXRoIGQ9Ik0wLTM4IDEyLTEyIDM2IDAgMTIgMTIgMCAzOC0xMiAxMi0zNiAwLTEyLTEyWiIgZmlsbD0iIzYxZWNmZiIvPgogICAgPHBhdGggZD0iTTAtMzhWMEgtMzZMLTEyLTEyWk0wIDM4VjBIMzZMMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgogICAgPHBhdGggZD0iTTAtMzhWMEwxMi0xMlpNMzYgMEgwTDEyIDEyWk0wIDM4VjBMLTEyIDEyWk0tMzYgMEgwTC0xMi0xMloiIGZpbGw9IiMyNzg1ZWEiLz4KICAgIDxwYXRoIGQ9Ik0wLTE2IDEyIDAgMCAxNi0xMiAwWiIgZmlsbD0iIzBjNDNiNSIgc3Ryb2tlPSIjYzBmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxwYXRoIGQ9Ik0wLTggNSAwIDAgOC01IDBaIiBmaWxsPSJ3aGl0ZSIvPgogIDwvZz4KICA8ZyBpZD0ic2lkZSI+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNjdXQiIGZpbGw9IiMwNTBlMjciIHN0cm9rZT0iIzA0MTIyYSIgc3Ryb2tlLXdpZHRoPSI5IiB4PSItMSIgeT0iOCIvPgogICAgPHVzZSB4bGluazpocmVmPSIjY3V0IiBmaWxsPSJjdXJyZW50Q29sb3IiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjMiIHk9IjYiLz4KICAgIDxwYXRoIGQ9Ik0tNzggMTAxLTYyIDExN0gtNDdWMTI2SC02MkwtNzggMTEwWk02MSAxMTYgODAgOTdWMTA5TDYyIDEyNloiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuNDMiLz4KICA8L2c+CiAgPGcgaWQ9InNhcHBoaXJlIj4KICAgIDx1c2UgeGxpbms6aHJlZj0iI3NpZGUiIGNvbG9yPSIjMTI0ZTllIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNjdXQiIGZpbGw9InVybCgjYmx1ZSkiIHN0cm9rZT0idXJsKCNpY2UpIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2ZhY2UiIGNvbG9yPSIjNzBkY2ZmIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiNnZW0iLz4KICAgIDx1c2UgeGxpbms6aHJlZj0iI2N1dCIgZmlsbD0idXJsKCNmbGFyZSkiLz4KICA8L2c+CiAgPGcgaWQ9ImJhbCI+CiAgICA8Y2lyY2xlIHI9IjQ2IiBmaWxsPSIjNTAyOTBmIiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cGF0aCBkPSJNLTI3LTE0LTQyIDEwSC0xNFpNMjctMTQgNDIgMTBIMTRaIiBzdHJva2U9IiNmZmNmNjMiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgICA8cGF0aCBkPSJNLTQyIDlRLTI4IDMwLTEzIDlaTTQyIDlRMjggMzAgMTMgOVpNLTM4LTIxUS0yNi0xMiAwLTIyIDI2LTEyIDM4LTIxIDM0LTcgMC0xNS0zNC03LTM4LTIxWiIgZmlsbD0idXJsKCNyaW0pIi8+CiAgICA8cGF0aCBkPSJNMC0zNyA2LTI3IDItMTMgNCAyMCAxNyAyN0gtMTdMLTQgMjAtMi0xMy02LTI3Wk0tMTYgMzBIMTZMMTEgMzRILTExWiIgZmlsbD0idXJsKCNyaW0pIi8+CiAgICA8cGF0aCBkPSJNMC0yNSA3LTE4IDAtMTEtNy0xOFoiIHN0cm9rZT0iI2Y5YjQzYiIgZmlsbD0iIzZjMzIwNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPC9nPgogIDxnIGlkPSJjb2luIiBzdHJva2U9InVybCgjcmltKSI+CiAgICA8Y2lyY2xlIGN5PSI2IiByPSIzMiIgZmlsbD0iIzkzNDYxNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICA8Y2lyY2xlIHI9IjMyIiBmaWxsPSJ1cmwoI2FtYmVyKSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICA8Y2lyY2xlIHI9IjI1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIDxjaXJjbGUgcj0iMjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iMS4yIDMuMiIvPgogICAgPHBhdGggZD0iTS0xMC0xMEgxMFYxMEgtMTBaIiBmaWxsPSIjMGIxNzI5IiBzdHJva2Utd2lkdGg9IjMiLz4KICAgIDxwYXRoIGQ9Ik0tNi0xOEg2TS02IDE4SDZNLTE4LTZWNk0xOC02VjYiIHN0cm9rZS13aWR0aD0iNCIvPgogICAgPGNpcmNsZSBjeD0iLTE4IiBjeT0iLTIzIiByPSIyMCIgZmlsbD0idXJsKCNnbGVhbSkiIHN0cm9rZT0ibm9uZSIvPgogICAgPHVzZSB4bGluazpocmVmPSIjc3RhciIgeD0iLTE4IiB5PSItMjMiIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiLz4KICA8L2c+CiAgPHBhdGggaWQ9InRocmVlIiBkPSJNMCAwSDIxVjZMMTQgMTMgMjEgMTdWMjZMMTUgMzJIMFYyNkgxMkwxNCAyNFYyMEwxMSAxOEg1VjEzTDEzIDZIMFoiLz4KICA8cGF0aCBpZD0ic2l4IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMyAwSDIxTDExIDEySDE2TDIyIDE4VjI2TDE2IDMySDZMMCAyNlYxN1pNNyAxOVYyNUw4IDI2SDE0TDE1IDI1VjE5TDE0IDE4SDhaIi8+CiAgPHBhdGggaWQ9InRlbiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCA1IDcgMEgxMlYzMkg1VjlMMCAxMlpNMTcgNiAyMyAwSDMyTDM4IDZWMjZMMzIgMzJIMjNMMTcgMjZaTTI0IDhWMjRMMjYgMjZIMjlMMzEgMjRWOEwyOSA2SDI2WiIvPgogIDxnIGlkPSJ0aWxlcyIgc3Ryb2tlPSIjNWJhY2ZmIiBzdHJva2Utb3BhY2l0eT0iLjQyIiBzdHJva2Utd2lkdGg9Ii44Ij4KICAgIDxwYXRoIGQ9Ik0xNSAyNTAgMjQ1IDEyNSA1MjQgMjIzIDI5NCAzNDhaTTYxIDIyNSAzNDAgMzIzTTEwNyAyMDAgMzg2IDI5OE0xNTMgMTc1IDQzMiAyNzNNMTk5IDE1MCA0NzggMjQ4TTcxIDI3MCAzMDEgMTQ1TTEyNyAyODkgMzU3IDE2NE0xODIgMzA5IDQxMiAxODRNMjM4IDMyOCA0NjggMjAzIi8+CiAgICA8cGF0aCBkPSJNMTUgMjUwIDYxIDIyNSAxMTcgMjQ1IDcxIDI3MFpNMTI3IDI4OSAxNzMgMjY0IDIyOCAyODQgMTgyIDMwOVpNMjM4IDMyOCAyODQgMzAzIDM0MCAzMjMgMjk0IDM0OFpNNDIyIDIyOSA0NjggMjAzIDUyNCAyMjMgNDc4IDI0OFoiIGZpbGw9IiMzNTc5ZDAiIGZpbGwtb3BhY2l0eT0iLjMiLz4KICAgIDxwYXRoIGQ9Ik0xNSAyNTBWMjU3TDI5NCAzNTUgNTI0IDIzMFYyMjNNMjk0IDM0OFYzNTUiLz4KICAgIDxwYXRoIGQ9Ik0xODIgMzA5IDIzOCAzMjggMjg0IDMwM000MjIgMjI5IDQ3OCAyNDggNTI0IDIyMyIgc3Ryb2tlPSIjNjBlOGRiIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8L2c+CjwvZGVmcz4KPGVsbGlwc2UgY3g9IjI0OCIgY3k9IjE4OSIgcng9IjI0OCIgcnk9IjE3NyIgZmlsbD0idXJsKCNoYWxvKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiN0aWxlcyIvPgo8ZyBmaWxsPSIjNjBlOGRiIj4KICA8dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB4PSIxMTMiIHk9IjU1Ii8+CiAgPHBhdGggZD0iTTE0MSAzOSAxNDYgNDQgMTQxIDQ5IDEzNiA0NFpNMzggMTg1IDQzIDE5MCAzOCAxOTUgMzMgMTkwWk00NjcgMjgwIDQ3MiAyODUgNDY3IDI5MCA0NjIgMjg1WiIvPgo8L2c+Cjx1c2UgeGxpbms6aHJlZj0iI2NvaW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0OSA1MCkgcm90YXRlKDM4KSBzY2FsZSguNyAuOSkiLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU1IDE4Nykgcm90YXRlKC0yNSkiPgogIDx1c2UgeGxpbms6aHJlZj0iI3NhcHBoaXJlIi8+CiAgPHVzZSB4bGluazpocmVmPSIjdGhyZWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCAtMTAyKSBza2V3WCgtNikiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjYxIDE0NSkgcm90YXRlKC02KSI+CiAgPHVzZSB4bGluazpocmVmPSIjc2FwcGhpcmUiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNzaXgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02MCAtMTAyKSBza2V3WCgtNikiIGZpbGw9IndoaXRlIi8+CjwvZz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzcyIDE3Mikgcm90YXRlKDE2KSI+CiAgPHVzZSB4bGluazpocmVmPSIjc2lkZSIgY29sb3I9IiM5MjUxMWQiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNjdXQiIGZpbGw9InVybCgjYW1iZXIpIiBzdHJva2U9InVybCgjcmltKSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgPHVzZSB4bGluazpocmVmPSIjZmFjZSIgY29sb3I9IiNmZmYxYTkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNiYWwiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNjdXQiIGZpbGw9InVybCgjZmxhcmUpIi8+CiAgPGNpcmNsZSBjeD0iODAiIGN5PSItODYiIHI9IjM0IiBmaWxsPSJ1cmwoI2dsZWFtKSIvPgogIDxlbGxpcHNlIGN4PSItMTciIGN5PSIxMTkiIHJ4PSI1MiIgcnk9IjEyIiBmaWxsPSJ1cmwoI2dsZWFtKSIvPgogIDxnIGZpbGw9IiM1MzI2MDgiPgogICAgPHVzZSB4bGluazpocmVmPSIjdGVuIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNjUgLTEwMykgc2tld1goLTYpIHNjYWxlKC44NCAuOTQpIi8+CiAgICA8dXNlIHhsaW5rOmhyZWY9IiN0ZW4iIHRyYW5zZm9ybT0icm90YXRlKDE4MCkgdHJhbnNsYXRlKC02NSAtMTAzKSBza2V3WCgtNikgc2NhbGUoLjg0IC45NCkiLz4KICA8L2c+CiAgPHVzZSB4bGluazpocmVmPSIjc3RhciIgeD0iODAiIHk9Ii04NiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8dXNlIHhsaW5rOmhyZWY9IiNjb2luIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTQgMjkxKSByb3RhdGUoLTI5KSBzY2FsZSgxLjE1IDEuMDEpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHg9IjIwMiIgeT0iMzAzIiBmaWxsPSIjOTNmZWZmIi8+Cjwvc3ZnPgo=" width="540" height="366" alt="第 3、6 击的蓝牌与百级后第 10 击的黄牌，机制示意">
+<main class="wrap">
+  <div class="intro">
+    <div class="eyebrow">PROJECT 01　 /　王者万象棋　·　S2</div>
+    <h1>狄仁杰的成长与伤害模拟</h1>
+    <p>给 38 级的狄仁杰一枚古币，10 秒内能多打多少伤害？把升级、永久攻速和解锁蓝牌拆开，就能知道收益来自哪里。</p>
+    <a class="action" href="#lab">试一枚古币 <span>↓</span></a>
   </div>
-  <nav aria-label="章节导航"><div class="wrap">
-    <a href="#coin">古币</a><a href="#damage">蓝牌</a><a href="#timing">黄牌</a><a href="#speed">迅捷</a><a href="#test">实测方案</a><a href="#refs">资料</a>
-  </div></nav>
-  <noscript>请启用 JavaScript 体验参数对照。正文及公式可直接阅读。</noscript>
-  <article class="wrap">
-    <section id="coin">
-      <aside><em>01</em> 养成决策</aside>
-      <div>
-        <div class="caption"><span class="dot"></span>研究进度　理论推演 · 待游戏内验证</div>
-        <h2>同一枚古币，给 97 级还是 98 级？</h2>
-        <p>假设两盘棋只差一级。手里各有一枚普通古币，给 97 级的狄仁杰，他会升到 99 级。给 98 级的他，正好解锁 100 级强化。一旦能打到第十次普攻，两盘棋就多了一个区别，后一盘能抽出第一张黄牌。</p>
-        <p>我想知道，<strong>战斗在第九击就结束时，冲到 100 级还值多少？</strong>先固定物攻和出手次数，分离技能本身的收益，再把攻击频率和战斗时长加回来。</p>
-        <div class="nodes">
-          <div><b>10<small> 级</small></b><h3>加快出手</h3><p>主动技能「迅捷」的基础攻速加成从 40% 提到 90%，持续 5 秒。</p></div>
-          <div><b>40<small> 级</small></b><h3>每三击抽蓝牌</h3><p>蓝牌造成 150% 物攻的物理伤害。原普攻伤害是否保留，有待验证。</p></div>
-          <div><b>100<small> 级</small></b><h3>第十击带控制</h3><p>普攻全部换成蓝牌，每十击抽一张黄牌，附加 0.5 秒眩晕。</p></div>
+  <section class="chapter" id="unit">
+    <h2><small>01</small>棋子与技能</h2>
+    <div class="unit">
+      <div><h3>狄仁杰 <span>河洛　/　三阶　/　远程</span></h3>
+      <p>商店或拍卖可获得。普通古币给河洛棋子升 2 级，狄仁杰每吃一枚还永久加 5% 攻速，觉醒后每枚加 10%。升到 40 和 100 级时，普攻的出牌规则也会变化。</p></div>
+      <div class="sheet"><div class="line"><strong>1 级基础面板</strong><a href="https://wxq.qq.com/cp/a20260707sfgw/index.html#page4">腾讯图鉴 ↗</a></div>
+      <dl id="facts"></dl></div>
+    </div>
+    <div class="nodes">
+      <article><b>初始</b><h3>迅捷</h3><p>施放后增加 40% 基础攻速，持续 5 秒。施放前已满攻速时，改为增加 3% 物攻，至多三层。</p></article>
+      <article><b>10 级</b><h3>提高出手频率</h3><p>迅捷的攻速加成升至 90%。持续时间不变，单次普攻倍率不随之提高。</p></article>
+      <article><b>40 级</b><h3>每三击一张蓝牌</h3><p>蓝牌造成相当于物攻 150% 的物理伤害。第 3、6、9 击是检验结算方式的关键。</p></article>
+      <article><b>100 级</b><h3>每击蓝牌，十击黄牌</h3><p>全部普攻换成蓝牌。每十击另出黄牌，眩晕 0.5 秒。黄牌只计控制，暂不加伤害。</p></article>
+    </div>
+    <p class="fine">技能与普通古币按 <a href="https://wxqgonglue.com/cards/heroes/H010/">S2 v2.2.2 卡面整理 ↗</a>。精致古币能升 4 级，是否同样触发永久攻速尚需验证，模拟只喂普通古币。</p>
+  </section>
+  <section class="chapter" id="math">
+    <h2><small>02</small>从面板推到每一次命中</h2>
+    <p>下面的成长曲线复现<a href="https://hokace.wiki/zh/heroes/di-renjie/">资料库的等级面板</a>。数值来自公开快照，尚未用客户端录像拟合。</p>
+    <div class="mathbox">
+      <div class="plot">
+        <div class="toggle" id="metric" role="group" aria-label="查看属性关系"><button data-line="atk" aria-pressed="true">物攻</button><button data-line="hp">生命</button><button data-line="as">基础攻速</button><button data-line="coin">古币收益</button></div>
+        <svg id="growth" viewBox="0 0 510 217" role="img" aria-label="属性成长曲线"></svg>
+        <div class="line sample"><label for="sample" id="axis"></label><output id="sampleOut"></output></div>
+        <input type="range" id="sample" min="1" max="200" value="40">
+      </div>
+      <div class="rules">
+        <h3>等级与基础属性</h3>
+        <div class="math">L = 起始等级 + 2 × 普通古币数<br>A₀ = round[36 × (1 + 0.05 × (L − 1))]<br>H₀ = 210 + 21 × (L − 1)</div>
+        <p>每级约增 1.8 物攻、21 生命。基础双防均为 14。基础攻速 S₀ 从每秒 1 次起，在 10、40、100、150、200 级各增加 0.05 次/秒。</p>
+        <h3>古币与攻速</h3>
+        <div class="math">B = 0.05 × 觉醒前枚数 + 0.10 × 觉醒后枚数<br>S(t) = min{上限, S₀(L) × [1 + B + 其他加成 + 迅捷(t) − 减速(t)]}</div>
+        <p>按用币当下的觉醒状态记录。常规上限暂取 4 次/秒。先看同等级差异，再看古币将棋子推过技能门槛的额外收益。</p>
+      </div>
+    </div>
+    <details class="logic" open><summary>输出表达式与结算口径</summary>
+      <div class="logicgrid">
+        <div><h3>每击伤害</h3><div class="math">Dᵢ = A(tᵢ) × Mᵢ × 暴击系数 × (1 + 增伤) × K / (K + 物防) × (1 − 减伤)</div>
+        <p>纯物理攻击时，普通攻击倍率 M 取 1，蓝牌默认取 1.5。如果蓝牌在 40～99 级追加，改成 2.5。K 暂取 40。暴击期望系数为 1 + 暴击率 × (暴伤倍率 − 1)。</p></div>
+        <div><h3>时间与累计输出</h3><div class="math">∫<sub>tᵢ</sub><sup>tᵢ₊₁</sup> S(t) dt = 1<br>D(T) = Σ<sub>0 ≤ tᵢ &lt; T</sub> Dᵢ　　DPS = D(T) / T</div>
+        <p>以第一次命中为 0 秒。攻速改变时保留普攻进度。总伤害含溢出，实际扣血封顶于剩余生命。真伤转化部分暂按不受物防与减伤影响处理，再检查单击上限。</p></div>
+      </div>
+    </details>
+    <p class="fine">参考<a href="https://whatsyour.fun/mechanics">社区机制校准</a>与<a href="https://hokace.wiki/zh/calculators/dps/">固定目标计算</a>。加成相加、回蓝和取整均可能存在版本差异。天赋与棋手按面板增量输入。技能效果是否作用于迅捷或蓝牌未证实，默认不传递。</p>
+  </section>
+  <section class="chapter" id="lab">
+    <h2><small>03</small>伤害模拟盘</h2>
+    <div class="example"><div><small>10 秒模型预测　·　待实测</small><strong>1,133 → 1,590　<em>+40.3%</em></strong></div><p>空装，未觉醒，零防锁血木桩，满蓝自动施放。先固定 11 击，升级带来 <b>+33</b>，三张蓝牌替换普攻带来 <b>+159</b>。古币加速让第 12 击蓝牌赶上窗口，带来 <b>+159</b>，此时刚好满蓝，迅捷又让第 13 击赶上，带来 <b>+106</b>。合计多 457 点，拆分顺序影响各项归因。</p></div>
+    <div class="line lead"><p>从 38 级开始，先喂一枚普通古币，再按播放。修改配置会重新计算整场。</p><button class="text" id="reset">恢复初始配置</button></div>
+    <div class="bench">
+      <aside>
+        <div class="monitor">
+          <div class="line"><strong>累计伤害</strong><span id="latest"></span></div>
+          <svg viewBox="0 0 290 68" role="img" aria-label="累计伤害。虚线为关闭迅捷的同配置结果，亮色为播放进度。">
+            <path id="baseline" stroke="#e8bc79" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
+            <path id="projected" stroke="#356578" stroke-width="2" fill="none"/>
+            <path id="progress" stroke="#60e8db" stroke-width="2.4" fill="none"/>
+            <circle id="cursor" fill="#8cfff3" r="3.3"/>
+          </svg>
+          <div class="line"><span id="moment"></span><small>虚线为关闭迅捷</small></div>
         </div>
-        <p class="note">依据 <a href="#src-skill">S2 技能卡面整理</a>。普通古币使河洛棋子升 2 级，狄仁杰还获得永久攻速，未觉醒时为 5%，觉醒后为 10%。不计精致古币、额外触发或连锁升级。</p>
-        <figure>
-          <figcaption>一枚古币改变了哪一击？<small>固定出手次数 · 只看触发</small></figcaption>
-          <div class="seg choices" id="levels" role="group" aria-label="用币前后的等级">
-            <button data-level="8">8 → 10</button><button data-level="38">38 → 40</button><button data-level="97">97 → 99</button><button data-level="98" aria-pressed="true">98 → 100</button><button data-level="100">100 → 102</button>
-          </div>
-          <label class="slide">普攻次数 <output for="n" id="nLab">10 次</output><input id="n" type="range" min="1" max="12" value="10"></label>
-          <div id="tracks"></div>
-          <div class="legend"><span>普通攻击</span><span>蓝牌</span><span>黄牌触发</span></div>
-          <p class="insight" id="coinText" aria-live="polite"></p>
-        </figure>
-        <details>
-          <summary>怎样单独算出一枚古币的收益？</summary>
-          <p>对同一段战斗时间 T，分别求用币前后造成的总伤害 D。新增伤害等于两者之差，相对收益等于新增伤害除以原伤害。原伤害为零时只报绝对量。眩晕时间另算。</p>
-          <ol>
-            <li>用 98 级面板和原技能，算出用币前伤害 D₀。</li>
-            <li>只换成 100 级基础面板，得到 D₁。</li>
-            <li>再增加古币带来的永久攻速，得到 D₂。</li>
-            <li>最后启用 100 级技能，得到 D₃。</li>
-          </ol>
-          <p>相邻两步的差依次代表成长、攻速和技能强化。中间两步是人为构造的对照。攻速与出牌会互相影响，调换计算顺序也会改变分项收益。97 → 99 和 100 → 102 用作相邻参照，不能直接相减来估计百级强化。</p>
-        </details>
-      </div>
-    </section>
-    <section id="damage">
-      <aside><em>02</em> 逐击伤害</aside>
-      <div>
-        <h2>第三击，打出一段还是两段伤害？</h2>
-        <p>假设物攻为 A，普通攻击造成 1A 伤害。蓝牌如果替换普攻，第三击总计 1.5A。如果另外追加蓝牌，第三击就是 2.5A。算到第九击，替换假设下的总伤害从 10.5A 提高到 13.5A，提升约 28.6%。追加假设下，两档都是 13.5A。</p>
-        <figure>
-          <figcaption>第一张黄牌之前<small>每格为一次普攻的总物攻倍率</small></figcaption>
-          <div class="seg" id="blue" role="group" aria-label="40 至 99 级蓝牌结算假设"><button data-extra="0" aria-pressed="true">蓝牌替换普攻</button><button data-extra="1" aria-pressed="false">额外追加蓝牌</button></div>
-          <label class="slide">连续命中 <output id="hitsLab" for="hits">9 次</output><input id="hits" type="range" min="1" max="9" value="9"></label>
-          <div id="damageRows"></div>
-          <p id="damageText" class="insight" aria-live="polite"></p>
-        </figure>
-        <p><strong>即使九击总量相同，击杀也可能提前。</strong>在追加假设下，若击败敌人需要累计 12A 伤害，40–99 级的前八击累计 11A，必须等第九击。100 级在第八击就达到 12A。对残血目标来说，伤害在第几击到账很关键。</p>
-        <details>
-          <summary>展开逐击公式与边界条件</summary>
-          <p>从零计数，同一目标连续命中，不计暴击、防御和取整。N 是普攻动作数，追加伤害不多算一次。令 B = ⌊N / 3⌋，只计算第 1 至 9 击。</p>
-          <div class="math">未解锁蓝牌　D = AN<br>替换假设　　D = A(N + 0.5B)<br>追加假设　　D = A(N + 1.5B)<br>100 级　　　D = 1.5AN</div>
-          <p>100 级暂按每击只出一张蓝牌计算，不延续每三击独立追加的效果。第十击是否保留蓝牌伤害、换目标是否重置计数，均待实测。用币图只标触发，不推断两种牌同时出现时的伤害。</p>
-        </details>
-      </div>
-    </section>
-    <section id="timing">
-      <aside><em>03</em> 平衡性实验</aside>
-      <div>
-        <h2>第十击，赶得上对方第一次施法吗？</h2>
-        <p>把第一击命中记作 0 秒。若狄仁杰每秒稳定命中两次，第十击在 4.5 秒到达。假设敌方在第 4 秒施法，首张黄牌就晚了半秒。现在只改抽牌间隔，观察对方还剩多少行动时间。</p>
-        <figure>
-          <figcaption>黄牌触发时间轴<small>100 级 · 10 击为卡面规则，8 和 12 击为设计实验</small></figcaption>
-          <div class="pairs">
-            <label class="slide">每秒命中 <output for="rate" id="rateLab">2 次</output><input id="rate" type="range" min="0.5" max="5" step="0.1" value="2"></label>
-            <label class="slide">观察时长 <output for="duration" id="durLab">5 秒</output><input id="duration" type="range" min="1" max="15" step="0.5" value="5"></label>
-          </div>
-          <div id="timeRows"></div>
-          <p class="note">色带表示理论眩晕区间。观察窗包含起点、不含终点，窗口外的时间不计。假设没有免控、弹道变化或施法停顿。</p>
-          <p class="insight" id="timeText" aria-live="polite"></p>
-        </figure>
-        <p><strong>先保留 10 击作为基线。</strong>缩到 8 击可能更早干扰施法，拉到 12 击则可能让短局里一次控制也打不出来。需要对照真实场次的首张黄牌时点、敌方首次施法时点、目标是否免控和有效眩晕时长，才能判断改动是否值得。</p>
-        <details>
-          <summary>如何计算触发时点和控制时长？</summary>
-          <div class="math">命中时刻　tᵢ = (i − 1) / r<br>窗口内普攻数　N(T) = ⌈rT⌉<br>黄牌数　Y = ⌊N(T) / k⌋<br>首张黄牌　tₖ = (k − 1) / r</div>
-          <p>r 为恒定有效命中频率，k 为抽牌间隔。计算 [0, T) 内所有眩晕区间的并集长度。若从战斗开始计时，还应加上首次命中的等待时间。实战变速时逐击记录命中时间。重排同一段录像的触发时点只能估计节奏，无法推导胜率。</p>
-        </details>
-      </div>
-    </section>
-    <section id="speed">
-      <aside><em>04</em> 攻速与成长</aside>
-      <div>
-        <h2>攻速满了，迅捷的 3% 算在谁身上？</h2>
-        <p>「迅捷」是狄仁杰的主动技能。假设只触发一层、没有其他攻速加成且未触顶，升到 10 级时，技能生效期间的频率由基础值的 1.4 倍变为 1.9 倍。<strong>相对提升为 35.7%</strong>，五秒内多打几次还取决于施放时的攻击进度。</p>
-        <details>
-          <summary>查看历史面板及攻速成长假设</summary>
-          <p>下表取自<a href="#src-wiki">玩家资料库的 2026.12.10 快照</a>。历史数据用来提出假设，当前版本仍需校验。不要把相邻采样点之间的数值当成已知。</p>
-          <table><thead><tr><th>等级 L</th><th>物理攻击力</th><th>面板攻速</th></tr></thead>
-            <tbody><tr><td>1</td><td>36</td><td>1.00</td></tr><tr><td>10</td><td>52</td><td>1.05</td></tr><tr><td>40</td><td>106</td><td>1.10</td></tr><tr><td>100</td><td>214</td><td>1.15</td></tr><tr><td>150</td><td>304</td><td>1.20</td></tr><tr><td>200</td><td>394</td><td>1.25</td></tr></tbody>
-          </table>
-          <p>六个点与 A(L) ≈ 36 + 1.8(L − 1) 接近，最大绝对偏差为 0.2。还需要在节点两侧补测，确认取整方式及攻速是否分段成长。</p>
-          <div class="math">S(t) = min{S上限, S₀(L) × [1 + b + q(t)]}</div>
-          <p>假设攻速百分比加算。S₀ 是未加成的基础攻速。b 暂按每枚普通古币使用时的觉醒状态分别累加 0.05 或 0.10，q 在单层迅捷有效期内取 0.4 或 0.9，其余为 0。上限、跨觉醒是否追溯和叠层刷新规则都需实测。</p>
-        </details>
-        <p>按卡面，已经达到攻速上限时，迅捷可提供 3% 物攻，最多叠三次。<a href="#src-skill">卡面整理</a>写的是物理攻击力，<a href="#src-guide">早期攻略</a>却把它解释为基础攻击力。下面分别测试装备是否计入，以及叠层是否按当前面板重新计算。</p>
-        <figure>
-          <figcaption>三种物攻假设<small>数值示例 · 同一时刻的有效层数</small></figcaption>
-          <div class="pairs">
-            <label class="slide">裸装物攻 B <output id="baseLab" for="base">300</output><input type="range" id="base" min="30" max="1200" step="1" value="300"></label>
-            <label class="slide">装备固定物攻 E <output id="gearLab" for="gear">+30</output><input type="range" id="gear" min="0" max="200" step="5" value="30"></label>
-          </div>
-          <div class="seg" id="presets" role="group" aria-label="示例属性"><button data-values="300,0">无装备</button><button data-values="300,30" aria-pressed="true">百锻刀 +30</button><button data-values="300,100">假设 +100</button><button data-values="1000,0">裸装 1000</button></div>
-          <table aria-label="迅捷叠层后物理攻击力"><thead><tr><th>层数</th><th>H1 裸装</th><th>H2 含装备</th><th>H3 复乘</th></tr></thead><tbody id="speedBody"></tbody></table>
-          <p class="insight" id="speedText" aria-live="polite"></p>
-        </figure>
-        <details><summary>查看三种假设的公式</summary>
-          <p>n 表示当前有效物攻层数，取值 0 至 3。假设没有其他增益，表内仅在显示时取到小数点后两位。</p>
-          <div class="math">H1　B + E + 0.03nB<br>H2　(B + E)(1 + 0.03n)<br>H3　(B + E) × 1.03<sup>n</sup></div>
-          <p>首层只区分装备是否计入。后两层才有机会区分加算和复乘。若三种预测都不符合，需要另查逐层取整、加成分组和增益持续时间。</p>
-        </details>
-      </div>
-    </section>
-    <section id="test">
-      <aside><em>05</em> 对战模拟</aside>
-      <div>
-        <h2>用哪几段录像检验模型？</h2>
-        <p>以下为待执行方案。按<a href="#src-official">正式服公告</a>，对战模拟可设置敌方人偶、切换视角并重置。使用 1 倍速，尽量只上狄仁杰，对面放同一个人偶。记录客户端版本、实际等级、装备、觉醒、棋手与天赋。固定距离，避免队友和额外追击干扰。</p>
-        <div class="protocol">
-          <h3>01　先录六击，判断蓝牌是否替换普攻</h3>
-          <p>选 40–99 级，保持物攻和目标防御稳定。合并每次攻击的所有伤害段，分别用第 3、6 击总伤害除以第 1、2、4、5 击均值。若减伤倍率相同且无暴击，两个预测分别是 1.5 和 2.5。若能取得 40 级前样本，再检查普通攻击基准。</p>
-          <h3>02　录到第十一击，检查黄牌和眩晕</h3>
-          <p>100 级及以上，检查第 3、6 击是否仍有额外伤害，再比较第 9、10、11 击的伤害、牌型与眩晕起止。用可受控并会施法的对手另测首次施法时间，避免把人偶不行动当成眩晕。</p>
-          <h3>03　施放迅捷，比较满速前后</h3>
-          <p>10 级前后各录一次完整增益，测施放前后普攻间隔。物攻测试另分为施放前已满速、这一次刚好触顶、施放后仍未满速三种状态。若不能直接调攻速，可用普通古币叠加，同时记录升了多少级。</p>
-          <p>在施放前就满速的条件下，先测不带百锻刀，再在同等级、同觉醒、其他装备不变时加一把零击败的<a href="#src-gear">百锻刀</a>。它初始提供 30 物攻且无法拆卸。记录开战和每次触发后的物攻与层数。两组首层的理论增量之差最多只有 0.9，整数面板不足以单独定论。</p>
+        <div class="toggle sides"><button id="ownTab" aria-pressed="true">我方　狄仁杰</button><button id="oppTab" aria-pressed="false">对手　木桩</button></div>
+        <div id="own">
+          <div class="line"><strong>当前等级 <em id="levelNow">38</em></strong><label class="check"><input type="checkbox" id="awake">已觉醒</label></div>
+          <div class="row number"><label for="level">起始等级</label><button data-step="-1" data-key="level" aria-label="降低起始等级">−</button><input id="level" type="number" min="1" max="999" value="38"><button data-step="1" data-key="level" aria-label="提高起始等级">+</button></div>
+          <div class="fast" id="tiers"><button>9</button><button>10</button><button>38</button><button>40</button><button>98</button><button>100</button></div>
+          <div class="row coins"><button id="feed" class="amber">＋ 喂古币</button><button id="undo">撤回</button><button id="clear">清空</button></div>
+          <p class="fine" id="coinNote"></p>
+          <div class="gear" id="gear"></div>
+          <label>迅捷<select id="mode"><option value="auto">满法力自动施放</option><option value="start">开局施放，之后自动</option><option value="off">不施放</option></select></label>
+          <label>生命规则<select id="life"><option value="repeat">阵亡后立即回满</option><option value="lock">锁血</option><option value="stop">阵亡结束战斗</option></select></label>
+          <details><summary>天赋与棋手加成</summary><div id="buffs"></div><p class="fine">输入两类效果实际带来的增量。临时效果按全程生效估算。</p></details>
         </div>
-        <details><summary>记录口径、复测与误差处理</summary>
-          <p>每种条件先做三场独立试验检查一致性。保留完整原速录像和原始记录，公开素材前遮挡账号。以首次命中为 0 秒，统计 [0, 10 秒) 的命中数、累计伤害、平均每秒伤害 D/T 及有效控制时长。提前结束单列，未知值留空。</p>
-          <p>同一试验编号关联条件和事件。用独立录像比对第 3、6、10 次命中时点及伤害偏差。如不能固定等级和装备，只报告合并收益。能单独控制时，再用相同起点比较不升级、单独升两级和使用古币。技能重置、帧率与取整均计入误差检查。</p>
-        </details>
-      </div>
-    </section>
-    <section id="refs">
-      <aside><em>06</em> 复现资料</aside>
-      <div>
-        <h2>模型、记录表与资料来源</h2>
-        <p>三组计算可用 Python 3.9 及以上版本复算，无需安装额外依赖。下载后运行 <code>python3 model.py</code>。两张 CSV 仅含字段名，实测记录尚未采集。</p>
-        <div class="downloads">
-          <a download="model.py" href="data:text/plain;charset=utf-8;base64,IiIi44CK546L6ICF5LiH6LGh5qOL44CL54uE5LuB5p2w55qE5LiJ5Liq54us56uL55CG6K665qih5Z6L77yM5Z2H5pyq55So5ri45oiP5a6e5rWL5qCh5YeG44CCCgpQeXRob24gMy45K++8jOebtOaOpei/kOihjCBweXRob24zIG1vZGVsLnB544CC5LuF6K6o6K6657uZ5a6a5p2h5Lu25LiL55qE5beu5byC77yMCuS4jeaooeaLn+aUu+mAn+aIkOmVv+OAgeaWveazleWBnOmhv+OAgeaatOWHu+OAgemYsuW+oeOAgeaNouebruagh+WSjOa4uOaIj+WGheWPluaVtOOAggoiIiIKCmZyb20gZnJhY3Rpb25zIGltcG9ydCBGcmFjdGlvbgpmcm9tIG1hdGggaW1wb3J0IGNlaWwsIGlzZmluaXRlCmZyb20gdHlwaW5nIGltcG9ydCBOYW1lZFR1cGxlLCBPcHRpb25hbAoKCmRlZiBhdHRhY2tfZGFtYWdlKGF0dGFjazogZmxvYXQsIG46IGludCwgbGV2ZWw6IGludCwgKiwgZXh0cmE6IGJvb2wgPSBGYWxzZSkgLT4gZmxvYXQ6CiAgICAiIiLlm7rlrprnianmlLsgQe+8jOWJjSBuIOWHu+eahOWHj+S8pOWJjeaAu+S8pOWus+OAguWPquWPliAx4oCTOSDlh7vvvIzpgb/lvIDnrKwgMTAg5Ye76buE54mM44CCIiIiCiAgICBpZiBub3QgaXNmaW5pdGUoYXR0YWNrKSBvciBhdHRhY2sgPCAwIG9yIHR5cGUobikgaXMgbm90IGludCBvciBub3QgMSA8PSBuIDw9IDk6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigi54mp5pS76aG76Z2e6LSf77yM5pmu5pS75qyh5pWw6aG75Li6IDHigJM5IOeahOaVtOaVsCIpCiAgICBpZiB0eXBlKGxldmVsKSBpcyBub3QgaW50IG9yIGxldmVsIDwgMToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCLnrYnnuqfpobvkuLrmraPmlbTmlbAiKQogICAgaWYgbGV2ZWwgPCA0MDoKICAgICAgICByZXR1cm4gYXR0YWNrICogbiAgIyDlgYforr7mma7pgJrmlLvlh7vmjIkgMSDlgI3nianmlLvnu5PnrpfjgIIKICAgIGlmIGxldmVsID49IDEwMDoKICAgICAgICByZXR1cm4gYXR0YWNrICogMS41ICogbiAgIyDlgYforr7mr4/lh7vkuLrok53niYzvvIzkuI3lj6bliqDnrKwgMyDlh7vmlYjmnpzjgIIKICAgIGJsdWUgPSBuIC8vIDMKICAgIG5vcm1hbCA9IG4gaWYgZXh0cmEgZWxzZSBuIC0gYmx1ZSAgIyDov73liqDkv53nlZnljp/mma7mlLvvvIzmm7/mjaLmiaPpmaTljp/mma7mlLvjgIIKICAgIHJldHVybiBhdHRhY2sgKiAobm9ybWFsICsgMS41ICogYmx1ZSkKCgpkZWYgc3dpZnRfYXR0YWNrKGJhc2U6IGZsb2F0LCBlcXVpcG1lbnQ6IGZsb2F0LCBzdGFja3M6IGludCA9IDMpIC0+IGRpY3Rbc3RyLCBmbG9hdF06CiAgICAiIiLlgYflrprlt7LojrflvpfmjIflrprlsYLmlbDnmoTov4XmjbfnianmlLvlop7nm4rvvIzkuI3mjqjmlq3op6bpobblvZPmrKHmmK/lkKbnu5nlsYLjgIIiIiIKICAgIGlmIG5vdCBhbGwoaXNmaW5pdGUodikgYW5kIHYgPj0gMCBmb3IgdiBpbiAoYmFzZSwgZXF1aXBtZW50KSk6CiAgICAgICAgcmFpc2UgVmFsdWVFcnJvcigi5Z+656GA54mp5pS744CB6KOF5aSH5Zu65a6a54mp5pS76aG75Li66Z2e6LSf5pyJ6ZmQ5pWwIikKICAgIGlmIHR5cGUoc3RhY2tzKSBpcyBub3QgaW50IG9yIG5vdCAwIDw9IHN0YWNrcyA8PSAzOgogICAgICAgIHJhaXNlIFZhbHVlRXJyb3IoIuWxguaVsOmhu+S4uiAw4oCTMyDnmoTmlbTmlbAiKQogICAgaW5pdGlhbCA9IGJhc2UgKyBlcXVpcG1lbnQKICAgIHJldHVybiB7CiAgICAgICAgIkgxIjogaW5pdGlhbCArIGJhc2UgKiAwLjAzICogc3RhY2tzLCAgIyDlj6rmjInoo7joo4XnianmlLvliqDnrpcKICAgICAgICAiSDIiOiBpbml0aWFsICogKDEgKyAwLjAzICogc3RhY2tzKSwgICMg6K6h5YWl5Zu65a6a6KOF5aSH54mp5pS75ZCO5Yqg566XCiAgICAgICAgIkgzIjogaW5pdGlhbCAqIDEuMDMgKiogc3RhY2tzLCAgIyDpgJDlsYLmjInlvZPliY3nianmlLvlpI3kuZgKICAgIH0KCgpjbGFzcyBDb250cm9sKE5hbWVkVHVwbGUpOgogICAgYXR0YWNrczogaW50CiAgICB5ZWxsb3dzOiBpbnQKICAgIGZpcnN0OiBPcHRpb25hbFtGcmFjdGlvbl0gICMg56qX5Y+j5YaF5peg6buE54mM5pe25Li6IE5vbmUKICAgIHNlY29uZHM6IEZyYWN0aW9uCgoKZGVmIHllbGxvd19jb250cm9sKHJhdGU6IGZsb2F0LCBkdXJhdGlvbjogZmxvYXQsIGludGVydmFsOiBpbnQgPSAxMCkgLT4gQ29udHJvbDoKICAgICIiIummluWHu+WcqCAwIOenku+8jOWMgOmAn+WRveS4reWQjOS4gOebruagh+OAguesrCBr44CBMmvigKblh7vnq4vljbPnnKnmmZUgMC41IOenkuOAggoKICAgIGs9MTAg5p2l6Ieq5Y2h6Z2i77yMOCDlkowgMTIg55So5LqO6LCD5Y+C5a+554Wn44CC5Y+q57uf6K6hIFswLCBUKSDlhoXnmoTmjqfliLblubbpm4bjgIIKICAgICIiIgogICAgIyDmjInovpPlhaXnmoTljYHov5vliLblgLznsr7noa7orqHnrpfvvIzpmLLmraLmta7ngrnor6/lt67mioogVCDml7bliLvnmoTkuIDlh7vnrpfov5vljrvjgIIKICAgIHIsIGVuZCA9IEZyYWN0aW9uKHN0cihyYXRlKSksIEZyYWN0aW9uKHN0cihkdXJhdGlvbikpCiAgICBpZiByIDw9IDAgb3IgZW5kIDwgMCBvciB0eXBlKGludGVydmFsKSBpcyBub3QgaW50IG9yIGludGVydmFsIG5vdCBpbiAoOCwgMTAsIDEyKToKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCLmlLvpgJ/pobvkuLrmraPvvIznqpflj6PpobvpnZ7otJ/vvIzpu4TniYzpl7TpmpTlj6/pgIkgOOOAgTEw44CBMTIiKQogICAgYXR0YWNrcyA9IGNlaWwoZW5kICogcikgICMg56ysIGkg5Ye755qE5ZG95Lit5pe25Yi75Li6IChpIC0gMSkgLyBy44CCCiAgICBjb3VudCA9IGF0dGFja3MgLy8gaW50ZXJ2YWwKICAgIGlmIGNvdW50ID09IDA6CiAgICAgICAgcmV0dXJuIENvbnRyb2woYXR0YWNrcywgMCwgTm9uZSwgRnJhY3Rpb24oMCkpCiAgICBmaXJzdCA9IChpbnRlcnZhbCAtIDEpIC8gcgogICAgZ2FwID0gaW50ZXJ2YWwgLyByCiAgICBsYXN0ID0gZmlyc3QgKyAoY291bnQgLSAxKSAqIGdhcAogICAgc3R1biA9IEZyYWN0aW9uKDEsIDIpCiAgICAjIOavj+asoeWPquiuoeWIsOS4i+asoeinpuWPke+8jOacgOWQjuS4gOasoeWPquiuoeWIsOeql+WPo+e7k+adn++8jOmBv+WFjemHjeWkjeaIlui2iueVjOOAggogICAgY292ZXJlZCA9IChjb3VudCAtIDEpICogbWluKHN0dW4sIGdhcCkgKyBtaW4oc3R1biwgZW5kIC0gbGFzdCkKICAgIHJldHVybiBDb250cm9sKGF0dGFja3MsIGNvdW50LCBmaXJzdCwgY292ZXJlZCkKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgYXNzZXJ0IGF0dGFja19kYW1hZ2UoMTAwLCAzLCA0MCkgPT0gMzUwCiAgICBhc3NlcnQgYXR0YWNrX2RhbWFnZSgxMDAsIDMsIDk5LCBleHRyYT1UcnVlKSA9PSA0NTAKICAgIGFzc2VydCBhdHRhY2tfZGFtYWdlKDEwMCwgOSwgMTAwKSA9PSAxMzUwCiAgICBhc3NlcnQgc3dpZnRfYXR0YWNrKDEwMCwgMzApWyJIMSJdID09IDEzOQogICAgYXNzZXJ0IHJvdW5kKHN3aWZ0X2F0dGFjaygxMDAsIDMwKVsiSDIiXSwgNCkgPT0gMTQxLjcKICAgIGFzc2VydCByb3VuZChzd2lmdF9hdHRhY2soMTAwLCAzMClbIkgzIl0sIDQpID09IDE0Mi4wNTQ1CiAgICBhc3NlcnQgeWVsbG93X2NvbnRyb2woNCwgMi4yNSkuZmlyc3QgaXMgTm9uZSAgIyDnrKwgMTAg5Ye75oGw5Zyo5Y+z56uv54K544CCCiAgICBhc3NlcnQgeWVsbG93X2NvbnRyb2woNCwgMi41KSA9PSBDb250cm9sKDEwLCAxLCBGcmFjdGlvbig5LCA0KSwgRnJhY3Rpb24oMSwgNCkpCiAgICBhc3NlcnQgeWVsbG93X2NvbnRyb2woMjAsIDEsIDgpLnNlY29uZHMgPT0gRnJhY3Rpb24oMTMsIDIwKSAgIyDlgYfmg7Ppq5jmlLvpgJ/vvIzmo4Dpqozph43lj6DjgIIKCiAgICBwcmludCgi55CG6K6656S65L6L77yI5pyq5a6e5rWL77yJIikKICAgIGZvciBsZXZlbCBpbiAoMzksIDQwLCAxMDApOgogICAgICAgIHZhbHVlcyA9IFthdHRhY2tfZGFtYWdlKDEwMCwgOSwgbGV2ZWwsIGV4dHJhPXgpIGZvciB4IGluIChGYWxzZSwgVHJ1ZSldCiAgICAgICAgcHJpbnQoZiJ7bGV2ZWx9IOe6p++8jOeJqeaUuyAxMDDvvIw5IOWHu+aAu+S8pOWus++8iOabv+aNoiAvIOi/veWKoO+8iSB7dmFsdWVzWzBdOmd9IC8ge3ZhbHVlc1sxXTpnfSIpCiAgICBmb3IgbmFtZSwgdmFsdWUgaW4gc3dpZnRfYXR0YWNrKDEwMCwgMzApLml0ZW1zKCk6CiAgICAgICAgcHJpbnQoZiJ7bmFtZX0g5Z+656GAIDEwMO+8jOijheWkhyArMzDvvIzov4XmjbcgMyDlsYLlkI7nianmlLsge3ZhbHVlOi40Zn0iKQogICAgZm9yIGsgaW4gKDgsIDEwLCAxMik6CiAgICAgICAgcmVzdWx0ID0geWVsbG93X2NvbnRyb2woNCwgNSwgaykKICAgICAgICBwcmludChmIuavjyB7a30g5Ye75Ye66buE54mM77yM5pS76YCfIDTvvIw1IOenkuWGheWHuiB7cmVzdWx0LnllbGxvd3N9IOW8oO+8jCIKICAgICAgICAgICAgICBmIummluW8oCB7ZmxvYXQocmVzdWx0LmZpcnN0KTouMmZ9IOenku+8jOaOp+WItuWQiOiuoSB7ZmxvYXQocmVzdWx0LnNlY29uZHMpOi4yZn0g56eSIikK">计算模型 <span>PY ↓</span></a>
-          <a download="trials.csv" href="data:text/csv;charset=utf-8;base64,6K+V6aqM57yW5Y+3LOWuouaIt+err+eJiOacrCzmqKHlvI8s5b2V5YOP5paH5Lu2LOi1t+Wni+aXtumXtCzmnaHku7bnu4Qs55So5biB5YmN562J57qnLOW8gOaImOetiee6pyzmnKzmrKHmma7pgJrlj6TluIHmlbAs6KeJ6YaS54q25oCBLOaji+aJiyzlpKnotYvkuI7lhbbku5blop7nm4os6KOF5aSHLOmdouadv+eJqeaUuyzlvIDmiJjmlLvpgJ8s55uu5qCHLOebruagh+eJqemYsizliJ3lp4vot53nprss6KeC5a+f5pe26ZW/56eSLOaPkOWJjee7k+adnyzlpIfms6gK">试验条件表 <span>CSV ↓</span></a>
-          <a download="events.csv" href="data:text/csv;charset=utf-8;base64,6K+V6aqM57yW5Y+3LOW9leWDj+aXtumXtOenkiznm7jlr7npppbkuKrlkb3kuK3np5Is5pmu5pS75bqP5Y+3LOS6i+S7tuexu+Weiyznm67moIfnvJblj7cs6JOd54mM6Kem5Y+RLOm7hOeJjOinpuWPkSzlrp7pmYXkvKTlrrMs55yp5pmV5byA5aeL56eSLOecqeaZlee7k+adn+enkizov4XmjbflsYLmlbAs54mp55CG5pS75Ye75YqbLOaUu+mAnyzlpIfms6gK">逐击记录表 <span>CSV ↓</span></a>
+        <div id="opp" hidden>
+          <label>对手<select id="enemy"></select></label>
+          <p id="enemyInfo" class="fine"></p>
+          <div class="row number"><label for="enemyLevel">等级</label><button data-step="-1" data-key="enemyLevel" aria-label="对手降低一级">−</button><input id="enemyLevel" type="number" min="1" max="999" value="40"><button data-step="1" data-key="enemyLevel" aria-label="对手提高一级">+</button></div>
+          <div class="row"><button data-step="2" data-key="enemyLevel">升 2 级</button><button data-step="10" data-key="enemyLevel">升 10 级</button><button id="same">与我同级</button></div>
+          <div id="dummy"><label>木桩生命<input id="woodHP" type="number" min="1" max="10000000" value="4000"></label><label>木桩物防<input id="woodDef" type="number" value="0" min="0" max="1000"></label></div>
+          <div class="gear" id="enemyGear"></div>
+          <label>生命规则<select id="enemyLife"><option value="lock">锁血</option><option value="repeat">阵亡后立即回满</option><option value="stop">阵亡结束战斗</option></select></label>
+          <label>额外减伤 %<input type="number" min="0" max="100" id="red" value="0"></label>
+          <label>每击额外反伤<input type="number" min="0" max="99999" id="counter" value="0"></label>
+          <p class="fine">对手不普攻、不施法。可选反伤重甲或输入每次命中后额外返还的真伤，测试我方生存。木桩初始每级 100 生命，可手改。</p>
         </div>
-        <ul class="sources">
-          <li id="src-official"><a href="https://wxq.qq.com/cp/a20260707sfgw/newsdetail.html?newsid=18966664&amp;tab=1">腾讯 · S2 正式服更新公告 ↗</a><p>「对战模拟」附有<a href="https://static.gametalk.qq.com/image/389/1796719952_d2b5ca33bd970f64a6301fa75ae2eb22.png">对战设置</a>和<a href="https://static.gametalk.qq.com/image/389/1796719973_d2b5ca33bd970f64a6301fa75ae2eb22.png">人偶选择</a>示例。尚未确认可直接输入棋子等级或攻速。</p></li>
-          <li id="src-skill"><a href="https://wxqgonglue.com/cards/heroes/H010/">万象棋研习所 · 狄仁杰 ↗</a><p>玩家整理的 S2 v2.2.2 技能、觉醒与古币说明。</p></li>
-          <li id="src-gear"><a href="https://wxqgonglue.com/cards/equipment/EQ071/">万象棋研习所 · 百锻刀 ↗</a><p>装备基础加成、击败成长与拆卸限制。</p></li>
-          <li id="src-wiki"><a href="https://hokace.wiki/zh/heroes/di-renjie/">王者万象棋 Wiki · 狄仁杰 ↗</a><p>玩家整理的等级属性快照。仅作为建模起点。</p></li>
-          <li id="src-guide"><a href="https://m.18183.com/gonglue/202609/7lc8snjk.html">18183 · 迅捷技能解析 ↗</a><p>较早版本的机制解读，仅用于提出待检验假设。</p></li>
-        </ul>
-        <p class="note">个人数值策划研究，与游戏官方无隶属关系。牌面为自绘示意。模型未经过客户端实测，不能据此判断棋子在全服的强弱。</p>
+        <details><summary>结算假设与参数</summary>
+          <label>40～99 级<select id="blue"><option value="replace">蓝牌替换普攻</option><option value="extra">蓝牌追加伤害</option></select></label>
+          <label>满速后 3%<select id="stackBase"><option value="all">含装备，加算</option><option value="base">裸物攻，加算</option><option value="compound">面板逐层复乘</option></select></label>
+          <label>技能效果<select id="skillTo"><option value="off">不额外放大</option><option value="blue">乘蓝牌倍率</option><option value="speed">乘迅捷加速量</option></select></label>
+          <label>暴击<select id="crit"><option value="mean">期望伤害</option><option value="sample">固定种子逐击抽取</option><option value="none">关闭</option></select></label>
+          <label>普攻回蓝<input type="number" id="gain" min="0" max="70" value="5"></label>
+          <label>防御常数 K<input type="number" id="K" min="1" max="1000" value="40"></label>
+        </details>
+      </aside>
+      <div class="screen">
+        <div class="readouts"><div><small>物理攻击</small><b id="atk"></b></div><div><small>攻速 / 秒</small><b id="rate"></b></div><div><small>法力</small><b id="mp"></b></div><div><small>累计伤害</small><b id="total"></b></div></div>
+        <div class="arena">
+          <div class="line"><span id="clock">0.00 s</span><span id="status">等待播放</span></div>
+          <div class="board" aria-hidden="true"></div>
+          <div class="actor shooter"><div class="name">狄仁杰</div><meter id="barA" min="0"></meter><small id="hpA"></small>
+            <svg viewBox="0 0 108 108" aria-hidden="true"><ellipse cx="54" cy="91" rx="43" ry="12" fill="#061328"/><ellipse cx="54" cy="85" rx="42" ry="12" fill="#245866" stroke="#6beadc" stroke-width="2"/><path d="M54 5 89 29 82 76 54 91 26 76 19 29Z" fill="#0d4858" stroke="#9bfff0" stroke-width="2"/><path fill="#53ddcf" d="m54 6 34 23-34 10-34-10Z"/><path fill="#1b6f7a" d="m54 39 34-10-7 46-27 15Z"/><path fill="#ffdf98" d="M35 51 74 57 40 72 47 59Z"/></svg>
+          </div>
+          <div class="actor dummy"><div class="name" id="rival"></div><meter id="barB" min="0"></meter><small id="hpB"></small>
+            <svg viewBox="0 0 108 108" aria-hidden="true"><ellipse cx="54" cy="91" rx="43" ry="12" fill="#061328"/><ellipse cx="54" cy="85" rx="40" ry="12" fill="#513d33" stroke="#e4b576" stroke-width="2"/><path fill="#885634" stroke="#fac884" stroke-width="2" d="M42 41h24v43H42z"/><circle cx="54" cy="41" r="34" fill="#7b4834" stroke="#e3b076" stroke-width="3"/><circle cx="54" cy="41" r="24" fill="none" stroke="#ffdea5" stroke-width="6"/><circle cx="54" cy="41" r="11" fill="#ffcb7b"/></svg>
+          </div>
+          <div id="fx" aria-hidden="true"></div>
+          <div id="hit">选择配置，开始模拟</div>
+        </div>
+        <div class="transport"><button class="action" id="play">▶ 播放</button><button id="step">下一击</button><button id="restart">回到开头</button>
+          <label>时长<select id="duration"><option>5</option><option selected>10</option><option>15</option><option>30</option><option>60</option></select> 秒</label>
+          <select id="pace" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </div>
+        <input id="seek" type="range" aria-label="拖动战斗进度" min="0" max="10" step=".001" value="0">
+        <div id="liveDetails" class="fine"></div>
+        <div class="delta"><div class="line"><h3>同配置，开启迅捷能多打多少？</h3><small id="window"></small></div>
+          <div id="onoff"></div><div class="fine" id="firstCast"></div></div>
       </div>
-    </section>
-  </article>
+    </div>
+    <div class="totals">
+      <div class="line"><h3>双方战斗统计</h3><span id="period"></span></div>
+      <div class="scroll"><table><thead><tr><th>单位</th><th>输出含溢出</th><th>实际扣血</th><th>DPS</th><th>击败</th><th>阵亡</th></tr></thead><tbody id="result"></tbody></table></div>
+      <p class="fine" id="breakdown"></p>
+    </div>
+    <details class="logic"><summary>逐击明细与数据导出</summary>
+      <div class="line"><p class="fine">整段预测。点击任意命中时点回看该击。</p><button id="csv">导出逐击 CSV</button></div>
+      <div class="scroll log"><table><thead><tr><th>击次</th><th>命中时间</th><th>牌型</th><th>物攻</th><th>攻速</th><th>单击</th><th>累计</th><th>反伤</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </details>
+    <details class="logic"><summary>数据来源、装备范围与模型边界</summary>
+      <ul>
+        <li>按<a href="https://wxq.qq.com/cp/a20260707sfgw/index.html#page4">腾讯图鉴</a>收录的 <a href="https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_1.js">98 枚棋子</a>建立 1 级面板，使用 <a href="https://hokace.wiki/zh/calculators/dps/">Wiki 的等级成长口径</a>。不同快照存在差异，个别棋子的推算见对手提示。</li>
+        <li>对照<a href="https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_4.js">官方装备表</a>和<a href="https://wxqgonglue.com/cards/equipment/">装备卡面</a>，选取 <span id="gearCount"></span> 件可计算全部或部分效果的装备。每方开放三个对照槽位，未校验所有阵营与掉落限制。极寒风暴在受击后减攻速 20%，持续 2 秒，重复命中刷新，不结算冰霜冻结。</li>
+        <li>假设每次普攻回 5 点法力，反伤按单击有效伤害除以 20 回蓝，低于 1 忽略，上限 15。满蓝立即施放并清空法力，未计施法停顿。迅捷再次触发时刷新 5 秒，已满速时改叠物攻并保留到战斗结束。</li>
+        <li>锁血视为无限生命并保留满血条件。立即回满仅恢复生命，溢出丢弃，攻击计数和状态不断。双方 DPS 均按设定时长折算，提前结束后剩余时间计零输出。暴击期望模式下阵亡次数是平均单击路径的结果。</li>
+        <li>若选择逐击暴击，使用固定种子以便重复比较。射程、走位、弹道时间、前后摇、伤害取整、对手主动攻击与技能均未模拟。棋盘动画仅示意命中。检验顺序建议先测空装静态木桩，再加古币、迅捷、冰甲，最后测试反伤。</li>
+      </ul>
+    </details>
+  </section>
+<section class="chapter" id="verify">
+  <h2><small>04</small>录像验证</h2>
+  <p>用相同阵容和装备复现模拟条件。暂停在第一次普攻命中的画面，设为零点，再对照同一时刻的累计值。没有录像也可以手动输入统计时长。</p>
+  <div class="cmp-pair">
+    <div>
+      <div class="cmp-screen">
+        <video data-recording="" controls playsinline preload="metadata" aria-label="实战录像" hidden></video>
+        <div id="pick">
+          <svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="42" height="32" rx="5"/><path d="M19 13v14l12-7z"/></svg>
+          <button type="button">选择本地录像</button>
+          <span role="status">仅在浏览器中播放，不会上传</span>
+        </div>
+      </div>
+      <input id="clip" type="file" accept="video/*" hidden>
+      <div class="cmp-tools" hidden>
+        <button type="button" id="anchor">设为首击</button>
+        <span>等待定位</span>
+        <button type="button" id="discard">移除录像</button>
+      </div>
+    </div>
+    <div class="cmp-readings">
+      <div class="cmp-tools">
+        <label>统计时长 <input type="number" id="when" min="0" step="any"> 秒</label>
+        <div><button type="button" id="erase">清空实测</button><button type="button" id="saveRow" disabled>导出 CSV</button></div>
+      </div>
+      <div id="interval"></div>
+      <div class="cmp-metrics">
+        <span>指标</span><span>模型预测</span><span>实测录入</span><span>偏差</span>
+        <label for="vSum">累计伤害</label><strong>—</strong>
+        <input type="number" id="vSum" min="0" step="any" placeholder="待填"><output>—</output>
+        <label for="vHits">普攻次数</label><strong>—</strong>
+        <input type="number" id="vHits" min="0" step="1" placeholder="待填"><output>—</output>
+      </div>
+      <div>偏差为预测减实测，百分比以实测为分母。伤害按扣防后含溢出统计。更改时点会清空实测值。</div>
+    </div>
+  </div>
+</section>
 </main>
-<footer class="wrap"><a href="./index.html#projects">← 返回作品集</a><a href="#top">回到顶部 ↑</a></footer>
+<footer class="wrap line"><a href="./index.html#projects">‹　项目目录</a><a href="#unit">回到棋子介绍 ↑</a></footer>
 <script>
+// 官网图鉴 98 枚棋子的 1 级面板，对照 Wiki ace-20261210 的等级样本。
+// https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_1.js
+// https://hokace.wiki/zh/calculators/dps/
+const {ROSTER,rosterAt}=(()=>{
+  const levels=[1,10,40,100,150,200];
+  // 每个门槛对应当前已有的额外属性。
+  const bonus={"atk":[0,5,10,20,25,30],"ap":[0,7,14,28,35,42],"def":[0,2,5,8,10,12],"mdef":[0,2,4,8,10,12],"as":[0,0.05,0.1,0.15,0.2,0.25],"crit":[0,0.05,0.1,0.2,0.25,0.3]};
+  // 生命、物攻、法攻、物防、法防、攻速×100、暴击率%、暴击效果%、门槛加成类型
+  const profiles=[
+    [210,40,0,14,14,100,0,140,"as"],
+    [330,32,0,20,20,60,0,140,"def"],
+    [270,24,20,18,18,60,0,140,"mdef"],
+    [300,40,0,18,18,80,0,140,"atk"],
+    [240,24,40,14,14,60,0,140,"ap"],
+    [210,36,0,14,14,100,0,140,"as"],
+    [240,40,0,16,16,80,20,140,"crit"],
+    [330,24,20,20,20,60,0,140,"def"],
+    [300,32,30,18,18,80,0,140,"atk"],
+    [210,32,20,14,14,100,0,140,"as"],
+    [240,28,36,16,16,80,20,140,"crit"]
+  ];
+  // 官网编号、名称、资料页、阵营、阶、射程、成长模板、初始能量、能量上限
+  const rows=[
+    ["1331","狄仁杰","di-renjie","河洛",3,5,5,10,70],
+    ["1111","孙尚香","lady-sun","三分之地",1,4,0,15,50],
+    ["1911","大乔","da-qiao","三分之地",2,4,2,20,45],
+    ["1281","曹操","cao-cao","三分之地",2,1,3,25,50],
+    ["1841","蔡文姬","cai-yan","三分之地",2,2,2,0,0],
+    ["1071","赵云","zilong","三分之地",2,1,3,0,40],
+    ["1141","刘禅","liu-shan","三分之地",3,1,1,20,30],
+    ["1411","貂蝉","diaochan","三分之地",3,2,4,5,25],
+    ["5181","马超","ma-chao","三分之地",3,1,3,20,60],
+    ["1061","小乔","xiao-qiao","三分之地",4,4,4,20,50],
+    ["1271","甄姬","lady-zhen","三分之地",4,4,4,20,40],
+    ["1901","诸葛亮","kongming","三分之地",4,6,4,35,55],
+    ["1231","吕布","lu-bu","三分之地",5,1,3,60,100],
+    ["1241","周瑜","zhou-yu","三分之地",5,2,7,60,100],
+    ["1821","干将莫邪","gan-mo","大河流域",1,4,4,10,10],
+    ["1741","虞姬","consort-yu","大河流域",2,5,5,10,60],
+    ["1351","项羽","xiang-yu","大河流域",2,1,1,30,60],
+    ["1891","鬼谷子","guiguzi","大河流域",2,2,2,20,35],
+    ["5771","少司缘","dyadia","大河流域",3,5,2,20,80],
+    ["1561","张良","liang","大河流域",3,4,4,30,70],
+    ["5051","瑶","yaria","大河流域",3,4,2,0,100],
+    ["1015061","神巫·云中神君","divine-shaman-yunzhong-shenjun","大河流域",3,1,6,20,50],
+    ["1491","刘邦","liu-bang","大河流域",4,1,7,25,35],
+    ["5171","大司命","augran","大河流域",4,2,1,30,60],
+    ["1501","韩信","han-xin","大河流域",4,1,6,45,55],
+    ["1871","东皇太一","donghuang","大河流域",5,1,7,30,70],
+    ["5191","敖隐","ao-yin","大河流域",5,5,5,0,50],
+    ["1011681","叛誓者·牛魔","oathbreaker-niu-mo","建木",1,1,1,50,60],
+    ["1091","妲己","daji","建木",1,4,4,20,35],
+    ["1011981","初遇神明·梦奇","first-encounter-meng-qi","建木",2,1,7,40,90],
+    ["1691","后羿","hou-yi","建木",2,5,5,30,50],
+    ["1801","哪吒","nezha","建木",3,1,3,35,50],
+    ["5151","嫦娥","chang-e","建木",3,5,4,25,40],
+    ["1015111","无忧猛士·猪八戒","carefree-warrior-zhu-bajie","建木",3,1,7,20,50],
+    ["1781","杨戬","yang-jian","建木",3,1,3,40,50],
+    ["1011481","最初的神职者·姜子牙","first-priest-jiang-ziya","建木",4,6,4,40,70],
+    ["5291","盘古","pan-gu","建木",4,1,3,30,60],
+    ["1011861","赎罪之焰·太乙真人","flame-of-atonement-taiyi-zhenren","建木",4,1,7,75,75],
+    ["1791","女娲","nuwa","建木",5,6,4,30,40],
+    ["1011671","齐天大圣·孙悟空","great-sage-wukong","建木",5,1,6,40,80],
+    ["1971","弈星","yixing","无阵营",1,4,4,40,60],
+    ["5341","桑启","sang-qi","无阵营",1,1,2,30,40],
+    ["1991","公孙离","arli","无阵营",2,5,5,20,80],
+    ["1521","王昭君","wang-zhaojun","无阵营",2,4,4,20,30],
+    ["5011","明世隐","ming","无阵营",3,4,2,0,40],
+    ["1771","苍","chano","无阵营",3,4,5,20,60],
+    ["5021","裴擒虎","pei","无阵营",3,1,6,20,50],
+    ["5401","金蝉","jin-chan","无阵营",3,4,4,35,50],
+    ["1161","阿轲","arke","无阵营",3,1,6,30,35],
+    ["5301","宫本武藏","musashi","无阵营",4,1,3,0,15],
+    ["5421","暃","fei","无阵营",4,2,6,0,40],
+    ["5081","伽罗","garo","无阵营",5,5,5,40,60],
+    ["1761","杨玉环","yuhuan","无阵营",5,5,4,0,20],
+    ["5211","海月","haya","无阵营",5,2,7,35,50],
+    ["5031","狂铁","biron","日落海",1,1,3,30,50],
+    ["5141","亚连","allain","日落海",2,1,8,30,60],
+    ["5041","米莱狄","milady","日落海",2,4,4,40,60],
+    ["1321","马可波罗","marco-polo","日落海",2,4,0,30,45],
+    ["1661","亚瑟","arthur","日落海",3,1,1,20,40],
+    ["5641","姬小满","mayene","日落海",3,1,3,30,40],
+    ["1421","安琪拉","angela","日落海",3,5,4,45,55],
+    ["1591","朵莉亚","dolia","日落海",3,4,2,50,90],
+    ["3551","艾琳","erin","日落海",4,5,9,30,85],
+    ["5451","莱西奥","alessio","日落海",4,4,0,40,50],
+    ["1831","雅典娜","athena","日落海",4,1,7,50,65],
+    ["5631","海诺","heino","日落海",5,5,4,40,60],
+    ["1461","露娜","luna","日落海",5,1,10,40,70],
+    ["1731","李元芳","fang","河洛",1,4,5,20,60],
+    ["1941","苏烈","su-lie","河洛",1,1,1,20,40],
+    ["3121","沈梦溪","shen-mengxi","河洛",2,4,4,10,40],
+    ["1951","百里玄策","xuance","河洛",2,2,6,35,45],
+    ["5091","盾山","dunshan","河洛",2,1,7,25,45],
+    ["1011361","真假女帝·武则天","true-and-false-empress-wu-zetian","河洛",2,4,4,30,50],
+    ["1441","程咬金","cheng-yaojin","河洛",3,1,1,30,60],
+    ["1751","钟馗","kui","河洛",3,1,7,90,100],
+    ["1931","铠","kaizer","河洛",3,1,3,50,90],
+    ["5131","上官婉儿","shangguan","河洛",4,4,4,20,40],
+    ["1311","李白","li-bai","河洛",4,1,6,30,50],
+    ["1011961","永不失约·百里守约","unbroken-promise-shouyue","河洛",4,5,0,35,50],
+    ["5371","司空震","sikong-zhen","河洛",5,5,4,50,75],
+    ["5071","李信","li-xin","河洛",5,4,3,40,80],
+    ["1541","花木兰","mulan","河洛",5,1,3,0,20],
+    ["1181","孙膑","sun-bin","逐鹿",1,4,4,10,20],
+    ["5221","曜","yao","逐鹿",1,1,3,30,50],
+    ["1081","墨子","mozi","逐鹿",2,1,7,50,60],
+    ["1051","廉颇","lian-po","逐鹿",2,1,1,20,50],
+    ["1211","芈月","mi-yue","逐鹿",2,2,4,30,50],
+    ["5271","蒙恬","meng-tian","逐鹿",2,1,1,0,60],
+    ["1201","白起","bai-qi","逐鹿",3,1,1,50,90],
+    ["1391","老夫子","fuzi","逐鹿",3,1,1,20,50],
+    ["5231","西施","shi","逐鹿",3,4,4,10,50],
+    ["5311","镜","jing","逐鹿",3,1,6,5,20],
+    ["1101","嬴政","ying-zheng","逐鹿",4,5,4,0,40],
+    ["1131","庄周","zhuangzi","逐鹿",4,1,7,40,60],
+    ["1191","扁鹊","dr-bian","逐鹿",4,4,2,35,50],
+    ["5241","蒙犽","meng-ya","逐鹿",4,5,0,35,50],
+    ["1121","鲁班七号","luban-no-7","逐鹿",5,5,0,30,100],
+    ["5251","鲁班大师","luban-master","逐鹿",5,1,2,65,80]
+  ];
+  const notes={
+    '安琪拉':'资料库在 10 级、30 级出现基础值跳变，暂按官网 1 级面板和同类成长估算。',
+    '敖隐':'官网双防为 14，资料库为 30，且 10 级基础值跳变。暂按官网面板和同类成长估算。',
+    '貂蝉':'能量上限按官网的 25 计算，资料库记为 20。'
+  };
+  function rosterAt(entry,level) {
+    const L=Math.min(999,Math.max(1,Math.round(Number(level)||1)));
+    const [hp,atk,ap,def,mdef,speed,rate,mult,key]=profiles[entry.profile];
+    const result={hp:hp*(L+9)/10,atk:Math.round(atk*(L+19)/20),ap:ap*(L+19)/20,
+      def,mdef,as:speed/100,crit:rate/100,critMult:mult/100,mana:entry.mana,maxMana:entry.maxMana};
+    let step=0;
+    while (step+1<levels.length&&L>=levels[step+1]) step++;
+    result[key]=Math.round((result[key]+bonus[key][step])*1000)/1000;
+    return result;
+  }
+  const ROSTER=rows.map(([id,name,slug,faction,tier,range,profile,mana,maxMana])=>{
+    const entry={id,name,faction,tier,range,profile,mana,maxMana,note:notes[name]||'',url:'https://hokace.wiki/zh/heroes/'+slug+'/'};
+    entry.samples=levels.map(L=>{
+      const {atk,hp,def,mdef,as}=rosterAt(entry,L);
+      return [L,atk,hp,def,mdef,as];
+    });
+    return entry;
+  });
+  return {ROSTER,rosterAt};
+})();
+
+// S2 · 2026-12-30。腾讯官网图鉴和万象棋研习所 v2.2.2 同名核对 100 张。
+// https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_4.js
+// 百分比以百分点记。name、id 为官网名称与编号，url 对应社区卡面说明。
+const GEAR = [
+  {"name":"影牙","id":643301,"slug":"EQ025","stackable":true,"as":50,"note":"攻速 +50%，可叠穿。"},
+  {"name":"百锻刀","id":641002,"slug":"EQ071","at":30,"note":"初始物攻 +30。按零击败开局，未计击败成长及胜场翻倍。"},
+  {"name":"无尽巨剑","id":643103,"slug":"EQ016","crit":30,"cd":60,"stackable":true,"note":"每件暴击率 +30%，暴击效果 +60% 只生效一次。"},
+  {"name":"破阵战芒","id":644102,"slug":"EQ049","perLevel":50,"note":"限一至三阶。开战时每级提供 1% 攻速和增伤，各至多 50%。"},
+  {"name":"热血拳套","id":641007,"slug":"EQ088","speedCap":5,"perMana":2,"as":30,"note":"攻速 +30%，上限 5 次/秒。按普攻每获 2 点法力再加 1% 攻速。"},
+  {"name":"落日神弓","id":6470071,"slug":"OFF-equipment-6470071","speedCap":5,"speedPerHit":5,"note":"特殊装备。每次普攻后增加 5% 攻速，上限 5 次/秒。"},
+  {"name":"凝渊","id":641010,"slug":"EQ027","crit":20,"note":"初始暴击率 +20%。未计受击成长与移速变化。"},
+  {"name":"怒神项链","id":644111,"slug":"EQ045","crit":50,"note":"暴击率 +50%。不模拟法术暴击。"},
+  {"name":"强敌克星","id":644112,"slug":"EQ091","truePct":15,"note":"15% 输出转为真实伤害。未计每四击的眩晕。"},
+  {"name":"破妄之刃","id":644101,"slug":"EQ055","truePct":50,"note":"50% 输出转为真实伤害。未计移速和减速免疫。"},
+  {"name":"金色圣剑","id":643207,"slug":"EQ023","as":30,"note":"仅计固定攻速 +30%。未计法攻带来的攻速和法术附伤。"},
+  {"name":"魂祭绝刃","id":644107,"slug":"EQ048","as":50,"note":"仅计攻速 +50%。未计吸血和开局扣血。"},
+  {"name":"怒莲之刺","id":644114,"slug":"EQ058","as":100,"note":"仅计攻速 +100%。未计银莲庇佑联动。"},
+  {"name":"流云之刺","id":6365172,"slug":"EQ082","as":30,"note":"阵营装备。仅计攻速 +30%，未计每三击附伤与破甲。"},
+  {"name":"极寒风暴","id":643602,"slug":"EQ010","slow":20,"note":"冰甲。挨普攻后使攻击者攻速降低 20%，持续 2 秒。未计每两击叠加的冰霜。"},
+  {"name":"反伤重甲","id":643604,"slug":"EQ037","reflect":30,"note":"按所受伤害的 30% 结算真实反伤。"},
+  {"name":"近卫荣耀","id":643603,"slug":"EQ039","mr":20,"def":20,"note":"穿戴者物防和法防各 +20，不叠加。未计队友光环。"},
+  {"name":"霸者重铠","id":643501,"slug":"EQ035","highRed":40,"note":"受击前生命高于 70% 时，减伤 40%。"},
+  {"name":"磐石之心","id":644119,"slug":"EQ070","maxHit":15,"note":"单次受伤不超过最大生命的 15%。"},
+  {"name":"不死鸟之眼","id":643502,"slug":"EQ036","hpPct":15,"note":"基础生命 +15%。未计回复和护盾增幅。"},
+  {"name":"鼓舞之戒","id":641006,"slug":"EQ042","hpPct":30,"note":"按同阵营光环覆盖自身计算，基础生命 +30%。"},
+  {"name":"银莲庇佑","id":644115,"slug":"EQ067","mr":10,"def":10,"note":"物防和法防各 +10。未计分摊伤害。"},
+  {"name":"翼苍穹盾","id":6365173,"slug":"EQ083","mr":10,"def":10,"note":"阵营装备。初始物防和法防各 +10，未计对方阵亡后的成长。"},
+  {"name":"御法斗篷","id":643503,"slug":"EQ009","mr":20,"note":"初始法防 +20。对物理攻击无减伤，未计受法伤叠层。"},
+].map(({slug,...item})=>({...item,url:"https://wxqgonglue.com/cards/equipment/"+slug+"/"}));
+// 仅列出其余图鉴项，未提供未生效的装备按钮。
+const GEAR_EXCLUDED = ["风暴巨剑","圣者法典","雷鸣刃","守护者之铠","力量腰带","破碎圣杯","速击之枪","大棒","生命魔典","炽热支配者","贤者之书","铸梦·逐风","制裁之剑","纯净苍穹","魔律之刃","魂归低语","寒霜侵袭","自然法杖","余烬之拥","破晓","日渊","名刀·司命","魔力洪流","法源之杯","破茧之衣","聚灵水晶","独锋","红莲炎甲","枯萎魔铠","剃魂利爪","小鹿的庇护","火焰三尖枪","汲灵宝玉","神目宝冠","魅狐火幡","摄魂珠","玲珑丹炉","如意金箍","肉弹装甲","梦幻披风","魔牛之佑","星源装甲","星源狩枪","星源星徽","星源合金盾","掠魂爪","永冻霜羽","苍穹王权","唤鹰骨笛","机关匣","断念","梦魇之牙","三分旗帜","魂灭灵冠","魔涌莲花","法潮灵杖","末世","光辉圣铠","护命灵珠","灵泉法杖","不屈意志","学识宝石","噬神之书","征服之剑","盛华","静谧之铃","捕能手套","分身镜","驱雷","青莲剑谱","机器头","阿科米亚之子","聚灵法杖","贤者的庇护","根源之力","套娃枪"];
+
+// 所有时间为秒，端点统一为 [0, T)。每一个输出事件对应一次命中。
+// 百分比输入按百分点计，基础暴击率与暴击倍率使用比例值。
+const Lab = (() => {
+  const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+  function stats(entry,level,gear=[],mods={}){
+    const base=entry ? rosterAt(entry,level) : {hp:100*level,def:0,mdef:0,atk:0,ap:0,as:0,crit:0,critMult:1,mana:0,maxMana:0};
+    const sum=k=>gear.reduce((v,g)=>v+(g[k]||0),0);
+    const high=k=>Math.max(0,...gear.map(g=>g[k]||0));
+    const battle=entry && entry.tier<=3 ? Math.min(high('perLevel'),level):0;
+    const from=k=>(mods.talent?.[k]||0)+(mods.player?.[k]||0);
+    return {
+      ...base,base,level,hp:Math.max(1,Math.round((mods.hp||base.hp)*(1+sum('hpPct')/100))),
+      def:Math.max(0,(mods.def??base.def)+sum('def')),mdef:base.mdef+sum('mr'),
+      atk:Math.max(0,base.atk+sum('at')+from('at')),crit:clamp(base.crit+sum('crit')/100,0,1),
+      critMult:base.critMult+high('cd')/100,amp:(from('amp')+battle)/100,skill:from('skill')/100,
+      bonus:(from('as')+sum('as')+battle)/100,slow:high('slow')/100,reflect:high('reflect')/100,
+      highRed:high('highRed')/100,red:clamp((mods.red||0)/100,0,1),truePart:Math.min(1,sum('truePct')/100),
+      hitCap:high('maxHit')/100,cap:high('speedCap')||4,perHit:sum('speedPerHit')/100,perMana:high('perMana')
+    };
+  }
+  function run(c) {
+    const a=stats(ROSTER[0],c.level,c.gear,c),b=stats(c.enemy,c.enemyLevel,c.enemyGear,c.target);
+    const end=c.duration, active=c.mode!=='off', opening=c.mode==='start',eps=1e-8;
+    const coins=c.before*.05+c.after*.1;
+    let hp=a.hp,enemyHP=b.hp,mana=a.mana,earned=0,slowEnd=-1,swiftEnd=-1;
+    let kills=0,deaths=0,total=0,taken=0,returned=0,applied=0,stun=0,stunEnd=0,stop=null;
+    let n=0,stacks=0,seed=314159;
+    const events=[],casts=[],frames=[];
+    const speedBonus=(a.level>=10?.9:.4)*(c.skillTo==='speed'?1+a.skill:1);
+    const blueEffect=c.skillTo==='blue'?1+a.skill:1;
+    function panel(t) {
+      const swift=t+eps<swiftEnd,ice=t+eps<slowEnd;
+      const bonus=coins+a.bonus+a.perHit*n+(a.perMana?Math.floor((earned+eps)/a.perMana)*.01:0);
+      const rate=clamp(a.as*(1+bonus+(swift?speedBonus:0)-(ice?b.slow:0)),.01,a.cap);
+      const atk=c.stackBase==='base'?a.atk+a.base.atk*.03*stacks:c.stackBase==='compound'?a.atk*1.03**stacks:a.atk*(1+stacks*.03);
+      return {rate,atk,swift,ice,stacks,mana,hp,enemyHP,total,taken,applied,returned,kills,deaths,stunEnd,n};
+    }
+    function cast(t){
+      const full=panel(t).rate>=a.cap-eps;
+      if(full) stacks=Math.min(3,stacks+1);
+      else swiftEnd=t+5;
+      mana=0;
+      casts.push({t,full,stacks,n});
+    }
+    function frame(t){frames.push({t,...panel(t)})}
+    if(opening)cast(0);
+    const initial=panel(0);
+    frame(0);
+    let t=0;
+    while(t<end-eps){
+      const pre=panel(t);
+      n++;
+      const blue=a.level>=100||a.level>=40&&n%3===0;
+      const yellow=a.level>=100&&n%10===0;
+      const co=blue?1.5*blueEffect+(a.level<100&&c.blue==='extra'?1:0):1;
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const crit=c.crit==='sample'&&seed/4294967296<a.crit;
+      const mult=c.crit==='mean'?1+a.crit*(a.critMult-1):crit?a.critMult:1;
+      const raw=pre.atk*co*mult*(1+a.amp);
+      const reduction=(1-b.red)*(enemyHP>b.hp*.7+eps?1-b.highRed:1);
+      const normal=(1-a.truePart)*c.K/(c.K+b.def)*reduction;
+      const damage=Math.max(0,Math.min(raw*(normal+a.truePart),b.hitCap?b.hitCap*b.hp:Infinity));
+      const loss=c.enemyLife==='lock'?damage:Math.min(damage,enemyHP);
+      const back=Math.min(loss*b.reflect+(c.counter||0),a.hitCap?a.hitCap*a.hp:Infinity);
+      const lossSelf=c.life==='lock'?back:Math.min(hp,back);
+      total+=damage;applied+=loss;taken+=lossSelf;returned+=back;
+      if(yellow){
+        stun+=Math.max(0,Math.min(t+.5,end)-Math.max(t,stunEnd));
+        stunEnd=t+.5;
+      }
+      if(c.enemyLife!=='lock')enemyHP=Math.max(0,enemyHP-loss);
+      if(c.life!=='lock')hp=Math.max(0,hp-lossSelf);
+      const kill=enemyHP<=eps,death=hp<=eps;
+      if(kill){kills++;if(c.enemyLife==='repeat')enemyHP=b.hp;else stop=t}
+      if(death){deaths++;if(c.life==='repeat')hp=a.hp;else stop=t}
+      if(b.slow)slowEnd=t+2;
+      const hurtMP=lossSelf>=20-eps?Math.min(15,lossSelf/20):0;
+      const gain=Math.max(0,Math.min(c.gain,a.maxMana-mana));
+      earned+=gain;
+      mana=Math.min(a.maxMana,mana+gain+hurtMP);
+      if(active&&mana>=a.maxMana-eps&&stop===null)cast(t);
+      frame(t);
+      events.push({t,n,blue,yellow,crit,atk:pre.atk,rate:pre.rate,swift:pre.swift,ice:pre.ice,damage,loss,total,back,kill,death,after:frames.at(-1)});
+      if(stop!==null)break;
+      // 普攻预热进度在迅捷结束、冰甲解除处连续，逐段积分直到下一击。
+      let progress=0;
+      while(progress<1-eps&&t<end-eps){
+        const rate=panel(t).rate;
+        const boundary=Math.min(swiftEnd>t+eps?swiftEnd:Infinity,slowEnd>t+eps?slowEnd:Infinity,end);
+        const next=t+(1-progress)/rate;
+        if(next<=boundary+eps){t=next;break}
+        progress+=(boundary-t)*rate;
+        t=boundary;
+        if(t<end-eps)frame(t);
+      }
+    }
+    if(stop!==null)stun=events.filter(e=>e.yellow).reduce((s,e)=>s+Math.max(0,Math.min(.5,stop-e.t)),0);
+    return {events,frames,casts,initial,a,b,stun,stop,duration:end,total,returned,applied,taken,kills,deaths};
+  }
+  return {stats,run};
+})();
+
+;(()=>{
+  const q=s=>document.querySelector('#verify '+s), v=q('video'), file=q('#clip'), pick=q('#pick'), tools=q('.cmp-tools'), time=q('#when');
+  const inputs=[q('#vSum'),q('#vHits')], predicted=document.querySelectorAll('#verify strong'), errors=document.querySelectorAll('#verify output');
+  let model,src='',zero=null,follow=false,row;
+  const save=q('#saveRow');
+  const fmt=x=>String(+x.toFixed(2)), signed=x=>(x>=.005?'+':'')+fmt(x);
+  const clear=()=>inputs.forEach(i=>i.value='');
+  function refresh(){
+    if(!model)return;
+    const {events,duration:T}=model;
+    const t=follow?v.currentTime-zero:time.valueAsNumber;
+    const good=Number.isFinite(t)&&t>=0&&(follow||t<=T);
+    const inclusive=follow&&t<T;
+    let n=0;
+    if(good)while(n<events.length&&events[n].t<T&&(inclusive?events[n].t<=t+1e-9:events[n].t<t))n++;
+    q('#interval').textContent=!good?(follow?'还未到首次命中':'请输入 0 至 '+T+' 秒之间的时长'):
+      inclusive?'已同步首击，计入当前帧的命中':(follow?'已到模拟终点，':'')+'区间 [0, '+fmt(Math.min(t,T))+') 秒，不计终点命中';
+    const values=[n?events[n-1].total:0,n];
+    save.disabled=!good||!inputs.some(i=>i.value)||inputs.some(i=>!i.validity.valid);
+    row=[T,Math.min(t,T),inclusive?'含':'不含'];
+    inputs.forEach((i,k)=>{
+      const a=i.valueAsNumber,d=values[k]-a;
+      row.push(values[k],i.value,i.value?fmt(d):'',a?fmt(100*d/a):'');
+      predicted[k].textContent=good?fmt(values[k]):'—';
+      errors[k].textContent=!good||!i.value?'—':!i.validity.valid?'检查输入':signed(d)+(a?'\n'+signed(100*d/a)+'%':'');
+    });
+  }
+  save.onclick=()=>{
+    const head='模拟总秒数,统计时长,含右端点,预测伤害,实测伤害,伤害差,伤害差%,预测次数,实测次数,次数差,次数差%';
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['\ufeff'+head+'\r\n'+row.join(',')],{type:'text/csv;charset=utf-8'}));
+    a.download='狄仁杰-实战对照.csv';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  function sync(){
+    if(!model||!follow)return;
+    const t=v.currentTime-zero,value=t<0?'':String(+Math.min(model.duration,t).toFixed(3));
+    if(time.value!==value||(row&&row[2]!==((t<model.duration)?'含':'不含')))clear();
+    time.value=value;
+    refresh();
+  }
+  window.setPrediction=m=>{
+    const atEnd=!model||time.valueAsNumber===model.duration;
+    if(model&&atEnd&&m.duration!==model.duration)clear();
+    model=m;
+    time.max=m.duration;
+    if(follow)sync();
+    else{if(atEnd)time.value=m.duration;refresh()}
+  };
+  inputs.forEach(i=>{
+    i.onfocus=()=>v.pause();
+    i.oninput=refresh;
+  });
+  time.onfocus=()=>v.pause();
+  time.oninput=()=>{follow=false;clear();refresh()};
+  q('#erase').onclick=()=>{clear();refresh()};
+  function load(url=''){
+    v.pause();
+    if(src)URL.revokeObjectURL(src);
+    src=url.startsWith('blob:')?url:'';
+    zero=null;
+    follow=false;
+    clear();
+    if(model)time.value=model.duration;
+    tools.hidden=v.hidden=!url;
+    pick.hidden=!!url;
+    q('#anchor').disabled=true;
+    q('.cmp-tools span').textContent='等待定位';
+    if(url)v.src=url;
+    else{v.removeAttribute('src');v.load()}
+    refresh();
+  }
+  q('#pick button').onclick=()=>file.click();
+  file.onchange=()=>{
+    if(file.files[0])load(URL.createObjectURL(file.files[0]));
+    file.value='';
+  };
+  q('#discard').onclick=()=>{load();q('#pick span').textContent='仅在浏览器中播放，不会上传'};
+  v.onloadedmetadata=()=>q('#anchor').disabled=false;
+  v.onerror=()=>{
+    if(!v.hasAttribute('src'))return;
+    load();
+    q('#pick span').textContent='无法播放，请选择浏览器支持的录像';
+  };
+  q('#anchor').onclick=()=>{
+    v.pause();
+    zero=v.currentTime;
+    q('.cmp-tools span').textContent='首击在 '+fmt(zero)+' 秒';
+    follow=true;clear();sync();
+  };
+  v.ontimeupdate=sync;
+  v.onplay=v.onseeked=()=>{if(zero!==null){follow=true;sync()}};
+  if(v.dataset.recording)load(v.dataset.recording);
+})();
+
 (() => {
   'use strict';
-  const byId = id => document.getElementById(id);
-  const num = id => Number(byId(id).value);
-  const label = (id, value) => { byId(id).textContent = value; };
-  const fmt = x => Number(x.toFixed(2));
-  const header = (title, value, note) =>
-    '<div class="lineHead"><b>' + title + '</b><span>' + value + '<small>' + note + '</small></span></div>';
-  const series = (size, active, item) => '<div class="seq' + (size === 9 ? ' nine' : '') + '">' +
-    Array.from({ length: size }, (_, i) => {
-      const [color, value] = i < active ? item(i + 1) : ['off', '·'];
-      return '<span class="hit ' + color + '">' + value + '</span>';
-    }).join('') + '</div>';
-
-  function select(group, key, choice) {
-    byId(group).querySelectorAll('button').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset[key] === String(choice)));
-    });
-  }
-  const selected = (group, key) => Number(byId(group).querySelector('[aria-pressed="true"]').dataset[key]);
-  function controls(group, key, sliders, draw, onSelect) {
-    const change = choice => {
-      select(group, key, choice);
-      if (onSelect) onSelect(choice);
-      draw();
-    };
-    if (group) {
-      byId(group).querySelectorAll('button').forEach(button => {
-        button.addEventListener('click', () => change(button.dataset[key]));
-      });
+  const $=id=>document.getElementById(id), put=(id,v)=>{$(id).textContent=v};
+  const fmt=(v,d=1)=>Number(v.toFixed(d)).toLocaleString('zh-CN',{maximumFractionDigits:d});
+  const read=id=>{
+    const f=$(id), x=f.valueAsNumber;
+    return Math.min(+f.max,Math.max(+f.min,Number.isFinite(x)?Math.round(x):+f.defaultValue));
+  };
+  const sample=rosterAt(ROSTER[0],1);
+  $('facts').innerHTML=Object.entries({'生命':sample.hp,'物攻':sample.atk,'物防':sample.def,'法防':sample.mdef,'攻速':sample.as+'/秒','初始法力':sample.mana,'法力上限':sample.maxMana,'射程':5,'暴击率':'0%','暴击伤害':'140%'}).map(([name,v])=>'<div><dt>'+name+'</dt><dd>'+v+'</dd></div>').join('');
+  let metric='atk';
+  function graph() {
+    const coin=metric==='coin', speed=metric==='as', a=coin?0:1,b=coin?20:200;
+    const yMax={hp:4500,atk:400,as:1.3,coin:200}[metric],yMin=speed?.95:0;
+    const x=i=>44+445*(i-a)/(b-a), y=n=>184-154*(n-yMin)/(yMax-yMin);
+    const val=(i,m=5)=>coin?i*m:rosterAt(ROSTER[0],i)[metric],n=+$('sample').value;
+    const label=(u,v,text,anchor='middle',color='#a7bcd4')=>'<text x="'+u+'" y="'+v+'" fill="'+color+'" font-size="14" text-anchor="'+anchor+'">'+text+'</text>';
+    let svg='';
+    for(let i=0;i<=4;i++){
+      const v=yMin+(yMax-yMin)*i/4;
+      svg+='<path d="M44 '+y(v)+' H489" stroke="#314861"/>'+label(37,y(v)+4,fmt(v,2)+(coin?'%':''),'end');
     }
-    sliders.forEach(id => byId(id).addEventListener('input', draw));
-    draw();
+    for(const i of coin?[0,5,10,15,20]:[1,40,100,150,200])svg+=label(x(i),206,i);
+    svg+='<path d="M'+x(n)+' 22 V184" stroke="#edf7ff" opacity=".42" stroke-dasharray="3 4"/>';
+    for(const m of coin?[5,10]:[5]){
+      const color=m===5?'#60e8db':'#ffcf86';
+      let path='M'+x(a)+' '+y(val(a,m));
+      for(let i=a+1;i<=b;i++)path+=speed?' H'+x(i)+' V'+y(val(i,m)):' L'+x(i)+' '+y(val(i,m));
+      svg+='<path d="'+path+'" stroke="'+color+'" stroke-width="2.8" fill="none"/><circle cx="'+x(n)+'" cy="'+y(val(n,m))+'" r="5" fill="'+color+'" stroke="#0b1221" stroke-width="2"/>';
+      if(coin)svg+=label(m===5?46:159,15,m===5?'觉醒前 +5%':'觉醒后 +10%','start',color);
+    }
+    $('growth').innerHTML=svg;
+    put('axis',coin?n+' 枚普通古币':'等级 '+n);
+    put('sampleOut',coin?'觉醒前 +'+val(n)+'%　觉醒后 +'+val(n,10)+'%':({atk:'物攻 ',hp:'生命 ',as:'基础攻速 '})[metric]+fmt(val(n),2)+(speed?' 次/秒':''));
   }
+  $('metric').onclick=e=>{
+    if(!e.target.dataset.line)return;
+    const wasCoin=metric==='coin';
+    metric=e.target.dataset.line;
+    for(const button of $('metric').children)button.setAttribute('aria-pressed',button===e.target);
+    const f=$('sample');
+    if(wasCoin!==(metric==='coin')){f.min=wasCoin?1:0;f.max=wasCoin?200:20;f.value=wasCoin?40:5}
+    graph();
+  };
+  $('sample').oninput=graph;graph();
 
-  function coin() {
-    const level = selected('levels', 'level');
-    const n = num('n');
-    select('levels', 'level', level);
-    label('nLab', n + ' 次');
-    const blues = l => l >= 100 ? n : l >= 40 ? Math.floor(n / 3) : 0;
-    byId('tracks').innerHTML = [level, level + 2].map((l, i) =>
-      header((i ? '用币后' : '用币前') + ' · ' + l + ' 级', '蓝牌 ' + blues(l), '黄牌触发 ' + (l >= 100 ? Math.floor(n / 10) : 0)) +
-      series(12, n, hit => {
-        if (l >= 100 && hit % 10 === 0) return ['yellow', hit];
-        return [l >= 100 || (l >= 40 && hit % 3 === 0) ? 'blue' : '', hit];
-      })
-    ).join('');
-    let text;
-    if (level === 8) text = '跨过 10 级，迅捷提高的是攻击频率。固定攻击次数时看不出差异，需要比较相同时间内的出手次数。';
-    if (level === 38) text = n < 3 ? '解锁了蓝牌，还需命中 ' + (3 - n) + ' 次才会抽到第一张。' : '第 3 击开始抽蓝牌，这段时间共触发 ' + blues(40) + ' 次。下一节可以比较两种伤害结算。';
-    if (level === 97) text = '99 级离百级还差 1 级。两组都是每三击一张蓝牌，均没有黄牌。基础属性和永久攻速的收益要另算。';
-    if (level === 98) text = '升到 100 级，按每击一张蓝牌计算，多触发 ' + (blues(100) - blues(98)) + ' 次蓝牌。' +
-      (n < 10 ? '再命中 ' + (10 - n) + ' 次才有第一张黄牌。' : '第 10 击还触发黄牌。该击的蓝牌伤害是否保留，仍需验证。');
-    if (level === 100) text = '两组都已解锁百级强化。固定出手次数时，出牌节奏完全相同。实战中，攻速变化仍可能让黄牌提早到达。';
-    label('coinText', text);
+  $('enemy').innerHTML='<option value="">训练木桩</option>'+ROSTER.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join('');
+  put('gearCount',GEAR.length);
+  for(const k of ['gear','enemyGear']){
+    for(let i=1;i<=3;i++)$(k).insertAdjacentHTML('beforeend','<label>装备 '+i+'<select id="'+k+i+'"><option value="">未装备</option>'+GEAR.map(g=>'<option value="'+g.id+'">'+g.name+(g.slow?'（冰甲）':'')+'</option>').join('')+'</select></label>');
+    $(k).insertAdjacentHTML('beforeend','<div class="fine"></div>');
   }
-
-  function damage() {
-    const extra = selected('blue', 'extra');
-    const n = num('hits');
-    const b = Math.floor(n / 3);
-    const mid = n + (0.5 + extra) * b;
-    const alt = n + (1.5 - extra) * b;
-    const end = 1.5 * n;
-    const percent = (x, y) => (x > y ? '+' : '') + fmt(100 * (x - y) / y) + '%';
-    label('hitsLab', n + ' 次');
-    const rows = [
-      ['未解锁蓝牌', n, '基准', () => ['', 1]],
-      ['40–99 级', mid, '较基准 ' + percent(mid, n), i => i % 3 ? ['', 1] : [extra ? 'extra' : 'blue', 1.5 + extra]],
-      ['100 级', end, '较上档 ' + percent(end, mid), () => ['blue', 1.5]]
-    ];
-    byId('damageRows').innerHTML = rows.map(([title, total, note, item]) =>
-      header(title, total + ' A', note) + series(9, n, item)
-    ).join('');
-    label('damageText', '前 ' + n + ' 击，升到 100 级后总伤害从 ' + mid + 'A 变为 ' + end + 'A，' +
-      (end === mid ? '总量持平。' : '提升 ' + percent(end, mid).slice(1) + '。') +
-      (n < 3 ? '还没到第三击，两种假设的预测相同。' : '若改用' + (extra ? '替换' : '追加') + '假设，相对变化为 ' + percent(end, alt) + '。'));
+  const extras={at:'固定物攻',as:'攻速 %',amp:'增伤 %',skill:'技能效果 %'};
+  for(const [kind,title] of [['talent','天赋'],['player','棋手']]){
+    $('buffs').insertAdjacentHTML('beforeend','<strong>'+title+'</strong>'+Object.entries(extras).map(([k,title])=>'<label>'+title+'<input id="'+kind+k+'" type="number" value="0" min="0" max="9999"></label>').join(''));
   }
-
-  function timing() {
-    // 频率粒度为 0.1，时长粒度为 0.5，用整数确定右侧开区间的边界。
-    const R = Math.round(num('rate') * 10), T = Math.round(num('duration') * 2);
-    const rate = R / 10, duration = T / 2, hits = Math.ceil(R * T / 20);
-    label('rateLab', rate + ' 次');
-    label('durLab', duration + ' 秒');
-    byId('timeRows').innerHTML = [8, 10, 12].map(k => {
-      const count = Math.floor(hits / k);
-      let sum = 0, bars = '';
-      for (let i = k; i <= hits; i += k) {
-        const start = (i - 1) / rate;
-        // 最短两牌间隔 8/5 秒，超过 0.5 秒，故此范围内区间不重叠。
-        const length = Math.min(0.5, duration - start);
-        sum += length;
-        bars += '<i style="left:' + 100 * start / duration + '%;width:' + 100 * length / duration + '%"></i>';
+  const mods=kind=>Object.fromEntries(Object.keys(extras).map(k=>[k,read(kind+k)]));
+  function gear(k){
+    const fields=[...$(k).querySelectorAll('select')];
+    const set=fields.map(f=>GEAR.find(g=>String(g.id)===f.value)).filter(Boolean);
+    for(const f of fields)for(const opt of f.options)opt.disabled=opt.value!==f.value&&set.some(g=>!g.stackable&&String(g.id)===opt.value);
+    $(k).querySelector('.fine').innerHTML=[...new Set(set)].map(g=>'<a href="'+g.url+'">'+g.name+' ↗</a>　'+g.note).join('<br>');
+    return set;
+  }
+  const coins=[];
+  let config,sim,pos=0,playing=false,started=false,last=0,raf=0,shown=0;
+  function getConfig(){
+    const enemy=ROSTER.find(e=>e.id===$('enemy').value)||null;
+    $('dummy').hidden=!!enemy;
+    const after=coins.filter(Boolean).length,before=coins.length-after;
+    const level=read('level')+2*coins.length;
+    put('levelNow',level);
+    put('coinNote','觉醒前 '+before+' 枚 · 觉醒后 '+after+' 枚　攻速 +'+(5*before+10*after)+'%');
+    $('feed').disabled=level>997;
+    $('undo').disabled=$('clear').disabled=!coins.length;
+    put('oppTab','对手　'+(enemy?.name||'木桩'));
+    put('rival',enemy?.name||'训练木桩');
+    const c={level,before,after,enemy,enemyLevel:read('enemyLevel'),gear:gear('gear'),enemyGear:gear('enemyGear'),
+      talent:mods('talent'),player:mods('player'),duration:+$('duration').value,
+      target:{red:read('red'),...(!enemy?{hp:read('woodHP'),def:read('woodDef')}:{})}};
+    for(const k of ['mode','blue','crit','stackBase','skillTo','life','enemyLife'])c[k]=$(k).value;
+    for(const k of ['K','gain','counter'])c[k]=read(k);
+    return c;
+  }
+  const type=e=>(e.yellow?'蓝牌 + 黄牌':e.blue?'蓝牌':'普攻')+(e.crit?' · 暴击':'');
+  const note=e=>[e.swift?'迅捷':'',e.ice?'冰甲':'',e.kill?'击败':'',e.death?'阵亡':''].filter(Boolean).join(' · ')||'—';
+  function renderRows(){
+    $('rows').innerHTML=sim.events.map(e=>'<tr><td>'+e.n+'</td><td><button data-seek="'+e.n+'">'+e.t.toFixed(3)+' s</button></td><td>'+type(e)+'</td>'+[e.atk,e.rate,e.damage,e.total,e.back].map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'<td>'+note(e)+'</td></tr>').join('');
+  }
+  function pause(){cancelAnimationFrame(raf);playing=false;put('play',started&&pos<sim.duration?'▶ 继续':'▶ 播放')}
+  function rewind(){
+    pos=0;shown=0;started=false;pause();$('fx').replaceChildren();paint();
+  }
+  let xTime,yTotal,stepPath=[];
+  function timeline(off){
+    const peak=Math.max(sim.total,off.total,1);
+    xTime=t=>4+t*282/sim.duration;
+    yTotal=d=>64-60*d/peak;
+    function path(result,id){
+      let d='M4 64';
+      if(id==='projected') stepPath=[d];
+      for(const e of result.events){
+        d+=' H'+xTime(e.t).toFixed(2)+' V'+yTotal(e.total).toFixed(2);
+        if(id==='projected')stepPath.push(d);
       }
-      return header('每 ' + k + ' 击' + (k === 10 ? ' · 卡面' : ''), '首张 ' + fmt((k - 1) / rate) + ' s', count + ' 张 · 眩晕 ' + fmt(sum) + ' s') +
-        '<div class="timeline' + (k === 10 ? ' current' : '') + '">' + bars + '</div>';
-    }).join('') + '<div class="time-axis"><span>0 s</span><span>' + duration + ' s</span></div>';
-    const first = 9 / rate;
-    let msg = '观察窗内共命中 ' + hits + ' 次。';
-    if (hits < 10) msg += '按每 10 击出牌，首张要到 ' + fmt(first) + ' 秒，本次窗口内没有黄牌。';
-    else {
-      msg += '按每 10 击出牌，首张在 ' + fmt(first) + ' 秒命中，';
-      msg += first > 4 ? '比假设的首次施法晚 ' + fmt(first - 4) + ' 秒。' :
-        first === 4 ? '恰与施法同时，需验证结算顺序。' : '早于第 4 秒施法。';
-      if (duration > 4 && first < 4) {
-        const last = 10 * Math.floor((4 * R + 10) / 100);
-        msg += (last - 1) / rate + 0.5 > 4 ? '理论眩晕区间覆盖了第 4 秒。' : '第 4 秒不在眩晕区间内。';
-      }
+      $(id).setAttribute('d',d+' H286');
     }
-    label('timeText', msg);
+    path(off,'baseline');path(sim,'projected');
   }
-
-  function speed() {
-    const B = num('base'), E = num('gear'), total = B + E;
-    label('baseLab', B);
-    label('gearLab', '+' + E);
-    select('presets', 'values', [B, E].join(','));
-    byId('speedBody').innerHTML = [0, 1, 2, 3].map(n =>
-      '<tr><td>' + n + '</td>' + [total + 0.03 * n * B, total * (1 + 0.03 * n), total * 1.03 ** n].map(v =>
-        '<td>' + v.toFixed(2) + '</td>').join('') + '</tr>'
-    ).join('');
-    label('speedText', (E ? '第一层，计入装备会比只算裸装多 ' + fmt(0.03 * E) + ' 点物攻。' : '没有装备时，H1 和 H2 完全重合。') +
-      '第三层，复乘比含装备加算多 ' + fmt(total * (1.03 ** 3 - 1.09)) + ' 点。' +
-      '如果面板只显示整数，需再对照多次命中的伤害。');
+  function recalc(){
+    $('level').max=999-coins.length*2;
+    config=getConfig();
+    sim=Lab.run(config);
+    const {a,b,duration,events}=sim;
+    $('seek').max=duration;
+    $('barA').max=a.hp;$('barB').max=b.hp;
+    const r=config.enemy;
+    $('enemyInfo').innerHTML=r?'<a href="'+r.url+'">'+r.faction+' · '+r.tier+' 阶 ↗</a>　物攻 '+b.atk+' · 攻速 '+b.as+' · 双防 '+b.def+'/'+b.mdef+' · 生命 '+fmt(b.hp)+'。'+r.note:'也可切换为图鉴内 '+ROSTER.length+' 枚棋子。';
+    const off=config.mode==='off'?sim:Lab.run({...config,mode:'off'});
+    const on=config.mode!=='off'?sim:Lab.run({...config,mode:'auto'});
+    timeline(off);
+    const diff=on.total-off.total;
+    put('window',duration+' 秒预测');
+    $('onoff').innerHTML='<span>关闭 <b>'+fmt(off.total)+'</b> · '+off.events.length+' 击</span><span>'+(config.mode==='start'?'开局施放':'满蓝施放')+' <b>'+fmt(on.total)+'</b> · '+on.events.length+' 击</span><strong>'+(diff>0?'+':'')+fmt(diff)+(off.total?' ('+fmt(diff/off.total*100)+'%)':'')+'</strong>';
+    put('firstCast',on.casts.length?'首次施放 '+fmt(on.casts[0].t,3)+' 秒，窗口内共 '+on.casts.length+' 次。对照组保留蓝牌和黄牌。':'窗口内未满蓝。可增加时长或选择「开局施放」。');
+    renderRows();
+    window.setPrediction({duration,events});rewind();
   }
-  controls('levels', 'level', ['n'], coin);
-  controls('blue', 'extra', ['hits'], damage);
-  controls(null, null, ['rate', 'duration'], timing);
-  controls('presets', 'values', ['base', 'gear'], speed, choice => {
-    [byId('base').value, byId('gear').value] = choice.split(',');
-  });
-
-  const links = Array.from(document.querySelectorAll('nav a'));
-  function chapter() {
-    let current = links[0];
-    for (const link of links) {
-      if (byId(link.hash.slice(1)).getBoundingClientRect().top <= 105) current = link;
+  function shot(e){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const color=e.yellow?'#ffdc7f':e.blue?'#8bd6ff':'#81f8de';
+    const speed=Math.sqrt(+$('pace').value);
+    function spawn(tag,frames,duration,label=''){
+      const el=document.createElement(tag);el.style.color=color;el.textContent=label;
+      $('fx').append(el);
+      el.animate(frames,{duration:duration/speed,easing:'ease-out'}).onfinish=()=>el.remove();
     }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = links[links.length - 1];
-    links.forEach(link => {
-      if (link === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    spawn('i',[{left:'24%',opacity:.7},{left:'65%',opacity:1}],125);
+    spawn('b',[{transform:'translate(-50%,22px)',opacity:0},{transform:'translate(-50%,6px)',opacity:1,offset:.25},{transform:'translate(-50%,-31px)',opacity:0}],530,'−'+fmt(e.damage));
   }
-  window.addEventListener('scroll', chapter, {passive: true});
-  chapter();
-  let closed;
-  byId('print').addEventListener('click', () => window.print());
-  window.addEventListener('beforeprint', () => {
-    closed = Array.from(document.querySelectorAll('details:not([open])'));
-    closed.forEach(el => { el.open = true; });
+  function paint(flash=false){
+    const {events,frames,initial,a,b,duration}=sim;
+    let count=0,frame=initial;
+    if(started){
+      while(count<events.length&&events[count].t<=pos+1e-8)count++;
+      for(const f of frames){if(f.t>pos+1e-8)break;frame=f}
+    }
+    const e=events[count-1];
+    if(count>shown&&flash)shot(e);
+    shown=count;
+    const over=pos>=duration, t=started?pos:duration;
+    const s=started?frame:frames.at(-1);
+    const cx=xTime(pos);
+    $('progress').setAttribute('d',stepPath[count]+' H'+cx);
+    $('cursor').setAttribute('cx',cx);$('cursor').setAttribute('cy',yTotal(frame.total));
+    put('latest',e?'本击 +'+fmt(e.damage):'全程 '+fmt(sim.total));
+    put('moment',pos.toFixed(2)+' s · '+fmt(frame.total));
+    put('atk',fmt(frame.atk));put('rate',fmt(frame.rate,3));put('mp',fmt(frame.mana)+' / '+a.maxMana);
+    put('total',fmt(frame.total));put('clock',pos.toFixed(2)+' s');
+    const status=[frame.swift?'迅捷':'',frame.ice?'冰甲减速':'',frame.stacks?'物攻 '+frame.stacks+' 层':'',frame.stunEnd>pos?'眩晕':''].filter(Boolean);
+    put('status',!started?'准备就绪':over?'模拟结束':sim.stop!=null&&pos>=sim.stop?'战斗已结束':status.join(' · ')||(playing?'战斗中':'已暂停'));
+    put('hpA',fmt(frame.hp,0)+' / '+fmt(a.hp,0));put('hpB',fmt(frame.enemyHP,0)+' / '+fmt(b.hp,0));
+    $('barA').value=frame.hp;$('barB').value=frame.enemyHP;
+    $('seek').value=pos;
+    put('hit',e?'第 '+count+' 击　'+type(e)+'　'+fmt(e.damage)+' 伤害'+(e.kill?' · 击败':'')+(e.death?' · 阵亡':''):'按播放或「下一击」查看出牌与伤害');
+    put('liveDetails','我方 '+a.level+' 级 · 双防 '+a.def+'/'+a.mdef+' · 暴击 '+fmt(a.crit*100)+'%　｜　对手 '+b.level+' 级 · 物防 '+b.def+' · 法防 '+b.mdef);
+    put('period',(!started?'整场预测':over?'模拟结果':'实时累计')+'　'+t.toFixed(2)+' s');
+    const row=(name,amount,loss,kills,deaths)=>'<tr><td>'+name+'</td><td>'+fmt(amount)+'</td><td>'+fmt(loss)+'</td><td>'+(t>0?fmt(amount/t):'—')+'</td><td>'+kills+'</td><td>'+deaths+'</td></tr>';
+    $('result').innerHTML=row('狄仁杰',s.total,s.applied,s.kills,s.deaths)+row('对手反伤',s.returned,s.taken,s.deaths,s.kills);
+    const subset=events.slice(0,s.n);
+    put('breakdown','普攻 '+s.n+' 次　蓝牌 '+subset.filter(x=>x.blue).length+' 张　黄牌 '+subset.filter(x=>x.yellow).length+' 张　溢出 '+fmt(s.total-s.applied)+'　'+(over||!started?'累计眩晕 '+fmt(sim.stun,2)+' 秒':'')+(sim.stop!=null&&t>=sim.stop?' · '+fmt(sim.stop,3)+' 秒阵亡停战':''));
+    $('step').disabled=shown===events.length;
+    const current=$('rows').querySelector('.current'),target=e?$('rows').children[e.n-1]:null;
+    if(current!==target){current?.classList.remove('current');target?.classList.add('current')}
+  }
+  let drawn=0;
+  function tick(now){
+    if(!playing)return;
+    pos=Math.min(sim.duration,pos+Math.max(0,now-last)*+$('pace').value/1000);last=now;
+    if(pos>=sim.duration)pause();
+    if(!playing||now-drawn>=32){paint(true);drawn=now}
+    if(playing)raf=requestAnimationFrame(tick);
+  }
+  $('play').onclick=()=>{
+    if(playing){pause();paint();return}
+    if(pos>=sim.duration)rewind();
+    started=playing=true;last=performance.now();put('play','Ⅱ 暂停');paint(true);raf=requestAnimationFrame(tick);
+  };
+  function seek(t,flash=false){
+    pos=t;started=true;pause();$('fx').replaceChildren();paint(flash);
+  }
+  $('restart').onclick=rewind;
+  $('step').onclick=()=>{if(sim.events[shown])seek(sim.events[shown].t,true)};
+  $('seek').oninput=()=>seek(+$('seek').value);
+  $('rows').onclick=e=>{
+    const id=+e.target.dataset.seek;
+    if(id){seek(sim.events[id-1].t);$('play').scrollIntoView({block:'center'})}
+  };
+  function side(own){
+    $('opp').hidden=own;$('own').hidden=!own;
+    $('ownTab').setAttribute('aria-pressed',own);$('oppTab').setAttribute('aria-pressed',!own);
+  }
+  $('ownTab').onclick=()=>side(true);$('oppTab').onclick=()=>side(false);
+  $('feed').onclick=()=>{if(config.level<=997){coins.push($('awake').checked);recalc()}};
+  $('undo').onclick=()=>{coins.pop();recalc()};
+  $('clear').onclick=()=>{coins.length=0;recalc()};
+  $('tiers').onclick=e=>{if(e.target.tagName==='BUTTON'){$('level').value=Math.min(+$('level').max,+e.target.textContent);recalc()}};
+  function hpScale(){if(!$('enemy').value)$('woodHP').value=read('enemyLevel')*100}
+  $('same').onclick=()=>{$('enemyLevel').value=config.level;hpScale();recalc()};
+  document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+    const k=button.dataset.key,f=$(k);
+    f.value=Math.min(+f.max,Math.max(+f.min,read(k)+Number(button.dataset.step)));
+    if(k==='enemyLevel')hpScale();recalc();
   });
-  window.addEventListener('afterprint', () => { if (closed) closed.forEach(el => { el.open = false; }); });
+  document.querySelector('aside').onchange=e=>{
+    if(e.target.type==='number')e.target.value=read(e.target.id);
+    if(['enemy','enemyLevel'].includes(e.target.id))hpScale();
+    recalc();
+  };
+  $('duration').onchange=recalc;
+  $('reset').onclick=()=>{
+    document.querySelectorAll('aside input').forEach(f=>{f.value=f.defaultValue;f.checked=f.defaultChecked});
+    document.querySelectorAll('aside select').forEach(f=>f.selectedIndex=0);
+    $('duration').value=10;$('pace').value=1;coins.length=0;side(true);recalc();
+  };
+  $('csv').onclick=()=>{
+    const data=[['击次','秒','牌型','命中前物攻','命中前攻速','单击伤害','有效扣血','累计伤害','反伤','状态','我方等级','觉醒前币','觉醒后币','我方装备','对手','对手等级','对手装备','迅捷模式','统计秒数']];
+    for(const e of sim.events)data.push([e.n,e.t,type(e),e.atk,e.rate,e.damage,e.loss,e.total,e.back,note(e),config.level,config.before,config.after,config.gear.map(g=>g.name).join('/'),config.enemy?.name||'木桩',config.enemyLevel,config.enemyGear.map(g=>g.name).join('/'),config.mode,config.duration]);
+    const url=URL.createObjectURL(new Blob(['\uFEFF'+data.map(line=>line.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='狄仁杰-逐击预测.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  side(true);recalc();
 })();
 
 </script>
