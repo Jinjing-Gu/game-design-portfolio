@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1221">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>个人简历 · 游戏数值策划</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1221;--paper:#111d32;--line:#30435f;--ink:#edf4ff;--sub:#b3c3db;--jade:#7de9dd;--gold:#f6ce8c}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+button,input{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.6;cursor:wait}
+a{color:inherit;text-decoration:none}
+a:hover,nav button:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--jade);outline-offset:4px}
+nav{background:#09101ef2;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.bar,article{width:min(90%,900px);margin:auto}
+.bar,.bar a,.tools,.label,.unlock{display:flex;align-items:center}
+.bar{height:68px;justify-content:space-between;color:var(--sub);font-size:14px;letter-spacing:.06em}
+.bar a{gap:12px}
+.tools{gap:22px}
+#lock{color:var(--gold)}
+.gate{width:min(90%,430px);margin:clamp(42px,13vh,150px) auto;padding:clamp(26px,5vw,44px);background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold)}
+.label{gap:10px;color:var(--jade);font:600 11px/1.4 Arial,sans-serif;letter-spacing:.22em}
+.gate h1{margin:12px 0 28px;font-size:34px;line-height:1.34;letter-spacing:.08em}
+label{font-size:14px;display:block;color:var(--sub);margin-bottom:8px}
+input{display:block;width:100%;height:50px;padding:0 14px;background:var(--bg);border:1px solid #556b8b}
+input::placeholder{color:#91a6c3;font-size:15px}
+#message{margin:6px 0 12px;min-height:24px;font-size:13px;color:var(--gold)}
+.unlock{justify-content:center;gap:20px;width:100%;min-height:48px;background:linear-gradient(115deg,#ffdda1,#f3bc6a);color:#152038;font-weight:650;letter-spacing:.09em;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+.unlock:hover{filter:brightness(1.06)}
+.unlock:focus-visible{box-shadow:inset 0 0 0 3px #fff}
+article{padding:clamp(32px,6vw,64px) 0 72px;overflow-wrap:anywhere;color:#d6e1f2;outline:none}
+article h1,article h3,article strong{color:var(--ink)}
+article h1{font-size:clamp(32px,4vw,46px);line-height:1.25;letter-spacing:.04em}
+article header p{color:var(--sub)}
+article section{margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+article h2{font-size:21px;line-height:1.4;letter-spacing:.07em;color:var(--gold);margin-bottom:12px}
+article h3{font-size:17px;margin-top:16px;line-height:1.6}
+article p,article li,article ul,article ol{margin-top:6px}
+article ol,article ul{padding-left:1.35em}
+article li::marker{color:var(--jade)}
+article time,article small{color:var(--sub);font-size:.9em;font-weight:400}
+article h3 time{float:right;margin-left:12px}
+article dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+article dt{color:var(--sub)}
+article a{color:var(--jade);text-underline-offset:.18em;text-decoration:underline}
+@media(max-width:580px){
+  .bar{height:58px;font-size:13px;letter-spacing:0}
+  .bar a{gap:7px}.tools{gap:14px}
+  article{font-size:15px}article h3 time{float:none;display:block;margin:3px 0}
+  article dl{gap:6px 12px}
+}
+@page{margin:14mm}
+@media print{
+  :root{color-scheme:light;--ink:#0d1725;--line:#b5bec9;--sub:#435169;--gold:#174360;--jade:#174360}
+  body{background:white;color:var(--ink)}
+  nav,.gate{display:none}
+  article{width:100%;font-size:10.5pt;line-height:1.47;color:var(--ink);padding:0}
+  article h1{font-size:23pt}article h2{font-size:14pt;margin-bottom:5pt}article h3{font-size:11pt;margin-top:7pt}
+  article h1,article h2,article h3{break-after:avoid}
+  article li,article p,article header{break-inside:avoid}
+  article section{padding-top:9pt;margin-top:10pt}
+  article p,article li,article ul,article ol{margin-top:3pt}
+  article a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<nav aria-label="简历操作">
+  <div class="bar">
+    <a href="./index.html"><svg width="19" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 9H2m7-7L2 9l7 7"/></svg>返回作品集</a>
+    <div class="tools" id="tools" hidden>
+      <button type="button" id="print">打印简历</button>
+      <button type="button" id="lock">重新锁定</button>
+    </div>
+  </div>
+</nav>
+<main>
+  <section class="gate" id="gate" aria-labelledby="title">
+    <div class="label" lang="en"><svg width="15" height="18" viewBox="0 0 16 18" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M4 8V5a4 4 0 0 1 8 0v3M1 8h14v9H1zm7 3v3"/></svg>RÉSUMÉ</div>
+    <h1 id="title">个人简历</h1>
+    <form id="form" autocomplete="off" method="post">
+      <label for="password">访问密码</label>
+      <input id="password" type="password" autocomplete="off" required disabled placeholder="请输入收到的密码" aria-describedby="message" autocapitalize="off" spellcheck="false">
+      <p id="message" role="status" aria-live="polite"></p>
+      <noscript>请启用 JavaScript 后重新打开本页。</noscript>
+      <button class="unlock" id="unlock" disabled type="submit">查看简历<svg viewBox="0 0 20 18" width="20" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 9h17m-7-7 7 7-7 7"/></svg></button>
+    </form>
+  </section>
+  <article id="resume" aria-label="个人简历" tabindex="-1" hidden></article>
+</main>
+<script type="application/json" id="vault">{"rounds":1000000,"salt":"5kpprSM1+AsNQzC5tUA6fsvAm3CKrrdA1tfc9ylx3A0=","iv":"bUlcTJHKip1epjPF","sealed":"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"}</script>
+<script>
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id), password=el('password'), message=el('message');
+  const resume=el('resume'), gate=el('gate'), tools=el('tools'), unlock=el('unlock');
+  const data=JSON.parse(el('vault').textContent);
+  if (!data) { message.textContent='简历尚未上传。'; return; }
+  if (!window.crypto?.subtle) { message.textContent='请通过 HTTPS 或本地浏览器预览打开此页面。'; return; }
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const utf8=new TextEncoder();
+  let epoch=0;
+  function lock(focus=false) {
+    epoch++;
+    password.value='';
+    message.textContent='';
+    resume.replaceChildren();
+    tools.hidden=resume.hidden=true;
+    gate.hidden=password.disabled=unlock.disabled=false;
+    if (focus) {
+      window.scrollTo(0,0);
+      password.focus();
+    }
+  }
+  lock();
+  window.addEventListener('pagehide',()=>lock());
+  el('lock').addEventListener('click',()=>lock(true));
+  el('print').addEventListener('click',()=>window.print());
+  el('form').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if (unlock.disabled || !password.value) return;
+    const current=++epoch, secret=utf8.encode(password.value);
+    password.value='';
+    password.disabled=unlock.disabled=true;
+    message.textContent='正在解锁…';
+    try {
+      const raw=await crypto.subtle.importKey('raw',secret,'PBKDF2',false,['deriveKey']);
+      secret.fill(0);
+      const key=await crypto.subtle.deriveKey(
+        {name:'PBKDF2',hash:'SHA-256',iterations:data.rounds,salt:bytes(data.salt)},
+        raw,{name:'AES-GCM',length:256},false,['decrypt']);
+      const plaintext=new Uint8Array(await crypto.subtle.decrypt(
+        {name:'AES-GCM',iv:bytes(data.iv),tagLength:128},key,bytes(data.sealed)));
+      try {
+        if (current!==epoch) return;
+        resume.innerHTML=new TextDecoder('utf-8',{fatal:true}).decode(plaintext);
+      } finally {
+        plaintext.fill(0);
+      }
+      message.textContent='';
+      gate.hidden=true;
+      resume.hidden=tools.hidden=false;
+      window.scrollTo(0,0);
+      resume.focus({preventScroll:true});
+    } catch {
+      if (current!==epoch) return;
+      message.textContent='无法解锁，请检查密码。';
+      password.disabled=unlock.disabled=false;
+      password.focus();
+    } finally {
+      secret.fill(0);
+    }
+  });
+})();
+</script>
+</body>
+</html>
