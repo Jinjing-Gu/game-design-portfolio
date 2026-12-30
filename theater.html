@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1221">
   <title>《原神》幻想真境剧诗的参演门槛与组队选择 · 顾晋京</title>
-  <meta name="description" content="从卓越模式的 22 人参演要求出发，拆解开幕角色、招募时机、耐力分配与幻剧之花的取舍。">
+  <meta name="description" content="以《原神》幻想真境剧诗的卓越模式为例，分析参演条件、入队时机和耐力分配对组队的影响。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTI0IDEgOSA5LTQgNC01LTUtNSA1LTQtNFoiIGZpbGw9IiNGRkRGOTgiLz4KICA8cGF0aCBkPSJNMTEgMTMgMiAyMmwyMiAyNCAyMi0yNC05LTktNCA0IDUgNS0xNCAxNS0xNC0xNSA1LTVaIiBmaWxsPSIjRURCNjVFIi8+CiAgPHBhdGggZD0ibTE0IDIxIDEwLTkgMTAgOS0xMCAxMloiIGZpbGw9IiM4M0Y3RUQiLz4KICA8cGF0aCBkPSJtMTQgMjEgMTAgMiAxMC0yLTEwIDEyWiIgZmlsbD0iIzI4QjhDRSIvPgogIDxwYXRoIGQ9Im0yNCAxMiAxMCA5LTEwIDJaIiBmaWxsPSIjREZmZmZmIi8+Cjwvc3ZnPgo=">
   <style>
 :root{
@@ -33,7 +33,12 @@ nav a{display:grid;align-items:center;height:100%;border-block:2px solid transpa
 nav a[aria-current]{color:var(--lilac);border-bottom-color:currentColor}
 a:hover,summary:hover,.source a:hover{color:white}
 .intro{position:relative;min-height:360px;padding:24px 0;gap:24px}
-.intro img{width:31%;max-width:324px;height:auto;margin-right:4%;filter:drop-shadow(0 12px 26px #09072075)}
+.wolf{position:relative;flex:none;overflow:hidden;width:26%;max-width:248px;margin-right:7%;aspect-ratio:300/395;mask-image:radial-gradient(ellipse 65% 60% at 52% 50%,black 64%,transparent 100%),linear-gradient(90deg,transparent,#000 10% 92%,transparent),linear-gradient(0deg,transparent,#000 9% 91%,transparent);mask-composite:intersect}
+.wolf img{position:absolute;top:-137.2%;right:0;width:240%;height:auto}
+.bonus{display:grid;grid-template-columns:1.28fr 1fr;gap:4%;align-items:center;margin:24px 0}
+.bonus-art{position:relative;aspect-ratio:650/207;overflow:hidden;border-radius:9px}
+.bonus-art img{position:absolute;width:110.7692%;height:auto;left:-5.3846%;top:-523.1884%}
+.credits{margin:0 0 26px;padding-top:20px;border-top:1px solid var(--rule);line-height:2}
 .title{padding:20px 0}
 .eyebrow{gap:16px;color:var(--lilac);font-size:14px}
 .eyebrow b{font:650 14px/1.4 ui-monospace,monospace;letter-spacing:.12em}
@@ -100,7 +105,7 @@ details[open] summary:after{content:"−"}
 details p{margin-top:9px;max-width:51em}
 footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
 @media(max-width:900px){
-  .intro{min-height:314px}.intro img{margin:0}
+  .intro{min-height:314px}.wolf{margin:0}
   .season,.proof{grid-template-columns:1fr}.season,.proof{gap:22px}
   .case{padding:15px 0 0;border-left:0;border-top:1px solid #475074}
   .steps{gap:24px}.meter{gap:3px}.party{max-width:470px}
@@ -108,7 +113,7 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
 @media(max-width:680px){
   body{font-size:15px;line-height:1.75}
   header .bar{height:54px;font-size:14px}nav{gap:clamp(13px,4vw,22px)}
-  .intro{padding:32px 0;min-height:0}.intro img{position:absolute;width:25%;max-width:124px;right:-1%;top:19px}
+  .intro{padding:32px 0;min-height:0}.wolf{position:absolute;width:23%;max-width:100px;right:-1%;top:17px}.bonus{grid-template-columns:1fr;gap:12px;margin:15px 0}.bonus-art{max-width:480px;width:100%}
   .title{padding:0;width:100%}.eyebrow{gap:10px;font-size:12px}.eyebrow b{font-size:12px}.eyebrow span,.pending{font-size:12px;padding:1px 6px}
   h1{margin:22px 0 12px}h1 span{font-size:clamp(18px,4.8vw,24px)}h1 strong{font-size:clamp(26px,7.6vw,38px);margin-top:10px}
   .lead{font-size:15px;max-width:25em}
@@ -131,7 +136,7 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
   .notes,.questions{margin-top:18px}
 }
 @media(max-width:365px){
-  .eyebrow{gap:7px}.eyebrow b{letter-spacing:.04em}.intro img{width:24%}
+  .eyebrow{gap:7px}.eyebrow b{letter-spacing:.04em}.wolf{width:23%}
   .archive,.lab,.proof figure{padding:16px 12px}
   .meter{gap:3px}.periods button{padding-inline:4px}
   h2{gap:8px;font-size:17px}h2 small{padding-right:6px}
@@ -153,22 +158,22 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
 <main class="wrap" id="top">
   <div class="intro">
     <div class="title">
-      <p class="eyebrow"><b lang="en">PROJECT 02</b>玩法拆解<span>更新中</span></p>
+      <p class="eyebrow"><b lang="en">PROJECT 02</b>玩法拆解<span>进行中</span></p>
       <h1><span>《原神》幻想真境剧诗</span><strong>参演门槛与组队选择</strong></h1>
-      <p class="lead">第七幕，主力只剩最后一次出场机会。现在用掉，还是留给下一幕的首领？</p>
+      <p class="lead">卓越模式至少要选 22 名角色，开局能用的只有 6 名。新角色的入队时间和主力剩余的出场次数，都会影响后面几幕的组队安排。</p>
     </div>
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDgwIDQ4MCIgd2lkdGg9IjQ4MCIgaGVpZ2h0PSI0ODAiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4Mj0iLjIzIiB5Mj0iMSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmY5ZDEiLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iI2Y3Yzg3YyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40NyIgc3RvcC1jb2xvcj0iI2I2Nzk0OCIvPjxzdG9wIG9mZnNldD0iLjYyIiBzdG9wLWNvbG9yPSIjZmZmMGE5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiNkOTk2NTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5OTYzNDMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNpbGsiIHgyPSIuOSIgeTI9Ii4yNSI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMyNTE5NDUiLz48c3RvcCBvZmZzZXQ9Ii4xNyIgc3RvcC1jb2xvcj0iIzY3NDI5NyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zMiIgc3RvcC1jb2xvcj0iIzM5MjU2OCIvPjxzdG9wIG9mZnNldD0iLjUxIiBzdG9wLWNvbG9yPSIjOTQ2MGMxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjY5IiBzdG9wLWNvbG9yPSIjNDYyNjc5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAxODNmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzd2FnIiB4Mj0iLjQ0IiB5Mj0iLjkiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMzcyNDY5Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiM3ODQ2YTIiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNjgiIHN0b3AtY29sb3I9IiNhYzc2ZDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1NDMzODYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Imx1bmEiIHgxPSIuNyIgeTE9IjAiIHgyPSIuMyIgeTI9IjEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjZmZmY2ViIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNmZmYzYTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNzciIHN0b3AtY29sb3I9IiNmZmNkNzAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZDliNTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InN0ZXAiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMzAyMDQ4Ii8+PHN0b3Agb2Zmc2V0PSIuMyIgc3RvcC1jb2xvcj0iIzYyNDI4OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iIzM1Mjk1NiIvPjxzdG9wIG9mZnNldD0iLjgyIiBzdG9wLWNvbG9yPSIjNTczODgwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIzMWI0NCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic2t5IiBjeD0iLjUiIGN5PSIuNTQiIHI9Ii41NyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM5MjZjYmIiLz48c3RvcCBvZmZzZXQ9Ii40MiIgc3RvcC1jb2xvcj0iIzUxNDE4ZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii44MiIgc3RvcC1jb2xvcj0iIzIwMTk0NyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEzMTcyZCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiNmZmY1YmMiIHN0b3Atb3BhY2l0eT0iLjkiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2ZmYjQ3NyIgc3RvcC1vcGFjaXR5PSIuMjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZiNDc3IiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImZsb29yIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2ZmZTJiMyIvPjxzdG9wIG9mZnNldD0iLjIyIiBzdG9wLWNvbG9yPSIjZDFhMWRjIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM4NzYyYmQiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjNDkzNjc3Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2MTg0MiIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxwYXRoIGlkPSJzdGFyIiBkPSJNMC0yMlEyLTIgMTUgMFEyIDIgMCAyMlEtMiAyLTE1IDBRLTItMiAwLTIyIiBmaWxsPSIjZmZmNGJjIi8+CiAgICA8cGF0aCBpZD0iZ2VtIiBkPSJNMC0xMyA3IDAgMCAxMy03IDBaIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiNmZmYyYjkiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgICA8ZyBpZD0id2luZyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgICAgPHBhdGggZD0iTTkyIDE1NyA2MyAxMzggNTUgOTNRODYgMTExIDEyMSA5N1oiIGZpbGw9IiM0OTM0NzciIHN0cm9rZT0iI2U3YWQ3MCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxwYXRoIGQ9Ik01NyA5OFE4NSAxMzMgMTA0IDExNkw4MiAxNDhaIiBmaWxsPSIjOTE2M2I0Ii8+CiAgICAgIDxwYXRoIGQ9Ik02MyAxMTFRMTM0IDg3IDE1MyA1NVEyMDEgNjMgMjIyIDM5TDI0MCA1MkMxNzQgNjggMTAxIDEyNCA4NCAxODZMNjMgMTcwWiIgZmlsbD0iIzM5MjY1NiIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHBhdGggZD0iTTg0IDEwOFExMTMgMTA1IDE1NSA2NVExNTUgODIgMTQyIDg3TDE1OSA4NlExMzEgMTA4IDg0IDEwOCIgZmlsbD0idXJsKCNnb2xkKSIvPgogICAgICA8cGF0aCBkPSJNMTY0IDY0UTE3OCAzNSAyMDIgMzFRMTgzIDQ4IDE4NCA2MVoiIGZpbGw9IiNlZGIzNmYiLz4KICAgICAgPHBhdGggZD0iTTc0IDIwMEM3NiAxMjkgMTU0IDY2IDI0MCA0OUwyNDAgODJDMTcxIDg5IDExMSAxNDIgMTA0IDIxOVoiIGZpbGw9IiM1MTMxNWMiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICAgIDxwYXRoIGQ9Ik04NCAxODJDMTAxIDEwOSAxNzAgNzUgMjI5IDYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmOGQyOGYiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8cGF0aCBkPSJNNTYgMTEwVjIyMk00MCAxNTZWMTgwIiBzdHJva2U9IiNkZWIzNzciIHN0cm9rZS13aWR0aD0iMS42Ii8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI2dlbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTYgMjI0KSBzY2FsZSguNjcpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwIDE1NSkgc2NhbGUoLjUzKSIvPgogICAgICA8cGF0aCBkPSJNNzkgMTUyUTE0MyAxMDIgMjIwIDg3QzIwMyAxOTcgMTU1IDIzMCAxMTkgMjYyUTEyOCAzMDkgMTU1IDM3MlExNDAgMzk0IDEwNSAzODBMODIgMzg2IDUzIDM3M1E4OCAzMTQgODcgMjY5UTY3IDE5MSA3OSAxNTJaIiBmaWxsPSJ1cmwoI3NpbGspIiBzdHJva2U9IiNlZGIyNzAiIHN0cm9rZS13aWR0aD0iMyIvPgogICAgICA8cGF0aCBkPSJNOTEgMTc5UTc0IDE5MSA5NiAyNjRRMTAxIDMwNyA2NiAzNjdMODAgMzczUTEwNiAzMTUgMTAxIDI1OFoiIGZpbGw9IiNhYzczZDUiIG9wYWNpdHk9Ii42OCIvPgogICAgICA8cGF0aCBkPSJNMTEzIDE3N0M4NyAyMTIgMTAwIDI0MyAxMDkgMjU5UTEyMSAzMDIgOTcgMzc4TDExNiAzNzlRMTIzIDMwOSAxMTUgMjYzQzE1NCAyMjkgMTY4IDE4MSAxNjcgMTYyWiIgZmlsbD0iIzJkMWE1OCIvPgogICAgICA8cGF0aCBkPSJNMTA1IDI1MlExMTQgMTk4IDE2OSAxNTBRMTQ4IDIxOSAxMDUgMjUyTTExNSAyNzVRMTQzIDMzMiAxNDIgMzczTDEyNSAzNzlRMTI4IDMyMiAxMTUgMjc1IiBmaWxsPSIjYWU3NmRmIiBvcGFjaXR5PSIuNzMiLz4KICAgICAgPHBhdGggZD0iTTEzMCAzNThRMTI3IDI5OSAxMTcgMjY4TTY0IDM2MVE5NyAzMDQgOTEgMjU2TTExOSAyNTRRMTkzIDE4NyAyMDEgMTEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2E3NzYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICA8cGF0aCBkPSJNNzQgMTI4QzEyNSAxMjcgMTcwIDczIDIzOSA2OUMyMjggMTMzIDE1NiAyMTYgNzMgMTcyWiIgZmlsbD0idXJsKCNzd2FnKSIgc3Ryb2tlPSIjZjNjMjdjIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHBhdGggZD0iTTc4IDEzOFExMTkgMTYwIDE5MCA5OVExMjAgMTc0IDc4IDEzOE03OSAxNTRRMTM5IDE4MSAyMDggMTAyUTE1NCAxOTUgNzkgMTU0IiBmaWxsPSIjNDAyMjY4Ii8+CiAgICAgIDxwYXRoIGQ9Ik03OCAxNjRRMTUzIDIwNyAyMjYgOTAiIHN0cm9rZT0iI2ZmZGRhMSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgICAgIDxwYXRoIGQ9Ik01OSAxMTcgNzcgMTI5IDkxIDExOSA4NSAxNDkgNzQgMTYxIDYwIDE0NloiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0iI2ZmZWRhNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDxwYXRoIGQ9Ik02NyAxMzMgNzYgMTI4IDgyIDEzNiA3NSAxNTBaIiBmaWxsPSIjODM1MmE2Ii8+CiAgICAgIDxwYXRoIGQ9Ik04NCAyNjFRMTExIDI1NCAxMjUgMjQxTDEyOSAyNTVRMTA0IDI3MSA4MyAyNzJaIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiNmZmRmOTYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICA8cGF0aCBkPSJNMTAxIDI2MVE4NCAyNzMgNjYgMjk2TDYzIDMyMCIgc3Ryb2tlPSIjZjNjZDg2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjZ2VtIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDEgMjYwKSBzY2FsZSgxLjE4KSIvPgogICAgICA8cGF0aCBkPSJNNjUgMjkxUTU1IDMwNyA1MiAzMjJMNzAgMzI3UTcyIDMwMyA2NSAyOTEiIGZpbGw9InVybCgjZ29sZCkiLz4KICAgICAgPHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzUgMjcxKSBzY2FsZSguNDQpIi8+CiAgICAgIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDkyIDcyKSBzY2FsZSguNjkpIi8+CiAgICA8L2c+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik04MCAzNzNWMjAyUTgwIDg3IDI0MCA1NVE0MDAgODcgNDAwIDIwMlYzNzNaIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMzg0IiByeD0iMjAxIiByeT0iNTQiIGZpbGw9IiMxMTBmMjUiIG9wYWNpdHk9Ii41Ii8+CiAgPHBhdGggZD0iTTQwIDM3OVYzOTlDNzEgNDU0IDQwOSA0NTQgNDQwIDM5OVYzNzlaIiBmaWxsPSJ1cmwoI3N0ZXApIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxlbGxpcHNlIGN4PSIyNDAiIGN5PSIzODEiIHJ4PSIyMDAiIHJ5PSI0MCIgZmlsbD0iIzU5NDE4MCIgc3Ryb2tlPSIjZmZkODhiIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNNTQgMzY5VjM4NUM5MyA0MjYgMzg3IDQyNiA0MjYgMzg1VjM2OVoiIGZpbGw9InVybCgjc3RlcCkiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGVsbGlwc2UgY3g9IjI0MCIgY3k9IjM2OCIgcng9IjE4NiIgcnk9IjM2IiBmaWxsPSJ1cmwoI2Zsb29yKSIgc3Ryb2tlPSIjZmZjOTgzIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8ZWxsaXBzZSBjeD0iMjQwIiBjeT0iMzY2IiByeD0iMTE5IiByeT0iMjUiIHN0cm9rZT0iI2Y5YzY5MSIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmQ5OTciIG9wYWNpdHk9Ii42Ij4KICAgIDxjaXJjbGUgY3g9IjI0MCIgY3k9IjIyNCIgcj0iMTE1IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjI0IiByPSIxMDUiLz4KICAgIDxlbGxpcHNlIGN4PSIyNDAiIGN5PSIyMzAiIHJ4PSIxNDMiIHJ5PSI1MyIgdHJhbnNmb3JtPSJyb3RhdGUoLTI3IDI0MCAyMzApIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPHBhdGggZD0iTTIxOCA2NlYxNjZNMjc4IDkyVjIwMU0xNjMgMTQ5VjIzME0zMjMgMTQwVjE3Nk0yNDAgMzA0VjM1NCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIyMjQiIGN5PSIyNDQiIHI9IjEyNiIgZmlsbD0idXJsKCNnbG93KSIgb3BhY2l0eT0iLjQ2Ii8+CiAgPHBhdGggZD0iTTI1OSAxNDZBODQgODQgMCAxIDAgMzE5IDI1NUMyNTMgMjc1IDIwNiAxOTcgMjU5IDE0NloiIGZpbGw9InVybCgjbHVuYSkiIHN0cm9rZT0iI2ZmZjVjNSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTIyMyAxNjRRMTUxIDIzMCAyMjcgMjk5UTE3NiAyNzggMTczIDIzNVExNjcgMTkxIDIyMyAxNjQiIGZpbGw9IiNmZmY5Y2YiIG9wYWNpdHk9Ii44Ii8+CiAgPHBhdGggZD0iTTIxMSAxOTRRMTkyIDI1MyAyNTggMjkwUTIwMSAyNTIgMjExIDE5NCIgZmlsbD0iI2U2OWQ1OSIvPgogIDxjaXJjbGUgY3g9IjI3OCIgY3k9IjIwMiIgcj0iNTIiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzggMjAyKSBzY2FsZSgxLjY1KSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3OCAyMDIpIHJvdGF0ZSg0NSkgc2NhbGUoLjgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAzIDIyOCkgc2NhbGUoLjQyKSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyMCAxNzYpIHNjYWxlKC43MikiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNnZW0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0MCAzNDEpIHNjYWxlKC44NikiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTYgMjc4KSBzY2FsZSguOCkiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjUgMzA4KSBzY2FsZSguNykiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODcgMzMyKSBzY2FsZSguNDgpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI3IDI3NSkgc2NhbGUoLjU4KSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3dpbmciLz4KICA8dXNlIHhsaW5rOmhyZWY9IiN3aW5nIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0ODAgMCkgc2NhbGUoLTEgMSkiLz4KICA8cGF0aCBkPSJNMjQwIDE1UTI0NyA1NCAyODMgNjNRMjQ4IDcxIDI0MCAxMTZRMjMyIDcxIDE5NyA2M1EyMzMgNTQgMjQwIDE1IiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiNmZmVkYmMiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik0yNDAgMzUgMjU2IDY0IDI0MCA5MiAyMjQgNjRaIiBmaWxsPSIjNWIzODhlIi8+CiAgPHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQwIDYzKSBzY2FsZSguODUpIi8+CiAgPHBhdGggZD0iTTIwNCA0MjEgMjQwIDQxNCAyNzYgNDIxIDI0MCA0MzJaIiBmaWxsPSJ1cmwoI2dvbGQpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjZ2VtIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDAgNDIzKSBzY2FsZSgxLjM1KSIvPgogIDxwYXRoIGQ9Ik0yNDAgNDExIDI0NiA0MjMgMjQwIDQzNSAyMzQgNDIzWiIgZmlsbD0iIzkxNjVjMSIvPgogIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwIDM2NikiLz4KICA8dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MzAgMzY2KSIvPgo8L3N2Zz4K" alt="" width="480" height="480">
+    <div class="wolf"><img src="https://fastcdn.mihoyo.com/content-v2/hk4e/123819/7a615050d324e4560dcadf4b285bedb3_5796630663045715232.jpg" width="1080" height="1795" alt="礼宾员小狼" referrerpolicy="no-referrer"></div>
   </div>
   <section id="entry">
-    <h2><small>01</small>凑够 22 人，开场能用几个？</h2>
-    <p>以 5.0 版本开放的卓越模式为例。开场前要选好十幕的参演名单。到了每一幕，再从已经加入的角色里挑四个人。</p>
+    <h2><small>01</small>参演要求与出战人数</h2>
+    <p>按 5.0 版本的规则，通关困难模式后即可解锁卓越模式。玩家在开演前选好 22 至 26 名角色，后面的十幕都从这份名单里选人。</p>
     <ol class="steps">
-      <li><b>参演资格</b><strong>22 人起</strong><p>6 个开幕位可以用试用角色。其余至少 16 人要从达到 70 级的自有角色里选，符合当期元素或列入特邀名单才算。</p></li>
-      <li><b>开场阵容</b><strong>6 人</strong><p>开局只有 6 名开幕角色可选，其余人都在备用席。可以向好友借 1 人助演，但借来的角色不计入参演门槛。</p></li>
-      <li><b>每幕出战</b><strong>4 人</strong><p>从已经加入、还有耐力的角色中选出四人。想把备用席上的角色调进队伍，得等战后选人或触发伙伴事件。</p></li>
+      <li><b>参演名单</b><strong>至少 22 人</strong><p>除 6 名开幕角色外，还要有至少 16 名达到 70 级的自有角色，且符合当期元素要求或在特邀名单内。借来的助演角色不计入这 16 人。</p></li>
+      <li><b>开幕角色</b><strong>6 人</strong><p>开幕角色可以试用。其余角色先在待命名单里，之后通过战后选人或伙伴事件陆续加入队伍。</p></li>
+      <li><b>每幕出战</b><strong>4 人</strong><p>每一幕都要从已入队且还有耐力的角色里选出 4 人。如果打算把主力留到首领战，前几幕就要为他留出 1 点耐力。</p></li>
     </ol>
     <div class="archive">
-      <div class="row"><h3>换一期，千织还能不能上？</h3><span class="meta">历史规则对照 · 2024 年</span></div>
+      <div class="row"><h3>千织在三期剧诗中的参演资格</h3><span class="meta">2024 年 9 月至 11 月</span></div>
       <div class="periods" role="group" aria-label="查看历史期次">
         <button type="button" data-period="9" aria-pressed="false">9 月</button>
         <button type="button" data-period="10" aria-pressed="true">10 月</button>
@@ -180,14 +185,14 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
           <div><dt>开幕角色</dt><dd id="opening">迪希雅、夏沃蕾、刻晴、菲谢尔、千织、凝光</dd></div>
           <div><dt>特邀角色</dt><dd id="guests">基尼奇、夜兰、温迪、砂糖</dd></div>
         </dl>
-        <div class="case"><strong id="identity">开幕 · 可试用</strong><p id="reason">即使没抽到千织，也可以用试用版开场。如果自己也有千织，同名角色只算一人。</p></div>
+        <div class="case"><strong id="identity">开幕角色</strong><p id="reason">千织是本期的开幕角色，可以直接试用。试用角色和自己的千织共用 1 个名额。</p></div>
       </div>
     </div>
-    <p class="source">名单见 <a href="https://ys.mihoyo.com/main/news/detail/125568">5.0 版本公告 ↗</a> 和 <a href="https://ys.mihoyo.com/main/news/detail/126319">5.1 版本公告 ↗</a>。这里只对照参演资格，不推算当年的通关表现。</p>
+    <p class="source">当期名单见 <a href="https://ys.mihoyo.com/main/news/detail/125568">5.0 版本公告 ↗</a> 和 <a href="https://ys.mihoyo.com/main/news/detail/126319">5.1 版本公告 ↗</a>。</p>
   </section>
   <section id="stamina">
-    <h2><small>02</small>耐力够用，人却没到齐</h2>
-    <p>每人初始有 2 点耐力，每上场完成一幕消耗 1 点。十幕一共要安排 40 人次。改变编入人数，看看整份名单在不恢复耐力时能多出多少次出场机会。</p>
+    <h2><small>02</small>耐力分配与入队时机</h2>
+    <p>每名角色初始有 2 点耐力，出战一幕消耗 1 点。打完十幕共需 40 人次。先按全员的初始耐力算一遍，暂不考虑入队顺序和耐力恢复。</p>
     <div class="lab">
       <div class="row">
         <h3>编入人数</h3>
@@ -196,55 +201,59 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
         </div>
       </div>
       <div class="meter" aria-hidden="true"></div>
-      <div class="legend"><span>十幕所需 40 人次</span><span>多出的耐力</span></div>
+      <div class="legend"><span>十幕所需 40 人次</span><span>剩余出战人次</span></div>
       <p class="math" aria-live="polite"><span id="equation">22 × 2 − 10 × 4</span> ＝ <strong id="left">4 人次</strong></p>
     </div>
     <div class="proof">
       <div>
-        <h3>只靠战后选人，能撑到第几幕？</h3>
-        <p>假设每过一幕只加入 1 名新角色，全程不额外招人，也没有耐力恢复或返场。即使前四幕都顺利过关，开场六人和前三次加入的三人也只剩下 <b>9 × 2 − 16 ＝ 2</b> 点耐力。</p>
-        <p>这 2 点耐力最多能让两个人上场。第四幕结束后新加入的角色有 2 点耐力，却只能占一个位置。<b>第五幕开打前，最多只有三人能上。</b></p>
+        <h3>只靠战后选人时的耐力分配</h3>
+        <p>假设每幕结束后加入 1 名角色，期间不额外招募，也不恢复耐力。到第 4 幕开战时，已有 9 人入队。打完前四幕，这 9 人合计还剩 <b>9 × 2 − 16 ＝ 2</b> 点耐力，最多能派出 2 人。</p>
+        <p>第 4 幕结束后，新加入的角色还有 2 点耐力，但一幕只能上场一次。这样算下来，<b>第 5 幕最多只能派出 3 人。</b></p>
       </div>
       <figure>
-        <figcaption>第 5 幕　<span>简化推演 · 最多可选</span></figcaption>
+        <figcaption>第 5 幕　<span>按上述假设推算</span></figcaption>
         <div class="party" aria-label="两名各剩一点耐力的原队员，一名满耐力的新队员，还差一人">
           <div><span>原队员</span><i></i><i></i></div><div><span>原队员</span><i></i><i></i></div><div class="new"><span>新队员</span><i></i><i></i></div><div class="gap">缺 1 人</div>
         </div>
-        <p>4 点耐力，只有 3 个位置能填上。</p>
+        <p>图中 3 名角色合计还有 4 点耐力。</p>
       </figure>
     </div>
-    <p class="source">这个例子只检验入队时机的影响。实战中的伙伴事件、恢复耐力等效果会改变结果。<a href="https://wiki.biligame.com/ys/幻想真境剧诗">参演规则与事件表 ↗</a></p>
+    <p class="source">实际对局中，玩家还可以通过伙伴事件提前招人，或为已出战的角色恢复耐力。<a href="https://ys.mihoyo.com/main/news/detail/123819">玩法说明 ↗</a></p>
   </section>
   <section id="flowers">
-    <h2><small>03</small>幻剧之花，招人还是买祝福？</h2>
-    <p>如果下一幕需要的角色还在备用席上，花钱招人有机会补齐阵容。要是他已经上了两次场，就得另外找人，或等恢复耐力的机会。复盘时我会先看做决定的那一刻。</p>
+    <h2><small>03</small>幻剧之花的分配</h2>
+    <div class="bonus">
+      <p>按 5.0 版本的规则，每多编入 1 名待命角色，开局就能多拿 30 朵幻剧之花，祝福等级也会提高 2 级。带满 26 人比只带 22 人多出 120 朵花和 8 级祝福。</p>
+      <div class="bonus-art"><img src="https://fastcdn.mihoyo.com/content-v2/hk4e/125543/226d4dbf9d8c0d7c02e2c497e46c19b2_7986000574360447001.jpg" width="1080" height="3503" alt="每额外编入一名待命角色，获得 30 朵幻剧之花和 2 级祝福" referrerpolicy="no-referrer" fetchpriority="low"></div>
+    </div>
+    <p>招募伙伴和购买辉彩祝福都要花费幻剧之花。我会重点复盘这两项同时出现、各自都买得起，但合起来又超出预算的情况。</p>
     <dl class="notes">
-      <div><dt>选之前</dt><dd>记录手里有多少花、这一轮能买什么、各自标价多少。只有两项单买都够、一起买又不够时，才算一次预算上的二选一。</dd></div>
-      <div><dt>选之后</dt><dd>对照实际扣费、返还和抽到的人选。把付费以后才看到的角色名单单独记，避免用抽到的结果倒推当时该选什么。</dd></div>
-      <div><dt>到下一幕</dt><dd>看新加入的角色有没有上场，祝福有没有用到，剩下的花还够不够下一次招募。</dd></div>
+      <div><dt>选择前</dt><dd>记录当时的余额、可选事件和价格，以及下一幕需要哪些角色。</dd></div>
+      <div><dt>结算后</dt><dd>核对实际花费和返还。付费后才出现的候选角色单独记录，以免把事后才知道的信息算进当时的判断。</dd></div>
+      <div><dt>下一幕</dt><dd>对照出战名单和战斗录像，确认新队员是否上场、祝福是否触发，以及余额是否还够再招募一次。</dd></div>
     </dl>
-    <p class="source">多带角色还会影响开局的幻剧之花和祝福等级。比较 22 人和 26 人阵容时，这两项需要单独记。<a href="https://www.taptap.cn/moment/577539149293158449">5.0 玩法调整 ↗</a></p>
   </section>
   <section id="review">
-    <div class="row"><h2><small>04</small>实战复盘与养成成本</h2><span class="pending">待实录</span></div>
-    <p>接下来会用同一账号的卓越模式录像，追踪一次真实的组队选择。以下是要核对的问题。</p>
+    <div class="row"><h2><small>04</small>实战复盘与养成成本</h2><span class="pending">待补实录</span></div>
+    <p>下一步会用同一账号的角色名单和一局完整录像，分析首领战前的组队安排，并估算补齐参演名单的成本。</p>
     <div class="questions">
-      <details open><summary>关键角色是在第几幕用掉的？</summary><p>对照第 3、6、8、10 幕的首领，逐幕标记角色何时加入、哪两幕出场、有没有恢复耐力。先分清是没招到、提前用完，还是有合适的队伍却没在限时内过关。</p></details>
-      <details><summary>为了进场，还要多练几个人？</summary><p>用同一份账号名单对比三期资格。未持有、等级不足和元素不符分开记。只对能靠升级补齐的缺口，扣除现有材料后估算树脂成本。</p></details>
-      <details><summary>如果能指定招募一次，值得多花多少？</summary><p>假如录像里确实出现关键角色迟迟无法加入的情况，就试算一次付费指定招募。先用当时的余额减去原招募价格和下一项想买的祝福价格，看看还剩多少加价空间。</p></details>
+      <details open><summary>首领战前的角色安排</summary><p>以第 3、6、8、10 幕的首领战为例，逐幕记录关键角色入队、出战和恢复耐力的时间。遇到没能按计划组队的情况，再回看当时是角色尚未入队，还是耐力已经用完。</p></details>
+      <details><summary>补足参演人数的养成成本</summary><p>保持账号里的角色和等级不变，分别按三期规则统计符合条件的人数。对已经拥有、只差等级的角色，先扣除库存里的经验书、摩拉和突破材料，再估算需要消耗的树脂。</p></details>
+      <details><summary>方案试算 · 指定招募</summary><p>假设可以多花一些幻剧之花，指定招募 1 名待命角色。先从余额中扣除普通招募的价格，再留出下一次购买祝福的费用，剩下的就是这次能加价的上限。</p></details>
     </div>
   </section>
+  <p class="source credits">配图均为《原神》官图，出自米哈游官网<a href="https://ys.mihoyo.com/main/news/detail/123819">「幻想真境剧诗」玩法说明</a>和<a href="https://ys.mihoyo.com/main/news/detail/125543">「幻想真境剧诗」更新说明</a>。</p>
 </main>
 <footer class="wrap bar"><a href="./index.html#projects">‹　返回项目目录</a><a href="#top">回到顶部 ↑</a></footer>
 <script>
 (() => {
   const seasons = {
     9: ['火、水、草', '迪希雅、香菱、玛拉妮、坎蒂丝、艾梅莉埃、瑶瑶', '枫原万叶、卡齐娜、克洛琳德、雷电将军',
-      '本期无法参演', '千织是岩元素角色。这期的限定元素里没有岩，特邀名单里也没有她。即使已经练到 90 级，也带不进去。'],
+      '本期无法参演', '千织是岩元素角色。本期的限定元素里没有岩，她也不在特邀名单中。'],
     10: ['火、雷、岩', '迪希雅、夏沃蕾、刻晴、菲谢尔、千织、凝光', '基尼奇、夜兰、温迪、砂糖',
-      '开幕 · 可试用', '即使没抽到千织，也可以用试用版开场。如果自己也有千织，同名角色只算一人。'],
+      '开幕角色', '千织是本期的开幕角色，可以直接试用。试用角色和自己的千织共用 1 个名额。'],
     11: ['火、雷、草', '可莉、辛焱、八重神子、多莉、提纳里、绮良良', '千织、希诺宁、行秋、莱依拉',
-      '特邀 · 无试用', '这期不含岩元素，千织凭特邀资格参演。自有千织要练到 70 级才能编入，开场还得等她入队。']
+      '特邀角色', '本期没有岩元素，但千织在特邀名单中。特邀角色不提供试用，自己的千织达到 70 级后就可以编入待命名单。']
   };
 
   function pick(selector, render) {
