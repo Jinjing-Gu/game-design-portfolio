@@ -89,7 +89,12 @@ em{color:var(--gold);font:650 21px/1.4 ui-monospace,monospace;margin-left:4px}
 .number button{min-width:39px}.fast,.row{gap:5px}
 .fast button{flex:1;min-height:31px;font-size:13px;padding:3px 4px}
 .row:not(.number) button{flex:1;padding:7px 6px}
-.coins .amber{background:#5a422c;border-color:#997448;color:#ffda9c;font-weight:600;flex:1.45!important}
+.coins .amber{background:#5a422c;border-color:#997448;color:#ffda9c;font-weight:600}
+.coin-tally{margin-top:8px;gap:6px;font-size:13px;color:#ccd9e9}
+.coin-tally span{margin-right:auto}
+.coin-tally button{font-size:13px;min-height:32px;padding:4px 8px}
+#coinNote{margin-top:5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;font-size:13px}
+#coinNote b{color:var(--jade)}
 aside .fine{margin:9px 0;line-height:1.6}
 .gear{margin:13px 0;border-block:1px solid var(--rule);padding-bottom:12px}
 .gear label{font-size:13px}.gear label+label{margin-top:6px!important}
@@ -307,11 +312,11 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
         <div class="mechanics">
           <article>
             <h4>精致古币和普通古币加的攻速一样吗？</h4>
-            <p>普通古币升 2 级，精致古币升 4 级。若每枚都触发一次被动，两者永久攻速加成相同，觉醒前 <b>+5%</b>，觉醒后 <b>+10%</b>。精致古币触发次数待实测，模拟只计普通古币。</p>
+            <p><b>一样。</b>每枚古币提供的永久攻速加成为觉醒前 <b>+5%</b>、觉醒后 <b>+10%</b>。普通古币升 2 级，精致古币升 4 级。</p>
           </article>
           <article>
             <h4>第十击的黄牌有多少伤害？</h4>
-            <p>100 级起，第十击仍按蓝牌结算，基础物理伤害为物攻的 <b>150%</b>。黄牌附加 <b>0.5 秒</b>眩晕。图鉴未列出黄牌独立的伤害倍率，模型暂将这部分额外伤害记为 <b>0</b>。</p>
+            <p>黄牌和蓝牌的基础物理伤害均为物攻的 <b>150%</b>。100 级起，每 10 次普攻中的最后一击同时打出两张牌，合计为物攻的 <b>300%</b>，并眩晕目标 <b>0.5 秒</b>。</p>
           </article>
         </div>
       </div>
@@ -322,7 +327,7 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
       <article><b>40 级</b><h3>每三击一张蓝牌</h3><p>每 3 次普攻打出一张蓝牌，造成相当于物攻 150% 的物理伤害。</p></article>
       <article><b>100 级</b><h3>每击蓝牌，十击黄牌</h3><p>每次普攻都打出蓝牌，每 10 次普攻额外抽出一张黄牌。</p></article>
     </div>
-    <p class="fine">技能与古币说明依据<a href="https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_1.js">腾讯图鉴数据</a>，另见<a href="https://wxqgonglue.com/cards/heroes/H010/">S2 卡面与关联牌</a>。</p>
+    <p class="fine">技能描述与升级效果参考<a href="https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_1.js">腾讯图鉴数据</a>和<a href="https://wxqgonglue.com/cards/heroes/H010/">S2 卡面与关联牌</a>。精致古币的攻速加成和黄牌倍率由本项目补充。</p>
   </section>
   <section class="chapter" id="math">
     <h2><small>02</small>从面板推到每一次命中</h2>
@@ -336,9 +341,9 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
       </div>
       <div class="rules">
         <h3>等级与基础属性</h3>
-        <div class="math">L = 起始等级 + 2 × 普通古币数<br>A₀(L) = round[36 × (1 + 0.05 × (L − 1))]<br>H₀(L) = 210 + 21 × (L − 1)</div>
+        <div class="math">L = 起始等级 + 2 × 普通古币数 <span class="continuation">+ 4 × 精致古币数</span><br>A₀(L) = round[36 × (1 + 0.05 × (L − 1))]<br>H₀(L) = 210 + 21 × (L − 1)</div>
         <dl class="symbols">
-          <div><dt>L</dt><dd>使用普通古币后的当前等级。起始等级为用币前的等级。</dd></div>
+          <div><dt>L</dt><dd>用币后的当前等级。起始等级为用币前的等级。</dd></div>
           <div><dt>A₀(L)</dt><dd>该等级的基础物攻（点）。round 表示四舍五入到整数。</dd></div>
           <div><dt>H₀(L)</dt><dd>该等级的基础生命上限（点），每级增加 21 点。</dd></div>
           <div><dt>S₀(L)</dt><dd>该等级的基础攻速（次/秒）。1 级为 1，在 10、40、100、150、200 级各提高 0.05。</dd></div>
@@ -350,13 +355,14 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
         <h3>古币与实际攻速</h3>
         <div class="math">B = 0.05 × 觉醒前枚数 + 0.10 × 觉醒后枚数<br>S(t) = S₀(L) × [1 + B + 其他加成 <span class="continuation">+ 迅捷加成 − 减速]</span></div>
         <dl class="symbols">
-          <div><dt>B</dt><dd>普通古币提供的永久攻速加成比例，按每次用币时的觉醒状态分别累计。</dd></div>
+          <div><dt>B</dt><dd>古币提供的永久攻速加成比例。两种古币都按 1 枚计，按用币时的觉醒状态累计。觉醒后，之前用过的古币仍按每枚 5% 计算。</dd></div>
           <div><dt>t</dt><dd>首击命中后经过的时间（秒），首击时为 0。</dd></div>
           <div><dt>S(t)</dt><dd>时刻 t 的实际攻速（次/秒）。计算后限制在 0.01 和攻速上限之间，上限默认每秒 4 次。</dd></div>
           <div><dt>其他加成</dt><dd>装备、天赋和棋手提供的攻速加成总和。</dd></div>
           <div><dt>迅捷加成</dt><dd>技能生效时额外获得的攻速比例，默认随等级取 40% 或 90%，效果结束后归零。</dd></div>
           <div><dt>减速</dt><dd>对手装备降低我方攻速的比例。加速和减速都以基础攻速为基准。</dd></div>
         </dl>
+        <p>同样从 36 级升到 40 级，觉醒前用 1 枚精致古币加 5% 攻速，用 2 枚普通古币加 10%。</p>
       </section>
       <section class="equation">
         <h3>单次命中的物理伤害</h3>
@@ -364,7 +370,7 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
         <dl class="symbols">
           <div><dt>i，tᵢ</dt><dd>i 为命中序号，从 1 开始。tᵢ 为第 i 击命中的时刻（秒）。</dd></div>
           <div><dt>A(tᵢ)</dt><dd>命中时的实际物攻（点），含装备、天赋、棋手和迅捷叠层的加成。</dd></div>
-          <div><dt>Mᵢ</dt><dd>第 i 击的攻击倍率。默认普攻为 1，蓝牌为 1.5。40～99 级若选择蓝牌追加，则该击为 2.5。</dd></div>
+          <div><dt>Mᵢ</dt><dd>第 i 击的攻击倍率。普攻为 1，蓝牌和黄牌各为 1.5。40～99 级选择蓝牌追加时，出牌的那一击为 2.5。100 级起，第 10、20、30… 击为 3，其余为 1.5。</dd></div>
           <div><dt>Cᵢ</dt><dd>暴击系数。未暴击为 1，暴击时取暴伤倍率。期望模式取 1 + 暴击率 ×（暴伤倍率 − 1）。</dd></div>
           <div><dt>K</dt><dd>防御常数，默认 40，与目标物防同单位。两者决定物理伤害的保留比例。</dd></div>
           <div><dt>Dᵢ</dt><dd>第 i 击扣除防御与减伤后的伤害（点），含超出对手剩余生命的部分。</dd></div>
@@ -391,7 +397,7 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
         </dl>
       </section>
     </div>
-    <p class="fine">参考<a href="https://whatsyour.fun/mechanics">社区机制校准</a>与<a href="https://hokace.wiki/zh/calculators/dps/">固定目标计算</a>。加成相加、回蓝和取整均可能存在版本差异。天赋与棋手按面板增量输入。技能效果是否作用于迅捷或蓝牌未证实，默认不传递。</p>
+    <p class="fine">参考<a href="https://whatsyour.fun/mechanics">社区机制校准</a>与<a href="https://hokace.wiki/zh/calculators/dps/">固定目标计算</a>。加成相加、回蓝和取整均可能存在版本差异。天赋与棋手按面板增量输入。技能效果是否作用于迅捷或蓝黄两牌未证实，默认不传递。</p>
   </section>
   <section class="chapter" id="lab">
     <div class="line lab-title"><h2><small>03</small>伤害模拟盘</h2><button class="text" id="reset">恢复初始配置</button></div>
@@ -412,8 +418,9 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
           <div class="line"><strong>当前等级 <em id="levelNow">38</em></strong><label class="check"><input type="checkbox" id="awake">已觉醒</label></div>
           <div class="row number"><label for="level">起始等级</label><button data-step="-1" data-key="level" aria-label="降低起始等级">−</button><input id="level" type="number" min="1" max="999" value="38"><button data-step="1" data-key="level" aria-label="提高起始等级">+</button></div>
           <div class="fast" id="tiers"><button>9</button><button>10</button><button>38</button><button>40</button><button>98</button><button>100</button></div>
-          <div class="row coins"><button id="feed" class="amber">＋ 喂古币</button><button id="undo">撤回</button><button id="clear">清空</button></div>
-          <p class="fine" id="coinNote"></p>
+          <div class="row coins"><button id="feed">普通古币 +2 级</button><button id="feedFine" class="amber">精致古币 +4 级</button></div>
+          <div class="line coin-tally"><span id="coinCounts"></span><button id="undo">撤回</button><button id="clear">清空</button></div>
+          <p class="fine" id="coinNote" aria-live="polite"></p>
           <div class="gear" id="gear"></div>
           <label>迅捷<select id="mode"><option value="auto">满法力自动施放</option><option value="start">开局施放，之后自动</option><option value="off">不施放</option></select></label>
           <label>生命规则<select id="life"><option value="repeat">阵亡后立即回满</option><option value="lock">锁血</option><option value="stop">阵亡结束战斗</option></select></label>
@@ -434,7 +441,7 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
         <details><summary>结算假设与参数</summary>
           <label>40～99 级<select id="blue"><option value="replace">蓝牌替换普攻</option><option value="extra">蓝牌追加伤害</option></select></label>
           <label>满速后 3%<select id="stackBase"><option value="all">含装备，加算</option><option value="base">裸物攻，加算</option><option value="compound">面板逐层复乘</option></select></label>
-          <label>技能效果<select id="skillTo"><option value="off">不额外放大</option><option value="blue">乘蓝牌倍率</option><option value="speed">乘迅捷加速量</option></select></label>
+          <label>技能效果<select id="skillTo"><option value="off">不额外放大</option><option value="blue">乘蓝牌和黄牌倍率</option><option value="speed">乘迅捷加速量</option></select></label>
           <label>暴击<select id="crit"><option value="mean">期望伤害</option><option value="sample">固定种子逐击抽取</option><option value="none">关闭</option></select></label>
           <label>普攻回蓝<input type="number" id="gain" min="0" max="70" value="5"></label>
           <label>防御常数 K<input type="number" id="K" min="1" max="1000" value="40"></label>
@@ -471,12 +478,13 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
     </div>
     <details class="logic"><summary>逐击明细与数据导出</summary>
       <div class="line"><p class="fine">整段预测。点击任意命中时点回看该击。</p><button id="csv">导出逐击 CSV</button></div>
-      <div class="scroll log"><table><thead><tr><th>击次</th><th>命中时间</th><th>牌型</th><th>物攻</th><th>攻速</th><th>单击</th><th>累计</th><th>反伤</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="scroll log"><table><thead><tr><th>击次</th><th>命中时间</th><th>牌型</th><th>倍率</th><th>物攻</th><th>攻速</th><th>单击</th><th>累计</th><th>反伤</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
     </details>
     <details class="logic"><summary>数据来源、装备范围与模型边界</summary>
       <ul>
         <li>按<a href="https://wxq.qq.com/cp/a20260707sfgw/index.html#page4">腾讯图鉴</a>收录的 <a href="https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_1.js">98 枚棋子</a>建立 1 级面板，使用 <a href="https://hokace.wiki/zh/calculators/dps/">Wiki 的等级成长口径</a>。不同快照存在差异，个别棋子的推算见对手提示。</li>
         <li>对照<a href="https://game.gtimg.cn/images/amside/ide_timer/589094_oscard_new_4.js">官方装备表</a>和<a href="https://wxqgonglue.com/cards/equipment/">装备卡面</a>，选取 <span id="gearCount"></span> 件可计算全部或部分效果的装备。每方开放三个对照槽位，未校验所有阵营与掉落限制。极寒风暴在受击后减攻速 20%，持续 2 秒，重复命中刷新，不结算冰霜冻结。</li>
+        <li>蓝牌和黄牌同时打出时，模型把两张牌的倍率相加，按一次普攻结算，共用一次暴击判定、单击伤害上限和回蓝。游戏是否对两张牌分别判定，仍需录像核对。</li>
         <li>假设每次普攻回 5 点法力，反伤按单击有效伤害除以 20 回蓝，低于 1 忽略，上限 15。满蓝立即施放并清空法力，未计施法停顿。迅捷再次触发时刷新 5 秒，已满速时改叠物攻并保留到战斗结束。</li>
         <li>锁血视为无限生命并保留满血条件。立即回满仅恢复生命，溢出丢弃，攻击计数和状态不断。双方 DPS 均按设定时长折算，提前结束后剩余时间计零输出。暴击期望模式下阵亡次数是平均单击路径的结果。</li>
         <li>若选择逐击暴击，使用固定种子以便重复比较。射程、走位、弹道时间、前后摇、伤害取整、对手主动攻击与技能均未模拟。棋盘动画仅示意命中。检验顺序建议先测空装静态木桩，再加古币、迅捷、冰甲，最后测试反伤。</li>
@@ -555,7 +563,7 @@ th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-chi
       <table><thead><tr><th>回看</th><th>原片 / 秒</th><th>首击后 / 秒</th><th>预测 / 秒</th><th>时差 / 秒</th><th>飘字</th><th>预测伤害</th><th>伤害差</th><th>有效扣血</th><th>识别状态</th><th>操作</th></tr></thead>
       <tbody></tbody></table>
     </div>
-    <div class="fine">按击次配对，时差与伤害差均为预测减实测。平均绝对时差不含对齐用的首击。命中时间取橙色飘字首次检出的采样帧，可能晚于真实命中。有效扣血取右侧累计统计的增量，可能受剩余生命限制。漏击会影响后续配对，请先补行或删除误识别。</div>
+    <div class="fine">按击次配对，时差与伤害差均为预测减实测。如果同一击的蓝牌和黄牌显示两条飘字，请把两者之和填在同一行，删除多出的行。平均绝对时差不含对齐用的首击。命中时间取橙色飘字首次检出的采样帧，可能晚于真实命中。有效扣血取右侧累计统计的增量，可能受剩余生命限制。漏击会影响后续配对，请先补行或删除误识别。</div>
   </div>
   <details class="ocr-method">
     <summary>识别原理与适用范围</summary>
@@ -770,6 +778,14 @@ const GEAR_EXCLUDED = ["风暴巨剑","圣者法典","雷鸣刃","守护者之�
 // 百分比输入按百分点计，基础暴击率与暴击倍率使用比例值。
 const Lab = (() => {
   const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+  const coinLevels={normal:2,fine:4};
+  const coinBonusPct=(before,after)=>5*before+10*after;
+  function coinStats(coins){
+    const fine=coins.filter(c=>c.kind==='fine').length,normal=coins.length-fine;
+    const after=coins.filter(c=>c.awake).length,before=coins.length-after;
+    return {normal,fine,before,after,levels:normal*coinLevels.normal+fine*coinLevels.fine,
+      bonusPct:coinBonusPct(before,after)};
+  }
   function stats(entry,level,gear=[],mods={}){
     const base=entry ? rosterAt(entry,level) : {hp:100*level,def:0,mdef:0,atk:0,ap:0,as:0,crit:0,critMult:1,mana:0,maxMana:0};
     const sum=k=>gear.reduce((v,g)=>v+(g[k]||0),0);
@@ -799,13 +815,13 @@ const Lab = (() => {
       a.ap=p.ap??a.ap;
     }
     const end=c.duration, active=c.mode!=='off', opening=c.mode==='start',eps=1e-8;
-    const coins=c.before*.05+c.after*.1;
+    const coins=c.panel?0:coinBonusPct(c.before,c.after)/100;
     let hp=a.hp,enemyHP=b.hp,mana=a.mana,earned=0,slowEnd=-1,swiftEnd=-1;
     let kills=0,deaths=0,total=0,taken=0,returned=0,applied=0,stun=0,stunEnd=0,stop=null;
     let n=0,stacks=0,seed=314159;
     const events=[],casts=[],frames=[];
     const speedBonus=(a.level>=10?.9:.4)*(c.skillTo==='speed'?1+a.skill:1);
-    const blueEffect=c.skillTo==='blue'?1+a.skill:1;
+    const cardMultiplier=1.5*(c.skillTo==='blue'?1+a.skill:1);
     function panel(t) {
       const swift=t+eps<swiftEnd,ice=t+eps<slowEnd;
       const bonus=coins+a.bonus+a.perHit*n+(a.perMana?Math.floor((earned+eps)/a.perMana)*.01:0);
@@ -830,11 +846,13 @@ const Lab = (() => {
       n++;
       const blue=a.level>=100||a.level>=40&&n%3===0;
       const yellow=a.level>=100&&n%10===0;
-      const co=blue?1.5*blueEffect+(a.level<100&&c.blue==='extra'?1:0):1;
+      // 黄牌是同一击的额外一张牌，只增加倍率和眩晕，不增加普攻次数。
+      const keepNormal=!blue||(a.level<100&&c.blue==='extra');
+      const multiplier=(keepNormal?1:0)+cardMultiplier*(Number(blue)+Number(yellow));
       seed=(Math.imul(seed,1664525)+1013904223)>>>0;
       const crit=c.crit==='sample'&&seed/4294967296<a.crit;
       const mult=c.crit==='mean'?1+a.crit*(a.critMult-1):crit?a.critMult:1;
-      const raw=pre.atk*co*mult*(1+a.amp);
+      const raw=pre.atk*multiplier*mult*(1+a.amp);
       const reduction=(1-b.red)*(enemyHP>b.hp*.7+eps?1-b.highRed:1);
       const normal=(1-a.truePart)*c.K/(c.K+b.def)*reduction;
       const damage=Math.max(0,Math.min(raw*(normal+a.truePart),b.hitCap?b.hitCap*b.hp:Infinity));
@@ -858,7 +876,7 @@ const Lab = (() => {
       mana=Math.min(a.maxMana,mana+gain+hurtMP);
       if(active&&mana>=a.maxMana-eps&&stop===null)cast(t);
       frame(t);
-      events.push({t,n,blue,yellow,crit,atk:pre.atk,rate:pre.rate,swift:pre.swift,ice:pre.ice,damage,loss,total,back,kill,death,after:frames.at(-1)});
+      events.push({t,n,blue,yellow,multiplier,crit,atk:pre.atk,rate:pre.rate,swift:pre.swift,ice:pre.ice,damage,loss,total,back,kill,death,after:frames.at(-1)});
       if(stop!==null)break;
       // 普攻预热进度在迅捷结束、冰甲解除处连续，逐段积分直到下一击。
       let progress=0;
@@ -875,7 +893,7 @@ const Lab = (() => {
     if(stop!==null)stun=events.filter(e=>e.yellow).reduce((s,e)=>s+Math.max(0,Math.min(.5,stop-e.t)),0);
     return {events,frames,casts,initial,a,b,stun,stop,duration:end,total,returned,applied,taken,kills,deaths};
   }
-  return {stats,run};
+  return {stats,run,coinStats,coinLevels};
 })();
 
 // 读取普通 AVC MP4 的显示时间戳。剪辑列表、分片等复杂封装交回浏览器播放器。
@@ -1996,6 +2014,7 @@ const Measures=(()=>{
       enemyGear:[],target:{def,hp},duration,mode:'auto',blue:'replace',crit:'none',stackBase:'total',
       skillTo:'blue',life:'lock',enemyLife:'stop',gain:5,K:40,counter:0};
     put('assumptions','初始物攻 '+panel.atk+'，攻速 '+panel.speed+'，对手物防 '+def+'，生命 '+hp+'。按 K = 40、普攻回蓝 5、满蓝自动施放、蓝牌替代普攻推演。'+
+      (panel.level>=100?'每 10 击追加一张黄牌，和该击蓝牌合计为物攻的 300%。':'')+
       (panel.mana==null||panel.maxMana==null?'缺失法力取同级基础值。':'')+
       '觉醒影响后续古币收益，已体现在面板的加成不再叠加。未计暴击、装备触发、敌方技能及受击回蓝。');
     return Lab.run(config).events;
@@ -2145,7 +2164,7 @@ const Measures=(()=>{
       if(coin)svg+=label(m===5?46:159,15,m===5?'觉醒前 +5%':'觉醒后 +10%','start',color);
     }
     $('growth').innerHTML=svg;
-    put('axis',coin?n+' 枚普通古币':'等级 '+n);
+    put('axis',coin?'两种古币共 '+n+' 枚':'等级 '+n);
     put('sampleOut',coin?'觉醒前 +'+val(n)+'%　觉醒后 +'+val(n,10)+'%':({atk:'物攻 ',hp:'生命 ',as:'基础攻速 '})[metric]+fmt(val(n),2)+(speed?' 次/秒':''));
   }
   $('metric').onclick=e=>{
@@ -2182,15 +2201,18 @@ const Measures=(()=>{
   function getConfig(){
     const enemy=ROSTER.find(e=>e.id===$('enemy').value)||null;
     $('dummy').hidden=!!enemy;
-    const after=coins.filter(Boolean).length,before=coins.length-after;
-    const level=read('level')+2*coins.length;
+    const {before,after,normal,fine,levels,bonusPct}=Lab.coinStats(coins);
+    $('level').max=999-levels;
+    const level=read('level')+levels;
     put('levelNow',level);
-    put('coinNote','觉醒前 '+before+' 枚 · 觉醒后 '+after+' 枚　攻速 +'+(5*before+10*after)+'%');
-    $('feed').disabled=level>997;
+    put('coinCounts','普通 '+normal+' 枚 · 精致 '+fine+' 枚');
+    $('coinNote').innerHTML='<span>觉醒前 '+before+' 枚 · 觉醒后 '+after+' 枚</span><b>攻速 +'+bonusPct+'%</b>';
+    $('feed').disabled=level+Lab.coinLevels.normal>999;
+    $('feedFine').disabled=level+Lab.coinLevels.fine>999;
     $('undo').disabled=$('clear').disabled=!coins.length;
     put('oppTab','对手　'+(enemy?.name||'木桩'));
     put('rival',enemy?.name||'训练木桩');
-    const c={level,before,after,enemy,enemyLevel:read('enemyLevel'),gear:gear('gear'),enemyGear:gear('enemyGear'),
+    const c={level,before,after,normal,fine,enemy,enemyLevel:read('enemyLevel'),gear:gear('gear'),enemyGear:gear('enemyGear'),
       talent:mods('talent'),player:mods('player'),duration:+$('duration').value,
       target:{red:read('red'),...(!enemy?{hp:read('woodHP'),def:read('woodDef')}:{})}};
     for(const k of ['mode','blue','crit','stackBase','skillTo','life','enemyLife'])c[k]=$(k).value;
@@ -2200,7 +2222,7 @@ const Measures=(()=>{
   const type=e=>(e.yellow?'蓝牌 + 黄牌':e.blue?'蓝牌':'普攻')+(e.crit?' · 暴击':'');
   const note=e=>[e.swift?'迅捷':'',e.ice?'冰甲':'',e.kill?'击败':'',e.death?'阵亡':''].filter(Boolean).join(' · ')||'—';
   function renderRows(){
-    $('rows').innerHTML=sim.events.map(e=>'<tr><td>'+e.n+'</td><td><button data-seek="'+e.n+'">'+e.t.toFixed(3)+' s</button></td><td>'+type(e)+'</td>'+[e.atk,e.rate,e.damage,e.total,e.back].map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'<td>'+note(e)+'</td></tr>').join('');
+    $('rows').innerHTML=sim.events.map(e=>'<tr><td>'+e.n+'</td><td><button data-seek="'+e.n+'">'+e.t.toFixed(3)+' s</button></td><td>'+type(e)+'</td><td>'+fmt(e.multiplier,3)+'×</td>'+[e.atk,e.rate,e.damage,e.total,e.back].map(v=>'<td>'+fmt(v,3)+'</td>').join('')+'<td>'+note(e)+'</td></tr>').join('');
   }
   function pause(){cancelAnimationFrame(raf);playing=false;put('play',started&&pos<sim.duration?'▶ 继续':'▶ 播放')}
   function rewind(){
@@ -2223,7 +2245,6 @@ const Measures=(()=>{
     path(off,'baseline');path(sim,'projected');
   }
   function recalc(){
-    $('level').max=999-coins.length*2;
     config=getConfig();
     sim=Lab.run(config);
     const {a,b,duration,events}=sim;
@@ -2316,7 +2337,13 @@ const Measures=(()=>{
     $('ownTab').setAttribute('aria-pressed',own);$('oppTab').setAttribute('aria-pressed',!own);
   }
   $('ownTab').onclick=()=>side(true);$('oppTab').onclick=()=>side(false);
-  $('feed').onclick=()=>{if(config.level<=997){coins.push($('awake').checked);recalc()}};
+  function feed(kind){
+    if(config.level+Lab.coinLevels[kind]>999)return;
+    coins.push({kind,awake:$('awake').checked});
+    recalc();
+  }
+  $('feed').onclick=()=>feed('normal');
+  $('feedFine').onclick=()=>feed('fine');
   $('undo').onclick=()=>{coins.pop();recalc()};
   $('clear').onclick=()=>{coins.length=0;recalc()};
   $('tiers').onclick=e=>{if(e.target.tagName==='BUTTON'){$('level').value=Math.min(+$('level').max,+e.target.textContent);recalc()}};
@@ -2339,8 +2366,8 @@ const Measures=(()=>{
     $('duration').value=10;$('pace').value=1;coins.length=0;side(true);recalc();
   };
   $('csv').onclick=()=>{
-    const data=[['击次','秒','牌型','命中前物攻','命中前攻速','单击伤害','有效扣血','累计伤害','反伤','状态','我方等级','觉醒前币','觉醒后币','我方装备','对手','对手等级','对手装备','迅捷模式','统计秒数']];
-    for(const e of sim.events)data.push([e.n,e.t,type(e),e.atk,e.rate,e.damage,e.loss,e.total,e.back,note(e),config.level,config.before,config.after,config.gear.map(g=>g.name).join('/'),config.enemy?.name||'木桩',config.enemyLevel,config.enemyGear.map(g=>g.name).join('/'),config.mode,config.duration]);
+    const data=[['击次','秒','牌型','命中前物攻','命中前攻速','单击伤害','有效扣血','累计伤害','反伤','状态','我方等级','觉醒前币','觉醒后币','我方装备','对手','对手等级','对手装备','迅捷模式','统计秒数','普通古币数','精致古币数','攻击倍率']];
+    for(const e of sim.events)data.push([e.n,e.t,type(e),e.atk,e.rate,e.damage,e.loss,e.total,e.back,note(e),config.level,config.before,config.after,config.gear.map(g=>g.name).join('/'),config.enemy?.name||'木桩',config.enemyLevel,config.enemyGear.map(g=>g.name).join('/'),config.mode,config.duration,config.normal,config.fine,e.multiplier]);
     const url=URL.createObjectURL(new Blob(['\uFEFF'+data.map(line=>line.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='狄仁杰-逐击预测.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
