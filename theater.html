@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1221">
-  <title>《原神》幻想真境剧诗的参演门槛与招募成本 · 顾晋京</title>
-  <meta name="description" content="拆解《原神》幻想真境剧诗的参演资格、耐力供给和招募价格，用 2027 年 1 月月谕实测验证组队约束，并试算两种定价方案。">
+  <title>《原神》幻想真境剧诗 · 月谕模式的参演门槛与招募成本</title>
+  <meta name="description" content="拆解《原神》幻想真境剧诗月谕模式的参演门槛、耐力分配和招募成本，用三期名单和 2027 年 1 月的 12 场实测检验组队约束与定价方案。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTI0IDEgOSA5LTQgNC01LTUtNSA1LTQtNFoiIGZpbGw9IiNGRkRGOTgiLz4KICA8cGF0aCBkPSJNMTEgMTMgMiAyMmwyMiAyNCAyMi0yNC05LTktNCA0IDUgNS0xNCAxNS0xNC0xNSA1LTVaIiBmaWxsPSIjRURCNjVFIi8+CiAgPHBhdGggZD0ibTE0IDIxIDEwLTkgMTAgOS0xMCAxMloiIGZpbGw9IiM4M0Y3RUQiLz4KICA8cGF0aCBkPSJtMTQgMjEgMTAgMiAxMC0yLTEwIDEyWiIgZmlsbD0iIzI4QjhDRSIvPgogIDxwYXRoIGQ9Im0yNCAxMiAxMCA5LTEwIDJaIiBmaWxsPSIjREZmZmZmIi8+Cjwvc3ZnPgo=">
   <style>
 :root{
@@ -69,7 +69,7 @@ mark{white-space:nowrap;color:var(--gold);background:transparent;font-weight:bol
 .source{color:var(--muted);font-size:14px;max-width:none;margin-top:16px}
 .source a{color:var(--lilac);text-decoration:underline;text-decoration-color:#827199;text-underline-offset:4px}
 .lab{margin:26px 0 38px}
-.meter{display:grid;grid-template-columns:repeat(52,1fr);gap:4px;margin:26px 0 14px}
+.meter{display:grid;grid-template-columns:repeat(64,1fr);gap:4px;margin:26px 0 14px}
 .meter i{height:35px;border-radius:2px;background:#323751}
 .meter .used,.legend span:before{background:var(--jade)}
 .meter .extra,.legend span+span:before{background:var(--gold)}
@@ -125,7 +125,7 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
   .meta,.source,figcaption span,.legend{font-size:13px}
   .season dl>div{grid-template-columns:4.8em 1fr}
   .lab{margin:20px 0 28px}.roster{width:100%;margin-top:7px;gap:6px}.roster button{min-width:0;flex:1;padding:8px 0}
-  .meter{gap:4px;grid-template-columns:repeat(26,1fr);margin:19px 0 12px}.meter i{height:19px}
+  .meter{gap:4px;grid-template-columns:repeat(32,1fr);margin:19px 0 12px}.meter i{height:19px}
   .legend{gap:14px}.legend span:before{margin-right:6px}
   .math{font-size:16px;margin-top:14px;padding-top:10px}.math strong{font-size:19px}
   .party{gap:6px}.party div{font-size:13px;padding:12px 0}
@@ -143,8 +143,7 @@ footer{font-size:15px;padding:0 0 42px;color:var(--lilac)}
 
 /* 当期记录 */
 .title{flex:1}
-.byline{margin:18px 0 0;font-size:14px;color:var(--muted)}
-.byline span,.team span{color:var(--lilac)}
+.team span{color:var(--lilac)}
 .lead{max-width:31em;text-wrap:pretty}
 .score,.cash{display:grid;grid-template-columns:repeat(4,1fr)}
 .score{border-block:1px solid #494161;padding:21px 0;background:linear-gradient(90deg,transparent,#201e3baa,transparent)}
@@ -269,7 +268,6 @@ input[type=range]{width:100%;margin:0;accent-color:var(--lilac);cursor:ew-resize
   #grid{border-spacing:3px}
 }
 @media(max-width:680px){
-  .byline{font-size:13px;margin-top:14px}
   .score{padding:15px 0}
   .score dt{font-size:12px}
   .score dd{font-size:clamp(17px,5.2vw,24px)}
@@ -354,16 +352,16 @@ nav{gap:30px}
 .formula{margin-top:22px}
 .formula span{color:var(--gold);font:500 19px/1.6 ui-monospace,monospace}
 section>p i{color:var(--gold);font:italic 18px Georgia,serif}
-.history-plot{margin:20px auto}
-.history-plot>div{display:grid;gap:15px;grid-template-columns:5em 1fr 3em;font-size:15px;align-items:center;margin:9px 0}
+.history-plot{margin:20px auto;--cut:calc(100% * 28 / 60)}
+.history-plot>div{display:grid;gap:15px;grid-template-columns:5em 1fr 4.5em;font-size:15px;align-items:center;margin:9px 0}
 .history-plot b{font-weight:500;color:var(--text)}
 .history-plot .bar-label,.history-plot .baseline{color:var(--muted)}
-.history-plot .bar-label span:nth-child(2){text-align:right}
+.history-plot .bar-label span:nth-child(2),.history-plot>div>:last-child{text-align:right}
 .history-plot>div:not(.bar-label,.baseline) span{position:relative;background:#1a253e;border-radius:4px}
-.history-plot i{display:block;height:28px;background:linear-gradient(90deg,#393962,#614e8c);border-radius:4px}
+.history-plot i{display:block;width:calc(100% * var(--value) / 60);height:28px;background:linear-gradient(90deg,#393962,#614e8c);border-radius:4px}
 .history-plot strong{position:absolute;right:1%;top:0;line-height:28px;font-size:16px}
-.history-plot>div:not(.bar-label,.baseline) span:before{content:'';position:absolute;left:44%;border-left:1.5px dashed var(--gold);top:-5px;bottom:-6px}
-.history-plot .baseline span:nth-child(2){text-indent:44%;font-size:13px;color:var(--gold)}
+.history-plot>div:not(.bar-label,.baseline) span:before{content:'';position:absolute;left:var(--cut);border-left:1.5px dashed var(--gold);top:-5px;bottom:-6px}
+.history-plot .baseline span:nth-child(2){text-indent:var(--cut);font-size:13px;color:var(--gold)}
 .history-plot .baseline{margin-top:5px}
 .history-plot .bar-label span,.history-plot .baseline span{font-size:13px}
 #eligible{color:var(--jade)}
@@ -456,13 +454,13 @@ details .cash{margin:18px 0 5px}
   .steps strong{font-size:19px}
   .ruleline{padding:12px 14px;gap:4px}
   .ruleline span,.formula span{font-size:15px}
-  .history-plot>div{grid-template-columns:4em 1fr 2.2em;gap:8px;font-size:13px}
+  .history-plot>div{grid-template-columns:4em 1fr 4em;gap:8px;font-size:13px}
   .history-plot i{height:24px}
   .history-plot strong{font-size:14px;line-height:24px}
   .history-plot .baseline span:nth-child(2){font-size:12px}
   .switch{gap:6px}
   .switch button{font-size:13px;flex:1;white-space:nowrap;padding:8px 4px;min-width:0}
-  .capacity .switch,.pricing .switch{width:100%;margin-top:6px}
+  .pricing .switch{width:100%;margin-top:6px}
   .amount{margin-top:16px}
   .amount span{font-size:14px}
   .amount .roster{margin-top:1px}
@@ -536,8 +534,7 @@ details .cash{margin:18px 0 5px}
     <div class="title">
       <p class="eyebrow"><b lang="en">PROJECT 02</b>系统数值拆解案</p>
       <h1><span>《原神》幻想真境剧诗</span><strong>参演门槛与招募成本</strong></h1>
-      <p class="lead">卓越模式最低编入 22 人，合计 44 点耐力，通关只用 40 点。如果只靠战后选人、没有耐力回复，第 5 幕却最多只能派出 3 人。</p>
-      <p class="byline">顾晋京　<span>规则推演 · 单局验证 · 定价试算</span></p>
+      <p class="lead">月谕模式最低编入 28 人，共有 56 点耐力。打满 10 幕和 2 场圣牌挑战只需 48 点。如果只靠战后选人、不回复耐力，第 5 场却最多只能派出 3 人。</p>
     </div>
     <div class="wolf"><img src="./assets/theater-wolf.webp" width="450" height="593" alt="礼宾员小狼"></div>
   </div>
@@ -549,42 +546,43 @@ details .cash{margin:18px 0 5px}
   <section id="entry">
     <div class="chapter"><span>上篇</span>系统数值拆解</div>
     <h2><small>01</small>参演门槛如何影响角色培养</h2>
-    <p>限定元素轮换，让玩家有理由培养常用队伍之外的角色。耐力和入队时点又决定了这些培养投入能在一局里发挥几次作用。我以卓越模式为例，把这两层限制拆成三个数字。</p>
+    <p>限定元素轮换，让玩家有理由培养常用队伍之外的角色。耐力和入队时点又决定了这些培养投入能在一局里发挥几次作用。在月谕模式里，我分别统计有资格参演、实际编入和每场能上阵的人数。</p>
     <ol class="steps gate">
-      <li><b>满足资格</b><strong>至少 22 人</strong><p>卓越模式有 6 个开幕位，另需至少 16 名符合条件的非开幕自有角色。借来的助演不能补这个缺口。</p></li>
-      <li><b>确认编入</b><strong>22 至 26 人</strong><p>6 名开幕直接入队，其余先待命。多编入的角色既能扩大后续候选范围，又会增加起始花数和祝福等级。</p></li>
-      <li><b>当幕可用</b><strong>每场选 4 人</strong><p>战后选择和伙伴事件把角色从待命转为可用。每人初始 2 点耐力，出战一次消耗 1 点，耗尽后须等回复或返场。</p></li>
+      <li><b>满足资格</b><strong>至少 28 人</strong><p>除 6 个开幕位外，还要有至少 22 名符合条件的非开幕自有角色。借来的助演不能补这个缺口。</p></li>
+      <li><b>确认编入</b><strong>28 至 32 人</strong><p>6 名开幕角色直接入队，其余角色先待命。多编入的角色既能扩大后续候选范围，又会增加起始花数和祝福等级。</p></li>
+      <li><b>当场可用</b><strong>每场选 4 人</strong><p>战后选择和伙伴事件把角色从待命转为可用。每人初始 2 点耐力，出战一次消耗 1 点，耗尽后须等回复或返场。</p></li>
     </ol>
     <div class="ruleline"><b>资格人数</b><span>6 个开幕位 ＋ 达标的自有角色数 − 与开幕重合的人数</span></div>
-    <p>自有角色达到 70 级，且符合限定元素或在特邀名单内，按人去重。开幕可用试用角色，特邀只放宽元素限制。假设两名玩家都练了 20 名达标角色，甲与开幕重合 4 人，正好有 <b>6＋20−4＝22 人</b>。乙重合 5 人，只有 21 人，还要补练 1 人。</p>
-    <h3 class="sub">固定同一账号，只换当期名单</h3>
-    <p>我将 2027 年 1 月的账号角色等级套用到 2024 年三期卓越规则。旅行者固定为冰，保留后来推出的角色。下表比较筛选条件的影响，不能还原当年的账号进度。</p>
-    <div class="history-plot" aria-label="同一账号三期规则筛选结果">
-      <div class="bar-label"><span>2024 年</span><span>可选人数</span><span>缺口</span></div>
-      <div><b>9 月</b><span><i style="width:84%"></i><strong>42</strong></span><b>0 人</b></div>
-      <div><b>10 月</b><span><i style="width:92%"></i><strong>46</strong></span><b>0 人</b></div>
-      <div><b>11 月</b><span><i style="width:88%"></i><strong>44</strong></span><b>0 人</b></div>
-      <div class="baseline"><span></span><span>22 人入场线</span><span></span></div>
+    <p>自有角色达到 70 级，且符合限定元素或在特邀名单内，按人去重。开幕可用试用角色，特邀只放宽元素限制。假设两名玩家各有 26 名自有角色达标。甲有 4 人与开幕重合，正好有 <b>6＋26−4＝28 人</b>，可以参演。乙有 5 人重合，只能算 <b>6＋26−5＝27 人</b>，还差 1 人。</p>
+    <h3 class="sub">同一份角色名单，连续三期月谕能用多少人？</h3>
+    <p>我固定 2027 年 1 月的角色与等级，旅行者按冰元素计算，分别套用三期月谕的限定元素、开幕和特邀名单。前两期是按当期规则回算的可选人数，实际出战记录来自 1 月。</p>
+    <div class="history-plot" aria-label="月谕模式三期可选人数与 28 人门槛的差值">
+      <div class="bar-label"><span>期次</span><span>可选人数</span><span>超出门槛</span></div>
+      <div><b>2026.11</b><span><i style="--value:44"></i><strong>44</strong></span><b>+16 人</b></div>
+      <div><b>2026.12</b><span><i style="--value:43"></i><strong>43</strong></span><b>+15 人</b></div>
+      <div><b>2027.01</b><span><i style="--value:53"></i><strong>53</strong></span><b>+25 人</b></div>
+      <div class="baseline"><span></span><span>28 人入场线</span><span></span></div>
     </div>
     <div class="archive">
-      <div class="row"><h3>千织的参演资格随期次变化</h3><span class="meta">2024 年 9 月至 11 月</span></div>
-      <div class="periods" role="group" aria-label="查看历史期次">
-        <button type="button" data-period="9" aria-pressed="false">9 月</button>
-        <button type="button" data-period="10" aria-pressed="true">10 月</button>
+      <div class="row"><h3>雅珂达的参演资格</h3><span class="meta">同一角色 · 三期身份</span></div>
+      <div class="periods" role="group" aria-label="切换月谕期次">
         <button type="button" data-period="11" aria-pressed="false">11 月</button>
+        <button type="button" data-period="12" aria-pressed="false">12 月</button>
+        <button type="button" data-period="1" aria-pressed="true">1 月</button>
       </div>
       <div class="season" aria-live="polite">
         <dl>
-          <div><dt>可选人数</dt><dd id="eligible">46 人</dd></div>
-          <div><dt>限定元素</dt><dd id="elements">火、雷、岩</dd></div>
-          <div><dt>开幕角色</dt><dd id="opening">迪希雅、夏沃蕾、刻晴、菲谢尔、千织、凝光</dd></div>
-          <div><dt>特邀角色</dt><dd id="guests">基尼奇、夜兰、温迪、砂糖</dd></div>
+          <div><dt>可选人数</dt><dd id="eligible">53 人（开幕 6 ＋ 常规 43 ＋ 特邀 4）</dd></div>
+          <div><dt>限定元素</dt><dd id="elements">雷、冰、风</dd></div>
+          <div><dt>开幕角色</dt><dd id="opening">八重神子、北斗、桑多涅、夏洛蒂、梦见月瑞希、雅珂达</dd></div>
+          <div><dt>特邀角色</dt><dd id="guests">希诺宁、尼可、杜林、爱诺</dd></div>
         </dl>
-        <div class="case"><strong id="identity">开幕角色</strong><p id="reason">这份名单里没有千织。她是本期开幕角色，可以试用，占 1 个开幕名额。</p></div>
+        <div class="case"><strong id="identity">开幕角色</strong><p id="reason">雅珂达占一个开幕位。即便我有自己的雅珂达，选试用版也只计 1 人。</p></div>
       </div>
     </div>
-    <p class="source">当期名单见 <a href="https://ys.mihoyo.com/main/news/detail/125568">5.0 版本公告 ↗</a> 和 <a href="https://ys.mihoyo.com/main/news/detail/126319">5.1 版本公告 ↗</a>。</p>
-    <p>三期人数都超过上限，已有的培养投入足以覆盖这三套规则。假如我获得千织并练到 70 级，9 月她不符合元素要求，10 月她占的是现成的开幕位，只有 11 月能多算 1 个名额。比较补练方案时，我会先算每名角色能填补几期缺口。</p>
+    <p class="source">名单来源为《原神》<a href="https://ys.mihoyo.com/main/news/detail/166392">7.1 版本公告</a>、<a href="https://ys.mihoyo.com/main/news/detail/167205">7.2 版本公告</a>和<a href="https://ys.mihoyo.com/main/news/detail/168367">7.3 版本公告</a>。</p>
+    <p>三期可选人数都超过 32 人，补齐名额的实际新增成本为零。若单看补练的收益，我的北斗和伊安珊都是 50 级，升到 70 级后能增加的名额却不同。</p>
+    <p><b>伊安珊能给三期各增加 1 人。</b>11 月和 1 月允许雷元素，12 月她在特邀名单里。北斗只给 11 月增加 1 人，12 月她不符合条件，1 月她已占开幕位。这就是我比较培养方案时会考虑的跨期差异。</p>
     <details><summary>怎样估算补足名额所需的树脂</summary>
       <p>先筛掉未持有、已计入开幕或不符合当期条件的角色。为剩下的人分别列两张清单，一张只升到 70 级，另一张按需要的职能加入武器和天赋投入。达到 70 级与完成 70 级突破分开计算。</p>
       <p>同一材料合并需求并扣除库存，再用缺口除以每次产量，向上取整后乘单次树脂。共享掉落只抵扣一次，地方特产等另计采集时间。例如，若某种材料缺 7 件，每次保底 2 件、消耗 40 树脂，则按保底需要 4 次，共 160 树脂。这是算例，实际材料清单取决于角色和库存。</p>
@@ -592,14 +590,10 @@ details .cash{margin:18px 0 5px}
   </section>
 
   <section id="stamina">
-    <h2><small>02</small>总耐力充足，第五幕仍会缺人</h2>
-    <p>先把编入人数当作唯一变量。通关困难模式后可解锁卓越，通关卓越后可解锁月谕。两者各有 10 幕，下面的月谕计算包含两场圣牌挑战，合计 12 场。</p>
+    <h2><small>02</small>总耐力充足，第五场仍会缺人</h2>
+    <p>月谕模式有 10 幕演出和 2 场圣牌挑战。为避免把圣牌算成额外的幕，下面按实际战斗顺序计场次。每场派 4 人，打满 12 场共需 48 人次。</p>
     <div class="lab capacity">
-      <div class="row"><h3>编入人数与开局奖励</h3>
-        <div class="switch" id="mode" role="group" aria-label="切换难度">
-          <button type="button" aria-pressed="true" data-battles="10">卓越 · 10 场</button><button type="button" aria-pressed="false" data-battles="12">月谕 · 12 场</button>
-        </div>
-      </div>
+      <div class="row"><h3>编入人数与开局奖励</h3><span class="meta">月谕模式 · 10 幕 ＋ 2 场圣牌</span></div>
       <div class="row amount"><span>编入人数</span><div class="roster" role="group" aria-label="选择编入人数"></div></div>
       <div class="meter" aria-hidden="true"></div>
       <div class="legend"><span id="usage"></span><span>名义余量</span></div>
@@ -609,7 +603,7 @@ details .cash{margin:18px 0 5px}
         <div><span>开局祝福等级</span><strong id="blessing"></strong><small>每多 1 人 +2 级</small></div>
       </div>
     </div>
-    <p>两个模式从最低人数加到满编，都多了 <b>8 点名义耐力、120 朵花和 8 级祝福</b>。花和祝福在开局就能用，8 点耐力却分散在 4 名待命角色身上。要把这部分耐力用完，每个人都得在倒数第二场开战前入队。</p>
+    <p>从 28 人增加到满编 32 人，多了 <b>8 点名义耐力、120 朵花和 8 级祝福</b>。新增的 8 点耐力刚好等于两场圣牌的消耗。花和祝福在开局就能用，耐力却分散在 4 名待命角色身上。要用完这 8 点，4 人都得在倒数第二场开战前入队。</p>
     <h3 class="sub">给每名角色加上入队时间</h3>
     <p>假设开幕 6 人，每场结束后免费加入 1 名新角色，期间没有额外招募、回复或离队。一个人同场只能上一次，所以刚入队的人即使有两点耐力，当场也只能贡献一个位置。</p>
     <div class="proof">
@@ -625,7 +619,7 @@ details .cash{margin:18px 0 5px}
         <p class="meta">按每人可能贡献的人次求和，暂不限制每场的总席位。供给上限低于需求时，必然无法编满。</p>
       </div>
       <figure>
-        <figcaption>第 5 幕　<span>按上述假设推算</span></figcaption>
+        <figcaption>第 5 场　<span>按上述假设推算</span></figcaption>
         <div class="party" aria-label="两名各剩一点耐力的原队员，一名满耐力的新队员，还差一人">
           <div><span>原队员</span><i></i><i></i></div><div><span>原队员</span><i></i><i></i></div><div class="new"><span>新队员</span><i></i><i></i></div><div class="gap">缺 1 人</div>
         </div>
@@ -635,7 +629,7 @@ details .cash{margin:18px 0 5px}
     <h3 class="sub">把四人出战要求换算成最低招募量</h3>
     <p>现在允许在战前额外招人。到第 <i>t</i> 场开战时，累计付费招募 <i>k</i> 人，加上开幕 6 人和战后加入的 <i>t</i> − 1 人。至少要扣掉最后一名免费角色还来不及用的那次出场机会。</p>
     <div class="ruleline formula"><b>累计供给 ≥ 需求</b><span>2 × (6 ＋ t − 1 ＋ k) − 1 ≥ 4t</span></div>
-    <p>把 t 和 k 都按整数计算，从第 2 场起 <b>累计至少招募 max(0, t − 4) 人</b>。第 1 场由开幕角色直接满足。按每次招募 70 朵计，卓越 10 场至少招 6 人，花 420 朵。月谕打满 12 场至少招 8 人，花 560 朵。</p>
+    <p>把 t 和 k 都按整数计算，从第 2 场起 <b>累计至少招募 max(0, t − 4) 人</b>。第 1 场由开幕角色直接满足。打满月谕的 12 场，至少要额外招募 <b>12 − 4 ＝ 8 人</b>。按本局每次 70 朵的价格计算，最低支出为 <b>560 朵</b>。</p>
     <details><summary>这个下限能达到吗？查看一组可行安排</summary>
       <p>用 A 至 F 代表开幕角色，G、H、I、J、K 依次在战后免费加入。前四场依次派出 ABCD、AEFG、BCDH、EFGI。第四场结束，H 和 I 各余 1 点，J 新加入。</p>
       <p>第五场额外招募甲，派 H、I、J、甲。第六场额外招募乙，派 J、甲、K、乙。从第 7 场起，上一场刚加入的两人再打一次，另上本场新加入的免费、付费伙伴各一人。这样从第 5 场起每场多招 1 人，就能达到下限。</p>
@@ -749,16 +743,14 @@ details .cash{margin:18px 0 5px}
     <p>统一调价时，每场新余额等于原战前余额减去「累计招募次数 × 每次加价」。第 3 幕前买过 4 次，只余 5 朵。「圣职者」前买过 12 次，余 15 朵。两处平均每次都只能多付 <b>1.25 朵</b>。取整数后，原计划最多承受每次 71 朵。</p>
     <p>如果只将第 8 幕的雷元素招募改成定向，战前看似能多付 60 朵。继续往后算，「圣职者」前只剩 15 朵，所以要保留后续全部购买，最高总价为 <b>85 朵</b>。第 10 幕前只记到升级祝福，无法确认是否出现过伙伴事件。</p>
     <p class="finding"><b>定价判断</b>　如果目标是降低阵容的不确定性，我会保留 70 朵基础价，先小范围测试一次定向邀请。80 朵和 90 朵分处本局 85 朵临界价两侧，能观察玩家会不会为定向招募放弃一次强化。这个临界价只适用于当前流水。</p>
-    <details>
-      <summary>两场圣牌给终幕多带来几次强化？</summary>
-      <p>第 9 幕结束时，我只够买一次 70 朵的强化。两场圣牌战各奖励 90 朵，加上原有余额，共能买四次。代价是多打两场，要再安排 8 人次出战。</p>
+    <h3 class="sub">两场圣牌如何改变终幕前的预算</h3>
+    <p>第 9 幕结束时，我的 135 朵花只够买一次 70 朵的强化。两场圣牌各奖励 90 朵，把可买次数从 1 次提高到 4 次。这 180 朵能全部留给强化，前提是已经有人能承担圣牌的 8 个出战位置。本局最后三场没有再花钱招人。</p>
     <ol class="cash">
       <li><span>第 9 幕后</span><strong>135</strong><p>买冰风分支 −70</p></li>
       <li><span>进入「审判」</span><strong>65</strong><p>战后 +90<br>冰风、雷风进阶 −140</p></li>
       <li><span>进入「圣职者」</span><strong>15</strong><p>战后 +90<br>冰风升至 4 级 −70</p></li>
       <li><span>进入终幕</span><strong>35</strong><p>祝福 16 级<br>雷风 2 · 雷冰 2 · 冰风 4</p></li>
     </ol>
-    </details>
     <details>
       <summary>查看花费核对与 25 朵差额</summary>
       <p>开局 280 已含满编奖励。四场首领各给 125，另八场各给 90，战斗奖励共 1,220。通关路线明确记下的场外援助为第 8 幕前的 25 朵。</p>
@@ -818,13 +810,13 @@ details .cash{margin:18px 0 5px}
     </details>
     <div class="closing">
       <h3>回到最初的问题</h3>
-      <p>22 人提供的 44 点耐力足够覆盖 40 个位置，真正限制前几幕的是可用角色的加入速度。设计上，我会先统计每场开战前还有几个人可用，再看计划阵容里缺谁。前者决定要不要提前给人，后者决定定向邀请值不值得做。</p>
+      <p>月谕最低编入的 28 人共有 56 点耐力，比 12 场所需的 48 点多出 8 点。只靠战后选人，第 5 场仍然会缺人，因为待命角色的耐力要等入队后才能用。设计上，我会先统计每场开战前还有几个人可用，再看计划阵容里缺谁。前者决定要不要提前给人，后者决定定向邀请值不值得做。</p>
       <p>这局在完成战前选择后，最少仍有 7 人可用。它能检验招募支出与祝福预算之间的关系，却不足以证明玩家普遍缺人。下一轮应重点观察刚过参演门槛的账号，记录在招募前后分别有多少人可用。</p>
     </div>
   </section>
   <aside class="source credits" aria-label="数据与图片来源">
     <p>实战数据来自我在 2027 年 1 月的单局手记、报幕和米游社角色等级。按最终通关顺序还原，余额与耐力由事件记录推算。</p>
-    <p>规则与名单见 <a href="https://ys.mihoyo.com/main/news/detail/125543">编入奖励说明</a>、 <a href="https://ys.mihoyo.com/main/news/detail/168367">7.3 版本更新说明</a>、<a href="https://www.taptap.cn/moment/721682263628055172">月谕模式说明</a> 和 <a href="https://wiki.biligame.com/ys/幻想真境剧诗">原神 Wiki</a>。礼宾员小狼配图出自米哈游官网<a href="https://ys.mihoyo.com/main/news/detail/123819">「幻想真境剧诗」玩法说明</a>。</p>
+    <p>规则见 <a href="https://www.taptap.cn/moment/721682263628055172">月谕模式说明</a> 和 <a href="https://wiki.biligame.com/ys/幻想真境剧诗">原神 Wiki</a>。礼宾员小狼配图出自米哈游官网<a href="https://ys.mihoyo.com/main/news/detail/123819">「幻想真境剧诗」玩法说明</a>。</p>
   </aside>
 </main>
 <footer class="wrap bar"><a href="./index.html#projects">‹　返回项目目录</a><a href="#top">回到顶部 ↑</a></footer>
@@ -1015,8 +1007,9 @@ window.buildLedger = ({stages}) => {
 
 // 只比较人数、出场次数和预算。实际角色身份与招募出现顺序来自 ledger.js。
 window.theaterModel=(()=>{
-  function capacity(battles,extra){
-    const count=(battles===10?22:28)+extra;
+  function capacity(extra){
+    if (!Number.isInteger(extra) || extra<0 || extra>4) throw new RangeError('月谕模式只能编入 28 至 32 人');
+    const battles=10+2, count=28+extra;
     return {count,used:4*battles,total:count*2,left:count*2-battles*4,flowers:extra*30,level:extra*2};
   }
   function analyze(rounds,roster){
@@ -1055,12 +1048,12 @@ window.theaterModel=(()=>{
 
 (() => {
   const seasons = {
-    9: ['火、水、草', '迪希雅、香菱、玛拉妮、坎蒂丝、艾梅莉埃、瑶瑶', '枫原万叶、卡齐娜、克洛琳德、雷电将军',
-      '本期无法参演', '千织是岩元素角色。本期的限定元素里没有岩，她也不在特邀名单中。'],
-    10: ['火、雷、岩', '迪希雅、夏沃蕾、刻晴、菲谢尔、千织、凝光', '基尼奇、夜兰、温迪、砂糖',
-      '开幕角色', '这份名单里没有千织。她是本期开幕角色，可以试用，占 1 个开幕名额。'],
-    11: ['火、雷、草', '可莉、辛焱、八重神子、多莉、提纳里、绮良良', '千织、希诺宁、行秋、莱依拉',
-      '特邀角色', '本期千织是特邀角色，不能试用。我的名单里没有她，所以 4 名特邀只计入 3 人。']
+    11: ['水、雷、岩', '夜兰、爱诺、菲林斯、菲谢尔、钟离、卡齐娜', '七七、奥黛塔、薇斯纳、雅珂达',
+      '特邀角色', '本期不含风元素。雅珂达在特邀名单中，我的雅珂达已达到 70 级，可以作为待命角色编入。'],
+    12: ['火、水、岩', '阿蕾奇诺、班尼特、芙宁娜、行秋、娜维娅、叶洛亚', '恰斯卡、瓦雷莎、基尼奇、伊安珊',
+      '本期无法参演', '雅珂达是风元素角色，本期不含风元素，特邀名单里也没有她。等级达标仍无法参演。'],
+    1: ['雷、冰、风', '八重神子、北斗、桑多涅、夏洛蒂、梦见月瑞希、雅珂达', '希诺宁、尼可、杜林、爱诺',
+      '开幕角色', '本局我使用了试用版雅珂达。即使已经持有同名角色，也只计 1 个开幕位。']
   };
 
   function pick(selector, render) {
@@ -1075,12 +1068,12 @@ window.theaterModel=(()=>{
 
   pick('.periods', button => {
     const values = seasons[button.dataset.period];
-    const totals = {9:[33,3],10:[36,4],11:[35,3]};
+    const totals = {11:[35,3],12:[34,3],1:[43,4]};
     const [regular, guests] = totals[button.dataset.period];
     document.getElementById('eligible').textContent = (6+regular+guests)+' 人（开幕 6 ＋ 常规 '+regular+' ＋ 特邀 '+guests+'）';
     ['elements', 'opening', 'guests', 'identity', 'reason'].forEach((id, index) => {
       const el = document.getElementById(id);
-      const name = '千织';
+      const name = '雅珂达';
       const value = values[index];
       if ((id === 'opening' || id === 'guests') && value.includes(name)) {
         const [before, after] = value.split(name);
@@ -1094,12 +1087,13 @@ window.theaterModel=(()=>{
   const {rounds,roster}=window.buildLedger(window.JAN_RUN);
   const el=id=>document.getElementById(id);
   const {series,base,origins,reprice}=window.theaterModel.analyze(rounds,roster);
-  let battles=10, extra=0;
+  const battles=rounds.length;
+  let extra=0;
   const seats=document.querySelector('.roster');
   const meter=document.querySelector('.meter');
   function layout(){
-    const m=window.theaterModel.capacity(battles,extra);
-    const maximum=window.theaterModel.capacity(battles,4).total;
+    const m=window.theaterModel.capacity(extra);
+    const maximum=window.theaterModel.capacity(4).total;
     [...seats.children].forEach((btn,i)=>{
       btn.textContent=m.count-extra+i;
       btn.setAttribute('aria-pressed',String(i===extra));
@@ -1119,7 +1113,7 @@ window.theaterModel=(()=>{
     button.addEventListener('click',()=>{extra=i;layout()});
     seats.append(button);
   }
-  pick('#mode',button=>{battles=Number(button.dataset.battles); layout()});
+  layout();
   const short=s=>({XX:'审判',V:'圣职者'}[s.id]||s.id);
   const label=s=>({XX:'二十 · 审判',V:'五 · 圣职者'}[s.id]||'第 '+s.id+' 幕');
   const duration=s=>s.sec===null?'未记录':[Math.floor(s.sec/60),s.sec%60].map(n=>String(n).padStart(2,'0')).join(':');
