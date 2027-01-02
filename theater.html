@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1221">
-  <title>《原神》幻想真境剧诗月谕模式数值拆解｜角色养成驱动与局内资源平衡</title>
-  <meta name="description" content="以《原神》幻想真境剧诗月谕模式为例，分析参演规则对角色培养的激励作用。结合三期参演名单与 2027 年 1 月的单局实测，测算阵容轮换成本，评估招募定价对祝福强化预算的影响。">
+  <title>《原神》幻想真境剧诗月谕模式数值拆解｜配队限制与招募成本</title>
+  <meta name="description" content="以 2027 年 1 月《原神》幻想真境剧诗月谕模式的 32 人名单为样本，对比自由配队、元素限制、机制限制和 12 场实测，测算配队空间、招募成本与换人代价。">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0ibTI0IDEgOSA5LTQgNC01LTUtNSA1LTQtNFoiIGZpbGw9IiNGRkRGOTgiLz4KICA8cGF0aCBkPSJNMTEgMTMgMiAyMmwyMiAyNCAyMi0yNC05LTktNCA0IDUgNS0xNCAxNS0xNC0xNSA1LTVaIiBmaWxsPSIjRURCNjVFIi8+CiAgPHBhdGggZD0ibTE0IDIxIDEwLTkgMTAgOS0xMCAxMloiIGZpbGw9IiM4M0Y3RUQiLz4KICA8cGF0aCBkPSJtMTQgMjEgMTAgMiAxMC0yLTEwIDEyWiIgZmlsbD0iIzI4QjhDRSIvPgogIDxwYXRoIGQ9Im0yNCAxMiAxMCA5LTEwIDJaIiBmaWxsPSIjREZmZmZmIi8+Cjwvc3ZnPgo=">
   <style>
 :root{
@@ -631,6 +631,128 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
   .intro .lead{max-width:none}
 }
 
+/* 月谕四组模型 */
+#models{border:0}
+#models .summary small{display:block;color:var(--text);font-size:14px;font-weight:400}
+#models .summary td:last-child,#models .summary th:last-child{color:var(--gold);background:#45395c38}
+#models .summary th[scope=row],.summary tbody th{color:#e2d9f6}
+.summary th,.summary td{padding:10px 18px}
+.numbers.rules th:nth-child(2),.rules td:nth-child(2){text-align:left;white-space:normal}
+.rules td:nth-child(2){color:var(--text)}
+.numbers.rules th:first-child,.numbers.rules th:last-child,.route-table th:first-child{white-space:nowrap}
+.rules td:last-child{color:var(--jade)}
+#teams .rules td:last-child{width:16%}
+#teams .rules th:first-child{width:17%}
+.funnel,.spend{margin:25px 0;padding:24px 30px}
+.funnel figcaption,.spend figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.funnel>div{display:grid;grid-template-columns:8em 1fr 5em 5em;align-items:center;text-align:right;gap:16px;margin-top:16px}
+.funnel b{font-weight:500;text-align:left}
+.funnel>div>div,.funnel i,.moneybar{display:block;height:16px;background:#293752;border-radius:4px}
+.funnel i,.moneybar i:first-child{background:var(--lilac)}
+.funnel>div:nth-child(3) i,.moneybar i:nth-child(2){background:var(--gold)}
+.funnel>div:last-child i,.moneybar i:last-child{background:var(--jade)}
+.funnel small{font-size:14px;color:var(--muted)}
+.moneybar,.moneykey{display:grid;grid-template-columns:56fr 28fr 55fr;gap:4px}
+.moneybar{height:22px;overflow:hidden;background:none;margin:23px 0 12px}
+.moneykey span{color:var(--text);font-size:15px}
+.moneykey b{margin-left:6px;color:var(--lilac)}
+.moneykey span:nth-child(2) b{color:var(--gold)}
+.moneykey span:last-child b,.ok{color:var(--jade)}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.choices button{font-size:15px;padding:8px 13px}
+#box>div{display:grid;grid-template-columns:5em 1fr;gap:10px;align-items:start;border-top:1px solid #343953;padding:11px 0}
+#box>div>b{font-size:14px;color:var(--lilac);padding-top:6px;font-weight:500}
+#box>div>div{display:flex;gap:7px;flex-wrap:wrap}
+#box button{font-size:14px;padding:7px 10px}
+#box button:disabled{opacity:.72;cursor:default;border-color:#37445a}
+#box small{font-size:12px;display:inline-block;margin-right:6px;padding-right:6px;border-right:1px solid #50607d;color:#dcafff}
+#box [data-e=风]{color:#68e0be}
+#box [data-e=冰]{color:#aae6fc}
+#box [data-e=水]{color:#70befc}
+#box [data-e=岩]{color:#ffd184}
+#box [data-e=火]{color:#ffa093}
+#box [aria-pressed=true] small{color:#372658;border-color:#9883bb}
+.team-result{margin:13px 0 14px;padding:17px 20px;background:#0d162a;border:1px solid #485472;border-radius:8px}
+#selected{font-size:16px;color:var(--gold);font-weight:550}
+.fit{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0}
+.fit>div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.fit span{font-size:14px;color:var(--muted)}
+.fit b{display:block;font-size:20px}
+#reason,.toggle,#diffNote p,#routeInfo p{font-size:15px}
+.toggle{display:flex;gap:6px;align-items:center;cursor:pointer;margin-bottom:4px}
+.toggle input{height:17px;width:17px;accent-color:var(--jade)}
+#routeInfo strong,#diffNote strong{color:var(--jade);font-size:19px}
+#routeInfo p,#diffNote p{margin-top:5px}
+.route-table table{font-size:14px;text-align:left}
+.route-table td,.route-table th{border-color:#37425b;padding:12px 8px}
+.route-table th:first-child{width:9%}
+.route-table td{color:var(--text)}
+.route-table td span{display:inline-block}
+.route-table table tr:hover{background:#242d48}
+#compareTable td:nth-child(3){width:10%}
+#compareTable td:nth-child(4),#compareTable td:last-child{width:18%}
+#routeTable td:nth-child(2){width:25%}
+#routeTable td:last-child{width:19%;color:var(--jade)}
+.pathlab,.comparison{margin-bottom:20px}
+@media(max-width:900px){
+  .summary th,.summary td{padding:10px}
+  .funnel>div{gap:9px}
+  .route-table table{font-size:13px}
+  .moneykey span{font-size:14px}
+}
+@media(max-width:780px){
+  .route-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .route-table table,.route-table tbody{display:block}
+  .route-table table tr{display:grid;grid-template-columns:4.7em 1fr;border-top:1px solid #3a4664;padding:11px 0;gap:4px}
+  .route-table tbody tr th:first-child{grid-row:1 / span 4;width:auto;padding:0 6px 0 0;border:none;color:var(--gold)}
+  .route-table tbody tr td[data-label]{display:grid;grid-template-columns:4.7em 1fr;grid-column:2;width:auto!important;font-size:13px;white-space:normal;padding:0;border:none;gap:6px}
+  .route-table tbody td:before{content:attr(data-label);color:var(--muted)}
+  .route-table td>div{min-width:0}
+}
+@media(max-width:680px){
+  #models .summary small{font-size:11px}
+  .summary table{table-layout:fixed}
+  .summary thead th:first-child{width:25%}
+  .summary td,.summary th{padding:9px 2px;font-size:clamp(11px,3.2vw,14px)}
+  .proof table thead th{line-height:1.55}
+  .rules th,.rules td{padding:10px 5px}
+  .rules th:first-child{width:auto!important}
+  .funnel,.spend{padding:16px 13px}
+  .funnel figcaption,.spend figcaption{font-size:16px}
+  .funnel>div{font-size:13px;grid-template-columns:6.25em 1fr 3.8em 3.9em;gap:5px}
+  .funnel i,.funnel>div>div{height:11px}
+  .funnel small{font-size:12px}
+  .moneykey b{display:block;font-size:17px;margin:0}
+  .moneykey span{font-size:12px}
+  .moneybar{margin-top:16px;height:15px}
+  #box>div{grid-template-columns:1fr;gap:5px;padding:9px 0}
+  #box>div>b{padding:0;font-size:13px}
+  #box>div>div{gap:6px}
+  #box button{font-size:13px;padding:7px}
+  #box small{padding-right:4px;margin-right:4px;font-size:11px}
+  .team-result{padding:13px 10px}
+  .fit>div+div{padding-left:8px}
+  .fit{grid-template-columns:1fr .95fr 1.25fr}
+  .fit b{font-size:15px}
+  .fit span{font-size:12px}
+  .toggle,#reason,#selected,#diffNote p,#routeInfo p{font-size:14px}
+  #diffNote strong,#routeInfo strong{font-size:16px}
+  .choices{gap:6px;margin:15px 0}
+  .choices button{font-size:13px;padding:7px}
+  .comparison .choices,.pathlab .choices{display:grid;grid-template-columns:1fr 1fr}
+  .route-table table tr{grid-template-columns:3.3em 1fr}
+  .fullruns table{font-size:clamp(11px,3.2vw,14px)}
+  .fullruns td:nth-child(2),.fullruns td:last-child{width:35%}
+  #review .notes br{display:none}
+  #review .notes br+*{margin-left:1em}
+  #review .notes dt{display:flex;gap:10px}
+}
+@media(max-width:365px){
+  .choices button,.fit span{font-size:11px}
+  .funnel>div{font-size:12px}
+  .route-table tbody tr td[data-label]{font-size:12px;grid-template-columns:4em 1fr}
+}
+
 </style>
 </head>
 <body>
@@ -638,7 +760,7 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
   <div class="wrap bar">
     <a class="back" href="./index.html#projects"><span aria-hidden="true">‹</span> 作品集</a>
     <nav aria-label="拆解目录">
-      <a href="#entry">养成</a><a href="#stamina">耐力</a><a href="#design">收支</a><a href="#review">实测</a><a href="#flowers">定价</a><a href="#tuning">调优</a><a href="#record">逐幕</a>
+      <a href="#models">对照</a><a href="#stamina">耐力</a><a href="#teams">配队</a><a href="#paths">排阵</a><a href="#review">实测</a><a href="#tuning">调优</a><a href="#record">逐幕</a>
     </nav>
   </div>
 </header>
@@ -646,111 +768,60 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
   <div class="intro">
     <div class="title">
       <p class="eyebrow"><b lang="en">PROJECT 02</b>月谕模式 · 系统数值拆解</p>
-      <h1><span>《原神》幻想真境剧诗</span><strong>角色养成驱动与局内资源平衡</strong></h1>
-      <p class="lead"><strong class="objective">项目目标</strong>分析月谕模式中的参演门槛、元素轮换与编入奖励如何引导玩家培养更多角色。结合三期参演规则与 2027 年 1 月的单局实测，测算不同阵容要求下的最低招募成本，评估招募定价对祝福强化预算的影响。</p>
+      <h1><span>《原神》幻想真境剧诗</span><strong>配队限制与招募成本</strong></h1>
+      <p class="lead"><strong class="objective">项目目标</strong>以 2027 年 1 月月谕模式的 32 人参演名单为样本，测算元素与角色机制对可选阵容、招募支出和角色轮换的影响。结合 12 场满星记录，识别额外支出的来源，并评估调整伙伴候选规则的收益。</p>
     </div>
     <div class="wolf"><img src="./assets/theater-wolf.webp" width="450" height="593" alt="礼宾员小狼"></div>
   </div>
   <div class="highlights" aria-label="主要发现">
-    <a href="#openingLab"><span>养成收益</span><strong>31 → 32 人</strong><small>开局预算由 250 朵增至 280 朵</small></a>
-    <a href="#costs"><span>阵容成本</span><strong>560 → 840 朵</strong><small>从满足出战人数到保留逐场阵容</small></a>
-    <a href="#tuning"><span>调优提案</span><strong>70 ＋ 10 朵</strong><small>保留基础价，增设单次定向邀请</small></a>
+    <a href="#teams"><span>单场配队</span><strong>减少 44.0%</strong><small>在双元素基础上增加机制要求</small></a>
+    <a href="#paths"><span>招募下限</span><strong>均为 560 朵</strong><small>理想选人时，三组均需招募 8 人</small></a>
+    <a href="#changes"><span>实测重排</span><strong>3 → 14 个位置</strong><small>固定入队时间，比较最少换人次数</small></a>
   </div>
-  <section id="entry">
-    <div class="chapter"><span>上篇</span>参演规则与资源分配机制</div>
-    <h2><small>01</small>参演门槛与满编奖励对角色培养的影响</h2>
-    <p>月谕模式包含 10 幕演出和 2 场圣牌挑战，合计需要 48 人次。若所有角色均可直接出战，且每人有 2 点耐力、全程无回复，<b>理论上至少需要 24 名角色</b>。实际参演门槛为 28 人，相较于理论最低人数，阵容轮换有 8 人次的余量。</p>
-    <p class="source">下文依据公开规则和个人实测分析数值设计。涉及设计意图的判断均为推论，调优方案尚待验证。</p>
-    <ol class="steps gate">
-      <li><b>参演资格</b><strong>至少 28 人</strong><p>除 6 名开幕角色外，至少需要 22 名符合当期条件的自有角色。好友助演不计入资格人数。</p></li>
-      <li><b>编入人数</b><strong>28 至 32 人</strong><p>6 名开幕角色直接入队，其余角色进入待命名单。额外编入角色可扩大招募范围，并提高初始祝福等级与幻剧之花数量。</p></li>
-      <li><b>出战要求</b><strong>每场选 4 人</strong><p>待命角色通过战后选择或伙伴事件入队。每次出战消耗 1 点耐力，耐力耗尽后需通过回复或返场事件再次获得出战机会。</p></li>
-    </ol>
-    <div class="ruleline"><b>资格人数</b><span>6 个开幕位 ＋ 达标的自有角色数 − 与开幕重合的人数</span></div>
-    <p>自有角色须达到 70 级，且符合当期元素要求或列入特邀名单。开幕角色可使用试用版本，同名角色仅计一次。以 26 名自有角色达标的账号为例，若其中 4 人与开幕名单重合，则可选人数为 <b>6＋26−4＝28 人</b>。若重合人数增加至 5 人，可选人数降至 <b>27 人</b>，低于参演门槛。</p>
-    <h3 class="sub">额外编入一名角色的边际收益</h3>
-    <p>每额外编入 1 人，初始资源增加 30 朵幻剧之花和 2 级祝福。本局满编时初始持有 280 朵，其中 120 朵来自编入奖励。首战前，三项原态祝福合计消耗 200 朵，招募瓦雷莎消耗 70 朵。以这 270 朵支出为基准，可比较不同编入人数下的开局预算。</p>
-    <div class="lab capacity" id="openingLab">
-      <div class="row"><h3>编入人数与首战前预算</h3><span class="meta">按实测的 4 笔支出试算</span></div>
-      <div class="row amount"><span>编入人数</span><div class="roster" role="group" aria-label="选择编入人数"></div></div>
-      <div class="meter" aria-hidden="true"></div>
-      <div class="legend"><span id="usage"></span><span>名义余量</span></div>
-      <div class="figures" aria-live="polite">
-        <div><span>名义余量</span><strong id="left"></strong><small id="equation"></small></div>
-        <div><span>开局额外奖励</span><strong id="bonus"></strong><small>每多 1 人 +30 朵</small></div>
-        <div><span>额外祝福等级</span><strong id="blessing"></strong><small>每多 1 人 +2 级</small></div>
-      </div>
-      <div class="opening-budget" aria-live="polite">
-        <div class="row"><b id="openCash"></b><strong id="openRemainder"></strong></div>
-        <div class="purchases" aria-hidden="true"><span>雷风 60</span><span>超导 70</span><span>瓦雷莎 70</span><span>冰风 70</span><i id="funds"></i></div>
-        <p id="openVerdict"></p>
-      </div>
-    </div>
-    <p class="finding"><b>设计分析</b>　编入 31 人时，初始预算为 250 朵，需推迟一项强化或招募。满编后预算增至 280 朵，可在首战前完成全部四项选择。由此可见，即使新增角色未出战，编入奖励也能扩大开局的策略选择范围。</p>
-    <p class="meta">试算仅调整编入奖励，保持事件顺序、实付价格及其他收入不变。实际候选会随角色名单与随机事件变化。</p>
-    <h3 class="sub">元素轮换与角色培养的跨期收益</h3>
-    <p>以同一账号 2027 年 1 月的角色名单和等级为基准，分别按三期的元素限制、开幕名单与特邀名单计算参演资格。旅行者按冰元素统计。前两期为历史规则下的测算，仅 1 月包含实际出战记录。</p>
-    <div class="history-plot" aria-label="月谕模式三期可选人数与 28 人门槛的差值">
-      <div class="bar-label"><span>期次</span><span>可选人数</span><span>超出门槛</span></div>
-      <div><b>2026.11</b><span><i style="--value:44"></i><strong>44</strong></span><b>+16 人</b></div>
-      <div><b>2026.12</b><span><i style="--value:43"></i><strong>43</strong></span><b>+15 人</b></div>
-      <div><b>2027.01</b><span><i style="--value:53"></i><strong>53</strong></span><b>+25 人</b></div>
-      <div class="baseline"><span></span><span>28 人入场线</span><span></span></div>
-    </div>
-    <div class="archive">
-      <div class="row"><h3>雅珂达的参演资格</h3><span class="meta">同一角色 · 三期身份</span></div>
-      <div class="periods" role="group" aria-label="切换月谕期次">
-        <button type="button" data-period="11" aria-pressed="false">11 月</button>
-        <button type="button" data-period="12" aria-pressed="false">12 月</button>
-        <button type="button" data-period="1" aria-pressed="true">1 月</button>
-      </div>
-      <div class="season" aria-live="polite">
-        <dl>
-          <div><dt>可选人数</dt><dd id="eligible">53 人（开幕 6 ＋ 常规 43 ＋ 特邀 4）</dd></div>
-          <div><dt>限定元素</dt><dd id="elements">雷、冰、风</dd></div>
-          <div><dt>开幕角色</dt><dd id="opening">八重神子、北斗、桑多涅、夏洛蒂、梦见月瑞希、雅珂达</dd></div>
-          <div><dt>特邀角色</dt><dd id="guests">希诺宁、尼可、杜林、爱诺</dd></div>
-        </dl>
-        <div class="case"><strong id="identity">开幕角色</strong><p id="reason">本期使用试用版雅珂达。自有角色与试用角色共用一个开幕名额。</p></div>
-      </div>
-    </div>
-    <p class="source">名单来源为《原神》<a href="https://ys.mihoyo.com/main/news/detail/166392">7.1 版本公告</a>、<a href="https://ys.mihoyo.com/main/news/detail/167205">7.2 版本公告</a>和<a href="https://ys.mihoyo.com/main/news/detail/168367">7.3 版本公告</a>。</p>
-    <p>以同为 50 级的伊安珊和北斗为例。若将伊安珊提升至 70 级，她在 11 月和 1 月符合元素要求，12 月又属于特邀角色，因而<b>三期可选人数均增加 1 人</b>。北斗升至 70 级则仅增加 11 月的可选人数，原因是她在 12 月不符合参演条件，1 月已占用开幕名额。</p>
-    <p><b>同一项培养投入的收益取决于账号原有的角色储备。</b>对于接近 28 人门槛的账号，新增一名达标角色可能直接决定参演资格。实测账号三期的可选人数均在 43 人以上，已满足满编要求，后续培养收益更适合用阵容适配程度和实际出战频率衡量。</p>
-    <details><summary>补足参演名额所需的树脂估算</summary>
-      <p>从已持有的角色中，筛选符合当期元素或特邀条件、尚未达到 70 级且不在开幕名单内的角色。分别估算达到参演等级的最低投入，以及满足实战需求所需的武器和天赋投入。升至 70 级与完成 70 级突破分开计算。</p>
-      <p>按材料种类合并需求并扣除库存，将缺口除以单次产量，向上取整后乘以每次消耗的树脂。若缺少某种材料 7 件，每次保底产出 2 件、消耗 40 树脂，则按保底产量估算需挑战 4 次，共 160 树脂。共享掉落仅抵扣一次，地方特产另计采集时间。</p>
-    </details>
-  </section>
-
-  <section id="stamina">
-    <h2><small>02</small>耐力上限对阵容轮换与招募需求的影响</h2>
-    <p>6 名开幕角色共提供 12 点初始耐力。每场战斗消耗 4 点，战后免费加入的 1 名角色补充 2 点。若无额外招募或耐力回复，队伍可用耐力每场净减少 2 点。</p>
-    <div class="numbers stamina-test">
-      <table aria-label="不同初始耐力下的出战与招募需求">
-        <thead><tr><th>每人耐力</th><th>满编总耐力</th><th>最少额外招募</th><th>对轮换的影响</th></tr></thead>
+  <section id="models">
+    <h2><small>01</small>四组模型的成本与配队空间</h2>
+    <p>月谕模式共 10 幕演出、2 场圣牌挑战。模型一至三逐步增加配队要求，均以排满 12 场为目标。模型四记录实际取得 12 枚星章的通关路线。</p>
+    <div class="numbers summary">
+      <table aria-label="三组排阵下限与实际通关数据">
+        <thead><tr><th>对照指标</th><th>模型一<small>自由配队</small></th><th>模型二<small>两种元素</small></th><th>模型三<small>指定机制</small></th><th>模型四<small>实测通关</small></th></tr></thead>
         <tbody>
-          <tr><th>1 点</th><td>32</td><td>无法排满</td><td>即便 32 人全部上场，仍缺 16 人次。</td></tr>
-          <tr class="actual"><th>2 点 · 现行</th><td>64</td><td>8 人</td><td>总耐力充足，仍需通过招募补充可用角色。</td></tr>
-          <tr><th>3 点</th><td>96</td><td>0 人</td><td>仅依靠开幕与战后入队角色即可满足 12 场出战需求。</td></tr>
+          <tr><th>编入人数</th><td>28</td><td>28</td><td>28</td><td>32</td></tr>
+          <tr><th>累计入队</th><td>25</td><td>25</td><td>25</td><td>29</td></tr>
+          <tr><th>实际出战人数</th><td>24</td><td>24</td><td>24</td><td>27</td></tr>
+          <tr><th>付费招募人数</th><td>8</td><td>8</td><td>8</td><td>12</td></tr>
+          <tr><th>招募支出</th><td>560</td><td>560</td><td>560</td><td>840</td></tr>
+          <tr><th>强化支出</th><td>0</td><td>0</td><td>0</td><td>550</td></tr>
+          <tr class="actual"><th>总支出（朵）</th><td>560</td><td>560</td><td>560</td><td>1,390</td></tr>
+          <tr><th>祝福等级</th><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>8 → 16</td></tr>
+          <tr><th>全池四人队</th><td>35,960</td><td>33,531</td><td>18,779</td><td>—</td></tr>
+          <tr><th>原队符合场次</th><td>12 / 12</td><td>10 / 12</td><td>5 / 12</td><td>12 星章</td></tr>
         </tbody>
       </table>
-      <p class="meta">试算条件为开幕 6 人，每场由 4 名不同角色出战，战后新增 1 人，全程无耐力回复或离队。模型仅检验出战人数，不考虑阵容强度与候选限制。</p>
+      <p class="meta">人数和花费列示各模型可同时达到的下限。全池四人队统一用 32 人枚举，实测使用了 12 支不同队伍。编入指开局选入名单，入队指已获得使用权，出战人数按全局角色去重。</p>
     </div>
-    <p><b>每人 2 点耐力使角色复用与阵容轮换同时成为决策因素。</b>若降至 1 点，满编也无法满足全部出战需求。若提高至 3 点，玩家可在不额外招募的情况下完成排阵。现行规则允许核心角色再次出战，同时保留了持续招募的必要性。</p>
-    <h3 class="sub">入队时机与第 5 场的人员缺口</h3>
-    <p>在每人 2 点耐力、仅通过战后选择补充角色的条件下，新入队角色虽有 2 点耐力，当场至多贡献 1 人次。以下按战斗顺序计数，两场圣牌挑战各计 1 场。</p>
+    <p class="finding"><b>理想选人下，配队限制没有抬高最低花费，却显著改变了谁必须在哪一场出战。</b>实测比排阵下限多支出 830 朵，其中 550 朵用于强化，280 朵用于招募。将这笔差额全部归于配队限制，会高估限制对经济系统的影响。</p>
+    <details><summary>计算前提与对照范围</summary>
+      <p>模型一至三从同一份 32 人名单中选择角色。固定 6 名开幕角色，每场 4 名不同角色，每人 2 点耐力，前 11 场战后各免费选 1 名新角色。假设能获得所需候选，招募按该局实付单价 70 朵计算。全程无额外免费伙伴、耐力回复或离队，不购买强化。</p>
+      <p>28 人是月谕的最低编入人数。示例用到 25 人，再编入希诺宁、久岐忍和莱欧斯利即可达到门槛。若固定满编 32 人，三组的开局资源均由 160 朵、祝福 0 级变为 280 朵、祝福 8 级，最低招募支出不变。</p>
+      <p>模型只检验阵容、耐力与支付时点。未模拟伤害、敌方附着、操作和限时，560 朵代表本组假设下的排阵下限，无法保证实际通关或满星。元素与机制要求为本研究设置的对照条件。</p>
+    </details>
+  </section>
+  <section id="stamina">
+    <h2><small>02</small>模型一 · 第 5 场的人员缺口</h2>
+    <p>只依靠战后选人，开幕 6 人共有 12 点耐力。每场消耗 4 点，战后新成员带来 2 点。第 2 场前，首战出场的 4 人各剩 1 点，另 2 名开幕角色和 1 名新成员各有 2 点，合计 <b>4 × 1 ＋ 3 × 2 ＝ 10 点</b>，共 7 人可用。</p>
     <div class="proof">
       <div class="numbers">
-        <table aria-label="只依靠战后选人的前五场供需">
-          <thead><tr><th>场次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+        <table aria-label="不付费招募时前五场战前剩余耐力与最多可出战人数">
+          <thead><tr><th>场次</th><th>战前剩余耐力</th><th>最多可出战人数</th><th>需求</th></tr></thead>
           <tbody>
-            <tr><th>已入队人数</th><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
-            <tr><th>累计需求</th><td>4</td><td>8</td><td>12</td><td>16</td><td>20</td></tr>
-            <tr><th>累计供给上限</th><td>6</td><td>13</td><td>15</td><td>17</td><td class="short">19</td></tr>
+            <tr><th>第 1 场</th><td>12 点</td><td>6 人</td><td>4 人</td></tr>
+            <tr><th>第 2 场</th><td>10 点</td><td>7 人</td><td>4 人</td></tr>
+            <tr><th>第 3 场</th><td>8 点</td><td>7 人</td><td>4 人</td></tr>
+            <tr><th>第 4 场</th><td>6 点</td><td>5 人</td><td>4 人</td></tr>
+            <tr><th>第 5 场</th><td>4 点</td><td class="short">3 人</td><td>4 人</td></tr>
           </tbody>
         </table>
-        <p class="meta">累计供给上限为每名角色截至该场最多可出战次数之和，尚未计入单场 4 人的限制。上限低于累计需求时，必然出现人员缺口。</p>
+        <p class="meta">按前几场最有利于保留人选的排法计算。可出战人数统计战前仍有耐力的不同角色，每场实际只选 4 人。</p>
       </div>
       <figure>
         <figcaption>第 5 场　<span>按上述假设推算</span></figcaption>
@@ -759,54 +830,60 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
         </div>
         <p>3 名可用角色合计仍有 4 点耐力。</p></figure>
     </div>
-    <p>前四场共消耗 16 点耐力，已入队的 9 名角色合计剩余 <b>9 × 2 − 16 ＝ 2 点</b>，至多支持 2 人出战。计入第 4 场战后新加入的角色，第 5 场仍至多有 3 人可用。增加待命人数并不能直接缓解这一缺口。</p>
-    <h3 class="sub">最低招募人数的推导</h3>
-    <p>设第 <i>t</i> 场开战前已累计招募 <i>k</i> 人。除 6 名开幕角色外，此前共有 <i>t</i> − 1 名角色通过战后选择入队。最近一名战后入队的角色在该场结束前至多出战一次，因此需从总耐力中至少扣除 1 点。满足出战需求的必要条件为</p>
-    <div class="ruleline formula"><b>累计供给 ≥ 需求</b><span>2 × (6 ＋ t − 1 ＋ k) − 1 ≥ 4t</span></div>
-    <p>由于招募人数为整数，从第 2 场起，<b>累计招募人数至少为 max(0, t − 4)</b>。首场由开幕角色即可满足出战要求。完成全部 12 场至少需要额外招募 <b>12 − 4 ＝ 8 人</b>。按本局每次 70 朵计算，最低招募支出为 <b>560 朵</b>。</p>
-    <details><summary>不同耐力上限下的可行阵容示例</summary>
-      <p>设 A 至 F 为开幕角色，G、H、I、J、K 等依次在战后免费入队。每人 2 点耐力时，前四场可依次安排 ABCD、AEFG、BCDH、EFGI。第 4 场结束后，H 和 I 各余 1 点耐力，J 新入队。</p>
-      <p>第 5 场前招募甲，出战阵容为 H、I、J、甲。第 6 场前招募乙，出战阵容为 J、甲、K、乙。此后每场沿用上场首次出战的两人，另安排战后入队和付费招募的角色各一人。全程共招募 8 人，达到理论下限。</p>
-      <p>若每人初始耐力为 3 点，前 3 场均安排 ABCD，第 4 至 6 场安排 EFGH，第 7、8 场安排 IJKL。最后四场依次安排 IJKM、LMNO、MNOP、NOPQ。共使用 17 人，每人出战不超过 3 次。</p>
-      <p>以上示例假设招募机会及预算充足，角色可相互替代。实际排阵还受候选范围、战斗能力、回复事件及关卡目标影响。</p>
+    <p>第 5 场前，新成员独占 2 点耐力，其余 2 点最多分给两名原队员。因此即使战前还有 4 点耐力，也只能派出 3 人。<b>第一笔招募最迟必须在第 5 场开战前完成。</b></p>
+    <details><summary>战前耐力、人数上限与最低招募量的推导</summary>
+      <p>第 t 场战前，若已付费招募 k 人，剩余耐力 E ＝ 6 × 2 ＋ 2 × (t − 1) ＋ 2k − 4 × (t − 1) ＝ 12 − 2 × (t − 1) ＋ 2k。</p>
+      <p>首场开幕 6 人均有耐力。从第 2 场起，最近一次战后入队的角色还剩 2 点。同场每人只能出战一次，因此可用人数至多为 min（已入队人数，E − 1）。若有多名满耐力角色，可用人数还会更少。</p>
+      <p>表中上限可以同时达到。设开幕角色为 A 至 F，前四场战后依次加入 G、H、I、J。前四场分别派出 ABCD、AEFG、BCDH、EFGI，第 5 场前只有 H、I、J 可用，分别剩 1、1、2 点耐力。</p>
+      <p>每场需要 E − 1 ≥ 4。代入后，累计招募人数 k 至少为 max（0，t − 4）。第 12 场前至少已招募 8 人。下文给出完整排阵，验证这一必要条件可以达到。</p>
     </details>
-  </section>
-
-  <section id="design">
-    <h2><small>03</small>战斗奖励与招募定价的关系</h2>
-    <p>本局 12 次招募的单价均为 70 朵，8 次祝福强化中也有 7 次消耗 70 朵。两类事件共用幻剧之花，且单次支出接近。预算有限时，额外招募一名伙伴，可能意味着推迟一次祝福强化。</p>
-    <div class="compare cost-gap">
-      <div><h3>非首领战 · 8 场</h3><strong>90 − 70 ＝ 20 朵</strong><p>以初始余额为零、每场奖励 90 朵为例，每场招募一人后可结余 20 朵。连续四场后，累计结余才足以支付一次额外招募。</p></div>
-      <div><h3>首领战 · 4 场</h3><strong>125 − 70 ＝ 55 朵</strong><p>每场首领奖励比非首领战高 35 朵，相当于半次招募成本。前三场首领战中，只需保留 15 朵战前余额，战后即可连续招募两人。</p></div>
-    </div>
-    <p class="finding"><b>设计假设</b>　90 朵的常规奖励支持稳定招募，125 朵的首领奖励则缩短了两次连续招募所需的积累时间。若单价降至 60 朵，仅凭一次首领奖励即可招募两人。若单价提高至 90 朵，常规战斗奖励在一次招募后将无结余。</p>
-    <h3 class="sub">首领奖励对下一幕招募选择的影响</h3>
-    <p>第 6 幕挑战嵌合翼骏狮前，余额为 30 朵。计入 125 朵首领奖励后，第 7 幕可支配预算为 155 朵。招募奥黛塔和七七共消耗 140 朵，<b>结余 15 朵</b>。若第 6 幕仅按常规标准奖励 90 朵，同一方案将出现 <b>20 朵缺口</b>。</p>
-    <p class="meta">以上计算采用最终通关路线的实付金额。折扣与场外援助可能改变实际支出，末战奖励不计入战前预算。</p>
-  </section>
-
-  <section id="review">
-    <div class="chapter"><span>下篇</span>2027 年 1 月 · 月谕模式实测</div>
-    <div class="row"><h2><small>04</small>实测阵容的招募需求与成本构成</h2><span class="meta">雷 · 冰 · 风　/　单账号 1 局</span></div>
-    <p>依据逐幕记录与报幕数据还原最终通关路线，第 7 幕回溯前的失败尝试单独列示。两场圣牌挑战均在第 9 幕之后完成，「审判」与「圣职者」分别为第 10 场和第 11 场，终幕为第 12 场。</p>
-    <dl class="score">
-    <div><dt>获得星章</dt><dd>12 <small>/ 12</small></dd></div>
-    <div><dt>实际出战</dt><dd>27 <small>/ 32 人</small></dd></div>
-    <div><dt>消耗幻剧之花</dt><dd>1,390 <small>朵</small></dd></div>
-    <div><dt>祝福等级</dt><dd>8 <small>→</small> 16</dd></div>
-  </dl>
+    <h3 class="sub">从人数缺口推算招募成本</h3>
     <ol class="steps">
-      <li><b>满足本期条件</b><strong>53 人</strong><p>除 6 名开幕角色外，达到 70 级且符合条件的自有角色包括雷元素 14 人、冰元素 16 人、风元素 13 人，另有 4 名特邀角色。</p></li>
-      <li><b>开演前编入</b><strong>32 人</strong><p>本局编入 28 名自有角色、3 名试用角色及 1 名好友助演。满编奖励为 120 朵幻剧之花与 8 级祝福，初始预算为 280 朵。</p></li>
-      <li><b>进入队伍</b><strong>29 人</strong><p>6 名开幕角色、12 名招募角色及 11 名战后选择的角色先后入队。其中砂糖和洛恩未出战，实际出战人数为 27 人，与报幕一致。</p></li>
+      <li><b>出战下限</b><strong>24 人</strong><p>12 场共 48 个出战位置。每人最多使用两次，至少需要 24 名不同角色。</p></li>
+      <li><b>入队下限</b><strong>25 人</strong><p>终幕前免费加入的最后一人只能出战一次。若恰好 24 人入队，至少浪费 1 点耐力。</p></li>
+      <li><b>招募下限</b><strong>560 朵</strong><p>25 人扣除开幕 6 人和战后 11 人，还需主动招募 8 人。按每人 70 朵计算。</p></li>
     </ol>
-    <h3 class="sub">招募前的可用人数与首次出战时间</h3>
-    <p>从各场战前可用人数中扣除当场招募人数，得到前九场招募前的可用人数，依次为 <b>6、8、8、10、10、11、9、10、12 人</b>。在保留此前各场选择的条件下，每场招募前均已满足四人出战要求。</p>
-    <div class="timing">
-      <div class="row"><h3>招募至首次出战的间隔</h3><span class="meta">每格 1 人 · 共 12 名付费伙伴</span></div>
-      <div id="waitGroups"></div>
+    <p>每人 2 点耐力同时保留了重复使用核心角色和持续招募的需求。若降到 1 点，32 人满编也会缺 16 人次。若增到 3 点，仅靠开幕与战后入队角色就可以排满 12 场，招募对人数补充的作用会明显减弱。</p>
+  </section>
+  <section id="teams">
+    <h2><small>03</small>模型二与三 · 单场配队空间</h2>
+    <p>从完整名单中任选 4 名不同角色，交换站位视作同一队。32 人里有雷系 10 人、冰系 9 人、风系 9 人，另有火系 2 人、水系和岩系各 1 人。先枚举全部四人队，再依次检查元素和机制。</p>
+    <figure class="funnel">
+      <figcaption>同一份 32 人名单 <span>以自由配队为 100%</span></figcaption>
+      <div><b>自由配队</b><div><i style="width:100%"></i></div><strong>35,960</strong><small>100%</small></div>
+      <div><b>双元素</b><div><i style="width:93.25%"></i></div><strong>33,531</strong><small>93.25%</small></div>
+      <div><b>双元素＋机制</b><div><i style="width:52.22%"></i></div><strong>18,779</strong><small>52.22%</small></div>
+    </figure>
+    <p><b>模型二</b>要求每队至少包含雷、冰、风中的两种元素，特邀角色可以自由加入。与模型一的 C(32, 4) 相比，仅排除 2,429 队，减少 6.75%。</p>
+    <p><b>模型三</b>沿用双元素条件，再要求全队至少能启用以下一种机制。一个队伍可同时满足多项，只计一次。继续排除 14,752 队，相对模型二减少 <mark>44.0%</mark>。若单独考察机制、不叠加双元素要求，则有 19,577 队。</p>
+    <div class="numbers rules">
+      <table aria-label="四类机制的队伍条件和各自满足双元素的队伍数">
+        <thead><tr><th>机制</th><th>本期名单中的启用条件</th><th>满足队数</th></tr></thead>
+        <tbody>
+          <tr><th>星超导</th><td>雷＋冰，并有米提亚、桑多涅、奥黛塔、安娜丝塔夏中的至少一人。</td><td>10,506</td></tr>
+          <tr><th>星扩散</th><td>风＋冰，冰系中至少有桑多涅、奥黛塔、安娜丝塔夏中的一人。</td><td>8,199</td></tr>
+          <tr><th>月感电</th><td>爱诺提供水，搭配菲林斯或伊涅芙。还需有冰或风，才能满足模型二。</td><td>720</td></tr>
+          <tr><th>魔导·秘仪</th><td>温迪、砂糖、杜林、尼可、法尔伽、洛恩、布伦妮中至少两人。按相关课业均已完成计算。</td><td>6,531</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">魔导属于阵容协同，前三项属于元素反应。判定依据为角色天赋与队内元素，未计敌方自带元素和实际触发频率。每场必须满足一种机制是本案的模拟条件，月谕模式允许其他配队。</p>
     </div>
-    <p>12 名招募角色最终均有出战记录。其中 6 人在招募当场出战，4 人于下一场首次出战。爱诺和杜林分别在第 4 场和第 2 场前入队，直至第 9 场和第 10 场才首次出战。<b>仅统计当场出战率，会低估招募对后续阵容的贡献。</b>由于缺少完整候选记录，尚无法据此判断玩家是否有意提前储备角色。</p>
+    <h3 class="sub">32 人配队试算</h3>
+    <p>瓦雷莎能提供雷元素，本身无法把超导转为星超导。与米提亚、安娜丝塔夏、七七同队时，队伍已经具备转化条件，瓦雷莎可以正常占用一个出战位。</p>
+    <div class="lab boxlab">
+      <div class="row"><h3>选择 1 至 4 名角色</h3><span class="meta">再次选择可移除，未满 4 人时显示可补全的队伍数</span></div>
+      <div class="choices" id="examples" role="group" aria-label="载入示例阵容">
+        <button type="button" data-example="star">星超导示例</button><button type="button" data-example="4">实测第 5 幕</button><button type="button" data-example="8">实测第 9 幕</button><button type="button" data-example="11">实测终幕</button><button type="button" data-example="none">清空</button>
+      </div>
+      <div id="box" role="group" aria-label="本期参演名单"></div>
+      <div class="team-result" aria-live="polite">
+        <div id="selected"></div>
+        <div class="fit" id="fits"></div>
+        <p id="reason"></p>
+      </div>
+      <label class="toggle"><input id="hexSwitch" type="checkbox" checked>假设 7 名魔导角色均已完成对应课业</label>
+      <p class="meta">米游社角色名单无法确认课业进度。勾选项只影响此处试算，正文按已完成计算。</p>
+    </div>
     <details>
       <summary>开幕选择、助演面板与祝福效果</summary>
       <dl class="notes">
@@ -817,14 +894,73 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
         <div><dt>开局祝福</dt><dd>8 级时，生命值上限增加 6,400，攻击力与防御力各增加 400，元素精通增加 160。特邀角色获得双倍加成。</dd></div>
       </dl>
     </details>
-    <h3 class="sub" id="costs">不同阵容要求下的最低招募成本</h3>
-    <p>固定 6 名开幕角色、每人 2 点耐力和 70 朵招募单价。前 11 场战后各免费选择 1 人。假设可自由指定候选且全程无耐力回复，依次加入出战名单与出战场次的限制，测算各项要求对应的最低招募支出。</p>
+    <details><summary>单场计数口径与 28 人子集复核</summary>
+      <p>用角色名作唯一标识，逐一枚举四人集合。双元素计数也可用排除法复核，从 C(32,4) 中减去仅含一种或零种当期元素的组合，即 C(14,4) ＋ 2 × C(13,4) − 2。四名特邀组成的队伍被减了三次，因此回加两次。</p>
+      <p>若只保留下文基准排阵的 25 人，再补入希诺宁、久岐忍、莱欧斯利，28 人子集对应的三组队数为 20,475、18,992、11,317。更换待命角色会改变计数。</p>
+    </details>
+  </section>
+  <section id="paths">
+    <h2><small>04</small>入队顺序与整局排阵</h2>
+    <p>单场配队数没有考虑上一场用掉了谁。为隔离配队限制的影响，三组采用同一份入队表。开幕 6 人，战后逐次加入 11 人，另在第 4 至第 11 场前各招募 1 人，共支付 560 朵。每次排阵都从当场已入队且仍有耐力的角色中选 4 人。</p>
+    <div class="numbers fullruns">
+      <table aria-label="固定入队表的完整排阵计数">
+        <thead><tr><th>配队要求</th><th>全部 12 场排法</th><th>其中仅 24 人出战</th></tr></thead>
+        <tbody>
+          <tr><th>自由配队</th><td>720,451,964,655</td><td>113,139,296,595</td></tr>
+          <tr><th>双元素</th><td>302,660,139,919</td><td>48,459,315,346</td></tr>
+          <tr class="actual"><th>双元素＋机制</th><td>170,438,514</td><td>2,064,804</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">固定每名角色的入队场次，场内换顺序不重复计数，任意一场换人即为另一种排法。仅 24 人出战时，终幕前才加入的洛恩没有出场，其余 24 人各出战两次。</p>
+    </div>
+    <p>在这份入队表下，模型三保留了模型二约 <b>0.056%</b> 的完整排法。单场仍有过半阵容可选，但关键角色每人只能出场两次。提前用完一次，就可能同时排除多场后续组合。这一比例只描述本例的排阵空间，不能换算成玩家通关概率。</p>
+    <details><summary>逐场计数方法</summary><p>用每名角色的剩余耐力表示战后状态。初始空状态记 1 种排法。每场加入新角色，枚举所有合法四人组，分别扣除 1 点耐力。不同排法若得到相同的战后状态，将排法数相加，再进入下一场。终幕结算时对所有状态求和，得到完整排法数。入队顺序本身不参与排列。</p></details>
+    <h3 class="sub">只改变杜林和枫原万叶的入队时间</h3>
+    <p>基准方案中，桑多涅承担前两场的反应转化，第 3 场由温迪与杜林组成双魔导。若杜林与枫原万叶交换入队顺序，前 3 场只能依靠桑多涅启用指定机制。她的 2 点耐力最多覆盖两场，第 3 场便无解。此时双元素模型仍可排满全程。</p>
+    <div class="lab pathlab">
+      <div class="row"><h3>入队时机试算</h3><span class="meta">模型三 · 固定其他免费人选</span></div>
+      <div class="choices" id="routeChoice" role="group" aria-label="切换入队顺序">
+        <button type="button" data-plan="base" aria-pressed="true">基准排阵</button><button type="button" data-plan="late">杜林延后</button><button type="button" data-plan="early">提前招募</button><button type="button" data-plan="extra">追加招募</button>
+      </div>
+      <div id="routeInfo" aria-live="polite"></div>
+      <div class="numbers route-table"><table aria-label="示例排阵与每场新增角色" id="routeTable"></table></div>
+      <p class="meta">战后选人计入下一场的可用名单。首场固定 6 名开幕角色。金色姓名表示本场付费招募。示例只验证规则与耐力。</p>
+    </div>
+    <p class="finding"><b>补足机制可能花费 0 朵，也可能需要追加 70 朵。</b>能将原定第 6 场的安娜丝塔夏提前到第 3 场，招募总价仍为 560 朵。若原有订单均需保留，且第 3 场前可以额外招募布伦妮，则最低支出升至 630 朵。两种价格对应不同的候选条件。</p>
+  </section>
+  <section id="review">
+    <div class="chapter"><span>实测</span>2027 年 1 月 · 雷 / 冰 / 风 · 12 枚星章</div>
+    <h2><small>05</small>模型四 · 实测支出与阵容复盘</h2>
+    <p>实测编入 32 人，比月谕门槛多 4 人，开局多获得 120 朵和 8 级祝福。全程有 29 人入队、27 人出战，分别比排阵下限多 4 人和 3 人。购买 8 次强化后，祝福升至 16 级。若与同样满编、未购买强化的方案相比，差距为 8 级。</p>
+    <figure class="spend">
+      <figcaption>1,390 朵幻剧之花的去向 <span>仅计回溯后的通关路线</span></figcaption>
+      <div class="moneybar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="moneykey"><span>基础招募 <b>560</b></span><span>额外招募 <b>280</b></span><span>祝福强化 <b>550</b></span></div>
+    </figure>
+    <div class="numbers spendrows rules">
+      <table aria-label="按事件类型对账">
+        <thead><tr><th>用途</th><th>记录核对</th><th>实付</th><th>比下限多</th></tr></thead>
+        <tbody>
+          <tr><th>伙伴招募</th><td>12 次 × 70 朵。随机 10 次、盛邀 1 次、雷元素 1 次。</td><td>840</td><td>＋280</td></tr>
+          <tr><th>祝福强化</th><td>雷风 2 级花费 130 朵，雷冰 2 级花费 140 朵，冰风 4 级花费 280 朵。</td><td>550</td><td>＋550</td></tr>
+          <tr><th>神秘收获</th><td>近价交换、神秘多多、盛邀优惠、邂逅多多、敏锐选择，共 5 次免费事件。</td><td>0</td><td>0</td></tr>
+          <tr class="actual"><th>合计</th><td>额外支出中，强化占 66.3%，招募占 33.7%。</td><td>1,390</td><td>＋830</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">「圣职者」前重置事件 1 次，未单列费用。各项实付之和与报幕一致。免费事件可能影响候选和实付单价，缺少无事件的对照，未估算其间接价值。</p>
+    </div>
+    <details><summary>核对收入与可用预算</summary>
+      <p>开局 280 朵 ＋ 8 场普通及圣牌奖励 720 朵 ＋ 4 场首领奖励 500 朵 ＋ 第 8 幕援助 25 朵 ＋ 前三幕未记来源的 25 朵 − 支出 1,390 朵 ＝ 结算 160 朵。</p>
+      <p>第 3 幕战后按手记校准至 130 朵。终幕奖励 125 朵在最后一次消费后发放，所以终幕前可用余额仅 35 朵。回溯前挑战失败的分支单列，未将两次招募和 25 朵援助重复入账。</p>
+    </details>
+    <h3 class="sub" id="costs">额外 280 朵招募费的来源</h3>
+    <p>以下只调整出战名单和时机，暂不加入双元素或指定机制限制。每一步保留上一层要求，差额反映新增约束的最低代价。</p>
     <ol class="stairs" aria-label="逐步增加出战要求后的最低招募成本">
       <li><div><b>每场满足四人出战</b><strong>560 朵</strong></div><div class="rungs" data-cost="8"></div><p>6 名开幕角色与 11 名战后入队角色之外，至少还需招募 8 人。共 25 人即可满足 48 人次的出战需求。</p></li>
       <li><div><b>固定出战名单与次数</b><strong>700 朵</strong></div><div class="rungs" data-cost="10"></div><p><em>＋140 朵</em> 保留实测的 27 人及各自出战次数，允许调整出战场次。若充分利用 11 次战后选择，至少需要招募 27 − 6 − 11 ＝ 10 人。</p></li>
       <li><div><b>固定每场出战阵容</b><strong>840 朵</strong></div><div class="rungs" data-cost="12"></div><p><em>＋140 朵</em> 截至第 10 场，27 人均已出战，此前仅有 9 次战后选择。因此至少需要招募 27 − 6 − 9 ＝ 12 人，与实测相符。</p></li>
     </ol>
-    <p class="finding"><b>实测结论</b>　相较于仅满足出战人数的方案，保留原阵容需要额外支出 280 朵。其中 140 朵用于将出战名单从 25 人扩至 27 人，另 140 朵源于两名角色必须在最后两次免费选人之前入队。若保持逐场阵容不变，本局招募支出已达到理论下限。</p>
+    <p>前 140 朵对应出战名单扩大后，27 人相对 25 个基础入队名额的缺口。后 140 朵对应提前入队的需要。「审判」结束后才获得的砂糖和「圣职者」结束后才获得的洛恩，均来不及承担前 10 场的出战任务。</p>
     <details><summary>700 朵方案的可行性验证</summary>
       <p>取消第 2 幕对杜林和第 4 幕对爱诺的招募。假设可在「审判」和「圣职者」战后依次选择爱诺、杜林，替代原本未出战的砂糖与洛恩。相应调整以下四个出战位置。</p>
       <div class="numbers"><table aria-label="保留各自出场次数的四处换位">
@@ -833,119 +969,54 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
       </table></div>
       <p>其余位置保持不变，仍有 21 人出战两次、6 人出战一次。该方案满足入队时机和耐力限制，但实际候选具有随机性，调整阵容后能否获得全部 12 枚星章仍需实测。</p>
     </details>
-    <div class="plot-box">
-      <div class="row"><h3>累计招募人数与理论下限</h3><div class="switch" id="constraint" role="group" aria-label="比较不同的累计招募下限"><button type="button" aria-pressed="false" data-key="lower">仅满足人数</button><button type="button" aria-pressed="true" data-key="fixed">保留逐场阵容</button></div></div>
-      <div class="plotkey"><span>实测累计招募人数</span><span id="boundName">原阵容累计下限</span></div>
-      <div class="plot" id="recruitPlot"></div>
-      <p class="verdict" id="boundText" aria-live="polite"></p>
-      <p class="meta">横轴为 12 场战斗，XX 代表「审判」，V 代表「圣职者」。固定逐场阵容时，以累计出战的非开幕角色人数减去此前免费选人次数，再取截至该场的最大值，即为累计招募下限。</p>
+    <details><summary>12 名招募角色何时首次出战</summary>
+    <p>从各场战前可用人数中扣除当场招募人数，得到前九场招募前的可用人数，依次为 <b>6、8、8、10、10、11、9、10、12 人</b>。在保留此前各场选择的条件下，每场招募前均已满足四人出战要求。</p>
+    <div class="timing">
+      <div class="row"><h3>招募至首次出战的间隔</h3><span class="meta">每格 1 人 · 共 12 名付费伙伴</span></div>
+      <div id="waitGroups"></div>
     </div>
-    <h3 class="sub">不同入队途径的耐力使用率</h3>
-    <p>12 名招募角色共出战 21 人次，占总出战人次的 43.8%。按 840 朵招募支出计算，平均每个出战人次分摊 40 朵。</p>
-    <div class="numbers sources">
-      <table aria-label="入队途径和耐力利用">
-        <thead><tr><th>入队途径</th><th>入队</th><th>出战</th><th>出战人次</th><th>初始耐力使用率</th></tr></thead>
-        <tbody id="originRows"></tbody>
-      </table>
-      <p class="meta">初始耐力使用率＝出战人次 ÷（入队人数 × 2）。各组可参与的战斗场次不同，使用率不宜直接用于比较角色强度。</p>
-    </div>
-    <p>入队时间越晚，可利用的出战机会越少。第 9 幕结束后陆续入队的三名角色中，茜特菈莉出战一次，砂糖和洛恩均未出战。洛恩入队时仅余终幕，即使出战，初始耐力使用率也至多为 50%。</p>
-  </section>
-
-  <section id="flowers">
-    <h2><small>05</small>招募价格对祝福强化预算的影响</h2>
-    <p>本局共消耗 1,390 朵幻剧之花，其中招募占 60.4%，祝福强化占 39.6%。按收支记录推算，最终结余为 160 朵，其中 125 朵来自末战奖励。<b>终幕前可支配余额仅为 35 朵。</b>因此，评估招募价格的调整空间，需要逐场核算购买时的可用余额。</p>
-    <div class="split">
-      <div><span>招募伙伴 · 60.4%</span><b>840 朵</b><small>12 次 × 70</small></div>
-      <div><span>强化祝福 · 39.6%</span><b>550 朵</b><small>60 ＋ 7 次 × 70</small></div>
-    </div>
-    <div class="plot-box pricing">
-      <div class="row"><h3>招募调价与逐场余额试算</h3><div class="switch" id="policy" role="group" aria-label="选择调价范围"><button type="button" aria-pressed="true" data-policy="all">全部招募</button><button type="button" aria-pressed="false" data-policy="one">单次定向</button></div></div>
-      <div id="trigger" hidden>
-        <div class="switch" id="which" role="group" aria-label="选择一次招募的时点">
-          <button type="button" data-index="2" aria-pressed="false">第 3 幕</button><button type="button" data-index="5" aria-pressed="false">第 6 幕</button><button type="button" data-index="7" aria-pressed="true">第 8 幕</button><button type="button" data-index="11" aria-pressed="false">第 10 幕</button><button type="button" data-index="6" aria-pressed="false">第 7 幕对照</button>
-        </div>
-        <p id="trialNote" class="meta"></p>
-      </div>
-      <div class="row price-label"><label for="price" id="priceName">每次招募价格</label><output id="premium" for="price">75 朵</output></div>
-      <input type="range" min="60" max="90" step="1" value="75" id="price">
-      <div class="row meta"><span id="minPrice">60 朵</span><span id="maxPrice">90 朵</span></div>
-      <div class="switch presets" id="presets" role="group" aria-label="试算常用价格"></div>
-      <div class="plotkey"><span>原价战前余额</span><span>调价后余额</span></div>
-      <div class="plot" id="cashPlot"></div>
-      <div class="figures" aria-live="polite">
-        <div><span>首次出现缺口</span><strong id="first"></strong></div>
-        <div><span>最大缺口</span><strong id="loss"></strong></div>
-        <div><span id="limitName">最高可行单价</span><strong id="ceiling"></strong></div>
-      </div>
-      <p class="verdict" id="why" aria-live="polite"></p>
-      <p class="meta">单位为朵。负值表示维持原购买计划所需的资金缺口，后续数值仅用于试算。前三幕有 25 朵差额来源不明，统一计入第 3 幕战前余额，使战后余额与实测记录一致。</p>
-    </div>
-    <h3 class="sub">统一上调 5 朵的累积效应</h3>
-    <p>招募单价由 70 朵上调至 75 朵后，前 4 次招募累计增加 20 朵支出。按校准后的余额，第 3 幕前招募温迪时首次出现 <b>15 朵缺口</b>。至「圣职者」前，12 次招募累计增加 60 朵支出，扣除原有的 15 朵余额，<b>缺口扩大至 45 朵</b>。</p>
-    <p>「圣职者」前的最后一笔支出为雷风进阶。若优先保留原阵容，玩家可能需要延后或放弃部分强化。尽管计入末战奖励后仍有 100 朵预计结余，后续收入无法弥补此前的预算缺口。具体取舍仍需通过调价实验验证。</p>
-    <details><summary>维持原购买计划的招募单价上限</summary>
-      <p>将各场原战前余额除以当时的累计招募次数，取全程最小值，即为统一调价时每次招募可增加的支出。第 3 幕和「圣职者」对应的数值分别为 5 ÷ 4 和 15 ÷ 12，均为 1.25 朵。按整数计价，本局单价上限为 71 朵。</p>
+    <p>12 名招募角色最终均有出战记录。其中 6 人在招募当场出战，4 人于下一场首次出战。爱诺和杜林分别在第 4 场和第 2 场前入队，直至第 9 场和第 10 场才首次出战。<b>仅统计当场出战率，会低估招募对后续阵容的贡献。</b>由于缺少完整候选记录，尚无法据此判断玩家是否有意提前储备角色。</p>
     </details>
-    <h3 class="sub">圣牌挑战对终幕前预算的影响</h3>
-    <p>第 9 幕后余额为 135 朵，仅可支付一次 70 朵的强化。两场圣牌挑战增加 8 人次的出战需求，同时提供 180 朵奖励。本局已有阵容能够满足出战需求，后续无需招募，因此 315 朵预算可支持 4 次强化。若额外招募 1 人，可支付的强化次数将降至 3 次。</p>
-    <ol class="cash">
-      <li><span>第 9 幕后</span><strong>135</strong><p>冰风分支 −70</p></li>
-      <li><span>进入「审判」</span><strong>65</strong><p>战后 +90<br>冰风、雷风进阶 −140</p></li>
-      <li><span>进入「圣职者」</span><strong>15</strong><p>战后 +90<br>冰风升至 4 级 −70</p></li>
-      <li><span>进入终幕</span><strong>35</strong><p>祝福 16 级<br>雷风 2 · 雷冰 2 · 冰风 4</p></li>
-    </ol>
-    <details>
-      <summary>收支核对与 25 朵差额的处理</summary>
-      <p>初始预算 280 朵已含满编奖励。4 场首领战各奖励 125 朵，其余 8 场各奖励 90 朵，合计 1,220 朵。最终通关路线另记录了第 8 幕前的 25 朵场外援助。</p>
-      <p>按已记录的收支，第 2 幕后余额为 120 朵，第 3 幕前两次招募需 140 朵。计入首领奖励后，推算余额为 105 朵，较实记的 130 朵少 25 朵。模型将这 25 朵计入第 3 幕战前余额。校准后，第 6 幕结束时的 155 朵、「审判」前的 65 朵和终幕前的 35 朵均与记录一致。差额的实际来源和到账时间仍未确认。</p>
-      <p>计入末战奖励后，预计结余为 280 ＋ 1,220 ＋ 25 ＋ 25 − 1,390 ＝ 160 朵。回溯前的两次招募及 25 朵援助单独统计。事件重置未单列费用。</p>
-    </details>
-  </section>
-
-  <section id="tuning">
-    <div class="chapter"><span>提案</span>数值调优与验证方案</div>
-    <h2><small>06</small>首领战前定向邀请的设计与定价</h2>
-    <p>本局每次招募前均有至少 6 人可出战，12 名招募角色最终也都参与了战斗。对这类角色储备充足的账号，值得优先验证的是<b>提高目标角色的入队确定性，能否改善阵容匹配</b>。建议保留 70 朵的基础招募价格，测试每局一次定向邀请对阵容选择与后续强化的影响。</p>
-    <h3 class="sub">适用范围与候选价格</h3>
-    <p>在第 3、6、8、10 幕首领战前出现伙伴事件时，允许玩家在该事件的原有范围内指定一名待命角色，每局限用一次。玩家仍可按原价从随机候选中选择。定向邀请沿用原有的元素和耐力限制，每次仍仅招募一人。</p>
-    <div class="numbers offer">
-      <table aria-label="只改变第八幕雷元素招募总价的预算对照">
-        <thead><tr><th>单次招募总价</th><th>第 8 幕前</th><th>圣职者前</th><th>终幕前</th></tr></thead>
-        <tbody id="offerRows"></tbody>
-      </table>
-      <p class="meta">以第 6 幕后实记的 155 朵为起点，保留 25 朵场外援助与原购买顺序，仅调整第 8 幕招募米提亚的价格。负值表示预算缺口。</p>
-    </div>
-    <p>第 8 幕战前余额为 60 朵，此后最低余额出现在「圣职者」前，为 15 朵。若维持后续全部支出，该次招募的总价上限为 <b>70 ＋ 15 ＝ 85 朵</b>。定价 80 朵时仍有 5 朵结余，定价 90 朵时则缺少 5 朵。两档价格分布在预算临界值两侧，适合用于对照实验。该临界值仅反映本局的支付能力，无法据此推断玩家的支付意愿。</p>
-    <p class="source">若改为第 3 幕前使用，单次招募总价上限降至 75 朵。<a href="#flowers">查看各首领战前的单次定向试算 ↑</a></p>
-    <h3 class="sub">定向邀请的对照实验</h3>
+    <h3 class="sub" id="changes">哪些阵容值得调整</h3>
+    <p>逐场看，原阵容有 10 场符合双元素，7 场具备至少一种指定机制，只有 5 场同时满足两项。将这 7 场未达模型三要求的战斗全部视为配队失误，会忽略关卡目标和后续耐力安排。</p>
     <dl class="notes">
-      <div><dt>样本筛选</dt><dd>在同一期月谕模式中，于首领战前记录玩家的预选阵容、可用角色、待命名单及余额。若阵容仅缺一人，且该角色在伙伴事件的可选范围内，则纳入样本，并记录原随机候选是否已包含该角色。</dd></div>
-      <div><dt>实验分组</dt><dd>按可选人数、编入人数和触发幕次分层，在展示候选前以账号为单位随机分组。先对照原规则与 70 朵同价定向，检验定向功能本身的效果。若有改善，再增设 80 朵和 90 朵两组。每个账号仅统计首次符合条件的机会，未购买者也计入分析。</dd></div>
-      <div><dt>评估指标</dt><dd>以预选阵容达成率为主指标，即开战时满足预选阵容的账号数占该组全部样本的比例。同时比较后续强化次数、回溯率、双圣牌完成率及最常用阵容占比，评估预算压力与阵容多样性的变化。</dd></div>
-      <div><dt>决策标准</dt><dd>根据历史波动预设最低改善幅度和其他指标的可接受降幅，据此估算样本量。若同价定向未达到改善目标，则暂停加价测试。若 80 朵与 90 朵两组改善程度相近，而后者强化次数更少或回溯率更高，则优先选择 80 朵。若阵容过度集中，可改测增加一个随机候选的方案。</dd></div>
+      <div><dt>第 1、2 幕<br>保留关键角色</dt><dd>两队都能打普通超导，缺少星反应转化角色。若连续使用桑多涅，可让两场都达标，但她将无法再参加第 3、6 幕首领战。实测把两次耐力都留给了首领。</dd></div>
+      <div><dt>第 4 幕<br>优先复测</dt><dd>温迪、瓦雷莎、莱欧斯利和梦见月瑞希满足三元素，却没有启用四类机制。若保留其他场次，瓦雷莎换成当时已入队、后续只出场一次的杜林，即可与温迪组成双魔导，并保留冰风。守护战目标不同，不能仅凭 141 秒认定输出不足。</dd></div>
+      <div><dt>第 5、9 幕<br>元素覆盖不足</dt><dd>第 5 幕三风一火，温迪与尼可可组成双魔导。第 9 幕三雷一水，爱诺与菲林斯、伊涅芙可启用月感电。两队都只覆盖一种当期元素。第 9 幕可将瓦列里换成还剩 1 点耐力的七七，保留月感电并补冰，后续阵容无需调整。</dd></div>
+      <div><dt>审判与终幕<br>保留功能位</dt><dd>两场均有冰风，均缺指定机制。「审判」保留茜特菈莉应对护盾优势，终幕以珐露珊辅助 6 命流浪者。改用砂糖与尼可组成双魔导可以满足模型三，但需要另测失去珐露珊后的伤害变化。</dd></div>
     </dl>
-    <h3 class="sub">最低编入人数下的补偿方案</h3>
-    <p>针对仅编入 28 人的账号，分别统计第 5 场事件选择前后可用人数不足四人的比例，并记录伙伴事件出现情况与可用余额。若招募受限于预算，可测试额外赠花。若预算充足但未出现伙伴事件，可测试第 4 场战后增加一次免费选人机会。</p>
-    <div class="numbers plans">
-      <table aria-label="两种补偿与现有规则的对照">
-        <thead><tr><th>第 4 场战后</th><th>第 5 场<br>最多可用¹</th><th>12 场合计<br>最少招募</th><th>最低<br>支出²</th></tr></thead>
-        <tbody>
-          <tr><th>维持原规则</th><td>3 人</td><td>8 人</td><td>560 朵</td></tr>
-          <tr><th>额外赠送 70 朵</th><td>3 人</td><td>8 人</td><td>560 朵</td></tr>
-          <tr><th>额外免费选 1 人</th><td>4 人</td><td>7 人</td><td>490 朵</td></tr>
-        </tbody>
-      </table>
-      <p class="meta">¹ 假设前四场无额外招募，统计第 5 场事件选择前的可用人数上限。　² 按每人 70 朵计算招募总支出，不扣除赠花。后两项为方案试算。</p>
+    <p>第 3、6、7、8 幕和「圣职者」同时满足两项要求。第 7 幕回溯前的失败阵容没有记录，回溯后敌人也有变化，无法据此判定哪一位角色导致失败。</p>
+    <div class="lab comparison">
+      <div class="row"><h3>按实际入队时间重排 12 场</h3><span class="meta">保留原战后人选 · 每人至多出战两次</span></div>
+      <div class="choices" id="compareChoice" role="group" aria-label="切换实测与换人方案">
+        <button type="button" aria-pressed="true" data-alt="actual">实测原队</button><button type="button" data-alt="2close">双元素 · 最少换人</button><button type="button" data-alt="3close">指定机制 · 最少换人</button><button type="button" data-alt="3budget">指定机制 · 最低支出</button>
+      </div>
+      <div aria-live="polite" id="diffNote"></div>
+      <div class="numbers route-table"><table aria-label="逐场配队与机制、调整前后换人位置" id="compareTable"></table></div>
+      <p class="meta">金色标出换入者，变化列列出被替换的原队员。元素列只统计雷、冰、风。机制列仅表示具备条件。每行按战斗顺序衔接，无法单独截取一行替换原队。</p>
     </div>
-    <p>两种方案均可减轻相当于 70 朵的预算压力。额外提供一名伙伴可直接满足第 5 场的人数要求，同时减少一次招募需求。赠花则保留了玩家在招募与强化之间的选择权，实际效果取决于伙伴事件是否出现。</p>
-    <div class="closing">
-      <h3>研究结论与适用范围</h3>
-      <p>本局结束时，编入角色合计仍有 16 点未使用的耐力，预计结余 160 朵幻剧之花。然而，终幕阵容中的四名角色在战前均仅余 1 点耐力，完成最后一次强化后的余额也仅为 35 朵。<b>评估资源供给是否充足，应同时考察目标角色的剩余耐力和关键场次的可支配预算。</b></p>
-      <p>据此，建议暂时保留 28 人参演门槛、每人 2 点耐力及 70 朵基础招募价，优先验证定向邀请对阵容匹配的改善效果。实测账号在三期规则下均可满编，实际战斗样本仅有一局。评估参演门槛是否合理，还需补充刚达标及距门槛相差 1 至 2 人的账号样本。</p>
-    </div>
+    <p class="finding"><b>沿用原入队时间，增加机制要求后，最少需要多调整 11 个出战位。</b>双元素方案至少换 3 个位置，模型三至少换 14 个，占全局 48 个位置的 29.2%。若再将招募压到 560 朵，至少要换 16 个位置。理论上可以节省 280 朵，代价是约三分之一的出战位置发生变化。</p>
+    <details><summary>如何求最少换人次数</summary>
+      <p>为每名角色在每一场设置一个是否出战的 0 或 1 变量。限定入队前不可使用、每场恰好 4 人、每人最多 2 场，再分别加入元素与机制条件。以 48 减去各场与原队重合的人数之和作为目标，用整数规划求最小值。同场调整站位不算换人。</p>
+      <p>最少换人方案保留原有 12 笔招募。最低支出方案只允许取消部分原招募，不改变剩余候选、入队时点和战后所得。先最小化招募人数，再最小化换人次数。每组展示一条可行解。未将关卡优势或满星要求设为硬约束，取消招募后实际事件能否复现仍需验证。</p>
+    </details>
   </section>
-
+  <section id="tuning">
+    <h2><small>06</small>配队限制对玩家选择的影响与调优</h2>
+    <p><b>角色养成会影响首战预算，机制覆盖决定后续还有多少种选择。</b>本局开场三项原态强化和一次招募合计 270 朵。编入 31 人可获得 250 朵，尚缺 20 朵。编入第 32 人后预算增至 280 朵，能在首战前同时完成四项购买。</p>
+    <p>实测每次招募前已有至少 6 人可用，12 名付费角色最终均出过场。记录支持额外招募与扩大阵容、提前获得角色有关。缺少同队低练度与高练度的对照，也没有取消强化后的战斗耗时，无法把 550 朵强化费直接归因于养成不足。</p>
+    <h3 class="sub">角色数量相同，机制覆盖仍可能不同</h3>
+    <p>若本期 7 名魔导角色均未解锁对应课业，星超导和星扩散共用的 4 名转化角色合计至多覆盖 8 场。月感电依赖唯一的水系角色爱诺，至多再覆盖 2 场。即使全员提前入队，也至少有 2 场无法满足模型三。对于机制来源不足的玩家，降低招募价格无法解决这个缺口。</p>
+    <p>对机制齐全的玩家，关键风险在于候选出现过晚。一次额外招募占用 70 朵，相当于本局一次常规定价的强化。第 8 幕至终幕的最低战前余额只有 15 朵，若在第 8 幕额外支出 70 朵而不改变后续购买，「圣职者」前将短缺 55 朵。</p>
+    <h3 class="sub">优先测试候选调整，保留普通配队的通关空间</h3>
+    <dl class="notes">
+      <div><dt>触发条件</dt><dd>下一场已有 4 人可选，但可用角色中没有能满足玩家所选机制的四人队。若待命名单中存在补足该机制的角色，允许本局一次在伙伴事件中替换一个候选，招募仍收 70 朵。</dd></div>
+      <div><dt>对照方案</dt><dd>对照组沿用当前候选方式，实验组仅增加一次候选替换，保持单价、祝福与战斗奖励一致。按编入人数、机制角色数量及主力练度分组，避免高练度账号掩盖低覆盖玩家的差异。</dd></div>
+      <div><dt>主要指标</dt><dd>统计选定目标机制后，下一场能够组成目标队伍的比例，以及每局因补足机制而新增的招募次数。同步记录强化购买次数、首领回溯率、满星率和实际出场角色分布。</dd></div>
+      <div><dt>验证标准</dt><dd>若目标阵容达成率提高，额外招募和回溯减少，且出战角色没有进一步集中，再扩大测试。若候选改善后依旧超时，固定阵容与敌人，单独对照强化等级和角色面板，评估战斗数值。</dd></div>
+    </dl>
+    <p class="finding">本样本中，配队限制首先压缩的是角色替换空间。能否提前获得关键队员，决定这种限制是否进一步转化为花费。保留普通反应与功能型配队的选择，可以降低关键角色缺失对整局进度的影响。</p>
+  </section>
   <section id="record">
     <div class="chapter"><span>附录</span>实测明细与复核</div>
     <div class="row"><h2><small>07</small>逐幕记录与阵容核对</h2><span class="meta">10 幕演出 · 2 场圣牌挑战</span></div>
@@ -999,6 +1070,7 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
   </section>
   <aside class="source credits" aria-label="数据与图片来源">
     <p>数据来源为 2027 年 1 月的个人实测记录、报幕数据与米游社角色等级。逐场余额及剩余耐力按最终通关路线推算。</p>
+    <p>角色天赋按原神 Wiki 的游戏内文本核对。星反应参见 <a href="https://wiki.biligame.com/ys/米提亚">米提亚</a>、<a href="https://wiki.biligame.com/ys/桑多涅">桑多涅</a>、<a href="https://wiki.biligame.com/ys/奥黛塔">奥黛塔</a>、<a href="https://wiki.biligame.com/ys/安娜丝塔夏">安娜丝塔夏</a> 的「星耀祝礼」。月感电参见 <a href="https://wiki.biligame.com/ys/菲林斯">菲林斯</a> 和 <a href="https://wiki.biligame.com/ys/伊涅芙">伊涅芙</a>。魔导条件参见 <a href="https://wiki.biligame.com/ys/温迪">温迪</a>、<a href="https://wiki.biligame.com/ys/布伦妮">布伦妮</a> 等角色的「魔女的课业」。</p>
     <p>规则见 <a href="https://www.taptap.cn/moment/721682263628055172">月谕模式说明</a> 和 <a href="https://wiki.biligame.com/ys/幻想真境剧诗">原神 Wiki</a>。礼宾员小狼配图出自米哈游官网<a href="https://ys.mihoyo.com/main/news/detail/123819">「幻想真境剧诗」玩法说明</a>。</p>
   </aside>
 </main>
@@ -1247,16 +1319,935 @@ window.theaterModel=(()=>{
   return {capacity,analyze};
 })();
 
-(() => {
-  const seasons = {
-    11: ['水、雷、岩', '夜兰、爱诺、菲林斯、菲谢尔、钟离、卡齐娜', '七七、奥黛塔、薇斯纳、雅珂达',
-      '特邀角色', '风元素不在本期限定范围内，但雅珂达列入特邀名单。该账号的雅珂达已达到 70 级，可作为待命角色编入。'],
-    12: ['火、水、岩', '阿蕾奇诺、班尼特、芙宁娜、行秋、娜维娅、叶洛亚', '恰斯卡、瓦雷莎、基尼奇、伊安珊',
-      '本期无法参演', '雅珂达的等级符合要求，但风元素不在本期限定范围内，雅珂达也未列入特邀名单。'],
-    1: ['雷、冰、风', '八重神子、北斗、桑多涅、夏洛蒂、梦见月瑞希、雅珂达', '希诺宁、尼可、杜林、爱诺',
-      '开幕角色', '本局选用试用版雅珂达。自有角色与同名试用角色共占 1 个开幕位。']
+// 枚举无序四人组。反应判定仅使用队内元素与转换天赋，忽略敌方附着和操作顺序。
+window.theaterTeams = (() => {
+  const elements = {
+    雷: '八重神子 北斗 雷电将军 久岐忍 米提亚 菲林斯 伊涅芙 瓦雷莎 瓦列里 阿罗夏',
+    冰: '桑多涅 夏洛蒂 七七 莱欧斯利 奥黛塔 安娜丝塔夏 洛恩 爱可菲 茜特菈莉',
+    风: '梦见月瑞希 雅珂达 流浪者 温迪 枫原万叶 法尔伽 布伦妮 珐露珊 砂糖',
+    火: '尼可 杜林', 水: '爱诺', 岩: '希诺宁'
   };
+  const element = Object.fromEntries(Object.entries(elements).flatMap(([e,names])=>names.split(' ').map(n=>[n,e])));
+  const ice = new Set(['桑多涅','安娜丝塔夏','奥黛塔']);
+  const hex = new Set(['温迪','砂糖','杜林','法尔伽','洛恩','尼可','布伦妮']);
+  const labels = ['星超导','星扩散','月感电','魔导'];
+  const hasIce = n => ice.has(n);
+  function classify(names){
+    const attrs = new Set(names.map(n=>element[n]));
+    const main = ['雷','冰','风'].filter(e=>attrs.has(e));
+    const star = names.some(hasIce);
+    const flags = [
+      attrs.has('雷') && attrs.has('冰') && (star || names.includes('米提亚')),
+      attrs.has('风') && star,
+      names.includes('爱诺') && (names.includes('菲林斯') || names.includes('伊涅芙')),
+      names.filter(n=>hex.has(n)).length>=2
+    ];
+    const tags = labels.filter((_,i)=>flags[i]);
+    return {main, tags, two:main.length>=2, strict:main.length>=2 && tags.length>0};
+  }
+  function enumerate(pool, fn){
+    for(let i=0;i<pool.length-3;i++)
+      for(let j=i+1;j<pool.length-2;j++)
+        for(let k=j+1;k<pool.length-1;k++)
+          for(let l=k+1;l<pool.length;l++) fn([pool[i],pool[j],pool[k],pool[l]]);
+  }
+  function list(pool){
+    const teams=[];
+    enumerate(pool,team=>teams.push({team,...classify(team)}));
+    return teams;
+  }
+  return {element, labels, hex, classify, enumerate, list};
+})();
 
+// 每场首位为战后选人，第二位为当场招募。示例逐人核验见 check-teams.cjs。
+window.JAN_PLANS = {
+  "base": {
+    "joins": [
+      [
+        "八重神子",
+        "北斗",
+        "桑多涅",
+        "夏洛蒂",
+        "梦见月瑞希",
+        "雅珂达"
+      ],
+      [
+        "温迪"
+      ],
+      [
+        "杜林"
+      ],
+      [
+        "尼可",
+        "瓦雷莎"
+      ],
+      [
+        "枫原万叶",
+        "珐露珊"
+      ],
+      [
+        "法尔伽",
+        "安娜丝塔夏"
+      ],
+      [
+        "流浪者",
+        "奥黛塔"
+      ],
+      [
+        "菲林斯",
+        "米提亚"
+      ],
+      [
+        "伊涅芙",
+        "爱诺"
+      ],
+      [
+        "茜特菈莉",
+        "瓦列里"
+      ],
+      [
+        "砂糖",
+        "爱可菲"
+      ],
+      [
+        "洛恩"
+      ]
+    ],
+    "teams": [
+      [
+        "北斗",
+        "夏洛蒂",
+        "桑多涅",
+        "雅珂达"
+      ],
+      [
+        "八重神子",
+        "北斗",
+        "夏洛蒂",
+        "桑多涅"
+      ],
+      [
+        "八重神子",
+        "杜林",
+        "温迪",
+        "雅珂达"
+      ],
+      [
+        "尼可",
+        "杜林",
+        "梦见月瑞希",
+        "瓦雷莎"
+      ],
+      [
+        "尼可",
+        "枫原万叶",
+        "温迪",
+        "瓦雷莎"
+      ],
+      [
+        "安娜丝塔夏",
+        "枫原万叶",
+        "法尔伽",
+        "珐露珊"
+      ],
+      [
+        "奥黛塔",
+        "梦见月瑞希",
+        "流浪者",
+        "珐露珊"
+      ],
+      [
+        "奥黛塔",
+        "法尔伽",
+        "米提亚",
+        "菲林斯"
+      ],
+      [
+        "伊涅芙",
+        "流浪者",
+        "爱诺",
+        "菲林斯"
+      ],
+      [
+        "伊涅芙",
+        "爱诺",
+        "瓦列里",
+        "茜特菈莉"
+      ],
+      [
+        "安娜丝塔夏",
+        "爱可菲",
+        "瓦列里",
+        "砂糖"
+      ],
+      [
+        "爱可菲",
+        "砂糖",
+        "米提亚",
+        "茜特菈莉"
+      ]
+    ]
+  },
+  "late": {
+    "joins": [
+      [
+        "八重神子",
+        "北斗",
+        "桑多涅",
+        "夏洛蒂",
+        "梦见月瑞希",
+        "雅珂达"
+      ],
+      [
+        "温迪"
+      ],
+      [
+        "枫原万叶"
+      ],
+      [
+        "尼可",
+        "瓦雷莎"
+      ],
+      [
+        "杜林",
+        "珐露珊"
+      ],
+      [
+        "法尔伽",
+        "安娜丝塔夏"
+      ],
+      [
+        "流浪者",
+        "奥黛塔"
+      ],
+      [
+        "菲林斯",
+        "米提亚"
+      ],
+      [
+        "伊涅芙",
+        "爱诺"
+      ],
+      [
+        "茜特菈莉",
+        "瓦列里"
+      ],
+      [
+        "砂糖",
+        "爱可菲"
+      ],
+      [
+        "洛恩"
+      ]
+    ],
+    "teams": []
+  },
+  "early": {
+    "joins": [
+      [
+        "八重神子",
+        "北斗",
+        "桑多涅",
+        "夏洛蒂",
+        "梦见月瑞希",
+        "雅珂达"
+      ],
+      [
+        "温迪"
+      ],
+      [
+        "枫原万叶",
+        "安娜丝塔夏"
+      ],
+      [
+        "尼可",
+        "瓦雷莎"
+      ],
+      [
+        "杜林",
+        "珐露珊"
+      ],
+      [
+        "法尔伽"
+      ],
+      [
+        "流浪者",
+        "奥黛塔"
+      ],
+      [
+        "菲林斯",
+        "米提亚"
+      ],
+      [
+        "伊涅芙",
+        "爱诺"
+      ],
+      [
+        "茜特菈莉",
+        "瓦列里"
+      ],
+      [
+        "砂糖",
+        "爱可菲"
+      ],
+      [
+        "洛恩"
+      ]
+    ],
+    "teams": [
+      [
+        "北斗",
+        "夏洛蒂",
+        "桑多涅",
+        "雅珂达"
+      ],
+      [
+        "八重神子",
+        "北斗",
+        "夏洛蒂",
+        "桑多涅"
+      ],
+      [
+        "安娜丝塔夏",
+        "枫原万叶",
+        "梦见月瑞希",
+        "雅珂达"
+      ],
+      [
+        "尼可",
+        "梦见月瑞希",
+        "温迪",
+        "瓦雷莎"
+      ],
+      [
+        "尼可",
+        "温迪",
+        "珐露珊",
+        "瓦雷莎"
+      ],
+      [
+        "八重神子",
+        "杜林",
+        "枫原万叶",
+        "法尔伽"
+      ],
+      [
+        "奥黛塔",
+        "杜林",
+        "流浪者",
+        "珐露珊"
+      ],
+      [
+        "奥黛塔",
+        "法尔伽",
+        "米提亚",
+        "菲林斯"
+      ],
+      [
+        "伊涅芙",
+        "流浪者",
+        "爱诺",
+        "菲林斯"
+      ],
+      [
+        "伊涅芙",
+        "爱诺",
+        "瓦列里",
+        "茜特菈莉"
+      ],
+      [
+        "安娜丝塔夏",
+        "爱可菲",
+        "瓦列里",
+        "砂糖"
+      ],
+      [
+        "爱可菲",
+        "砂糖",
+        "米提亚",
+        "茜特菈莉"
+      ]
+    ]
+  },
+  "extra": {
+    "joins": [
+      [
+        "八重神子",
+        "北斗",
+        "桑多涅",
+        "夏洛蒂",
+        "梦见月瑞希",
+        "雅珂达"
+      ],
+      [
+        "温迪"
+      ],
+      [
+        "枫原万叶",
+        "布伦妮"
+      ],
+      [
+        "尼可",
+        "瓦雷莎"
+      ],
+      [
+        "杜林",
+        "珐露珊"
+      ],
+      [
+        "法尔伽",
+        "安娜丝塔夏"
+      ],
+      [
+        "流浪者",
+        "奥黛塔"
+      ],
+      [
+        "菲林斯",
+        "米提亚"
+      ],
+      [
+        "伊涅芙",
+        "爱诺"
+      ],
+      [
+        "茜特菈莉",
+        "瓦列里"
+      ],
+      [
+        "砂糖",
+        "爱可菲"
+      ],
+      [
+        "洛恩"
+      ]
+    ],
+    "teams": [
+      [
+        "北斗",
+        "夏洛蒂",
+        "桑多涅",
+        "雅珂达"
+      ],
+      [
+        "八重神子",
+        "北斗",
+        "夏洛蒂",
+        "桑多涅"
+      ],
+      [
+        "八重神子",
+        "布伦妮",
+        "温迪",
+        "雅珂达"
+      ],
+      [
+        "布伦妮",
+        "梦见月瑞希",
+        "温迪",
+        "瓦雷莎"
+      ],
+      [
+        "尼可",
+        "杜林",
+        "枫原万叶",
+        "瓦雷莎"
+      ],
+      [
+        "安娜丝塔夏",
+        "尼可",
+        "杜林",
+        "枫原万叶"
+      ],
+      [
+        "奥黛塔",
+        "安娜丝塔夏",
+        "梦见月瑞希",
+        "法尔伽"
+      ],
+      [
+        "奥黛塔",
+        "法尔伽",
+        "米提亚",
+        "菲林斯"
+      ],
+      [
+        "伊涅芙",
+        "流浪者",
+        "爱诺",
+        "菲林斯"
+      ],
+      [
+        "伊涅芙",
+        "流浪者",
+        "爱诺",
+        "茜特菈莉"
+      ],
+      [
+        "爱可菲",
+        "珐露珊",
+        "瓦列里",
+        "米提亚"
+      ],
+      [
+        "洛恩",
+        "爱可菲",
+        "珐露珊",
+        "砂糖"
+      ]
+    ]
+  }
+};
+
+// 由 optimize.py 生成，逐场替换人数与入队时点另行校验。
+window.JAN_ALTERNATES = {
+  "1close": [
+    [
+      "北斗",
+      "夏洛蒂",
+      "雅珂达",
+      "瓦雷莎"
+    ],
+    [
+      "八重神子",
+      "北斗",
+      "夏洛蒂",
+      "莱欧斯利"
+    ],
+    [
+      "桑多涅",
+      "雅珂达",
+      "久岐忍",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "温迪",
+      "莱欧斯利",
+      "瓦雷莎"
+    ],
+    [
+      "尼可",
+      "温迪",
+      "枫原万叶",
+      "珐露珊"
+    ],
+    [
+      "八重神子",
+      "桑多涅",
+      "枫原万叶",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "七七",
+      "久岐忍",
+      "安娜丝塔夏"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "法尔伽",
+      "奥黛塔"
+    ],
+    [
+      "爱诺",
+      "菲林斯",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "杜林",
+      "流浪者",
+      "爱可菲",
+      "茜特菈莉"
+    ],
+    [
+      "米提亚",
+      "奥黛塔",
+      "安娜丝塔夏",
+      "瓦列里"
+    ],
+    [
+      "尼可",
+      "流浪者",
+      "爱可菲",
+      "珐露珊"
+    ]
+  ],
+  "1budget": [
+    [
+      "北斗",
+      "夏洛蒂",
+      "雅珂达",
+      "瓦雷莎"
+    ],
+    [
+      "八重神子",
+      "北斗",
+      "夏洛蒂",
+      "莱欧斯利"
+    ],
+    [
+      "桑多涅",
+      "雅珂达",
+      "久岐忍",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "温迪",
+      "莱欧斯利",
+      "瓦雷莎"
+    ],
+    [
+      "尼可",
+      "温迪",
+      "枫原万叶",
+      "珐露珊"
+    ],
+    [
+      "八重神子",
+      "桑多涅",
+      "枫原万叶",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "久岐忍",
+      "法尔伽",
+      "安娜丝塔夏"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "法尔伽",
+      "奥黛塔"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "奥黛塔",
+      "茜特菈莉",
+      "伊涅芙"
+    ],
+    [
+      "安娜丝塔夏",
+      "茜特菈莉",
+      "砂糖",
+      "瓦列里"
+    ],
+    [
+      "尼可",
+      "流浪者",
+      "珐露珊",
+      "砂糖"
+    ]
+  ],
+  "2close": [
+    [
+      "北斗",
+      "夏洛蒂",
+      "雅珂达",
+      "瓦雷莎"
+    ],
+    [
+      "北斗",
+      "夏洛蒂",
+      "杜林",
+      "莱欧斯利"
+    ],
+    [
+      "桑多涅",
+      "雅珂达",
+      "久岐忍",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "温迪",
+      "莱欧斯利",
+      "瓦雷莎"
+    ],
+    [
+      "八重神子",
+      "尼可",
+      "枫原万叶",
+      "珐露珊"
+    ],
+    [
+      "八重神子",
+      "桑多涅",
+      "枫原万叶",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "七七",
+      "久岐忍",
+      "安娜丝塔夏"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "法尔伽",
+      "奥黛塔"
+    ],
+    [
+      "七七",
+      "菲林斯",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "杜林",
+      "流浪者",
+      "爱可菲",
+      "茜特菈莉"
+    ],
+    [
+      "米提亚",
+      "奥黛塔",
+      "安娜丝塔夏",
+      "瓦列里"
+    ],
+    [
+      "尼可",
+      "流浪者",
+      "爱可菲",
+      "珐露珊"
+    ]
+  ],
+  "2budget": [
+    [
+      "北斗",
+      "夏洛蒂",
+      "雅珂达",
+      "瓦雷莎"
+    ],
+    [
+      "八重神子",
+      "北斗",
+      "夏洛蒂",
+      "莱欧斯利"
+    ],
+    [
+      "桑多涅",
+      "雅珂达",
+      "久岐忍",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "温迪",
+      "莱欧斯利",
+      "瓦雷莎"
+    ],
+    [
+      "尼可",
+      "温迪",
+      "枫原万叶",
+      "久岐忍"
+    ],
+    [
+      "八重神子",
+      "桑多涅",
+      "枫原万叶",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "七七",
+      "法尔伽",
+      "安娜丝塔夏"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "法尔伽",
+      "奥黛塔"
+    ],
+    [
+      "七七",
+      "菲林斯",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "米提亚",
+      "茜特菈莉",
+      "伊涅芙"
+    ],
+    [
+      "奥黛塔",
+      "安娜丝塔夏",
+      "砂糖",
+      "瓦列里"
+    ],
+    [
+      "尼可",
+      "流浪者",
+      "洛恩",
+      "砂糖"
+    ]
+  ],
+  "3close": [
+    [
+      "北斗",
+      "桑多涅",
+      "夏洛蒂",
+      "雅珂达"
+    ],
+    [
+      "八重神子",
+      "北斗",
+      "桑多涅",
+      "夏洛蒂"
+    ],
+    [
+      "杜林",
+      "温迪",
+      "久岐忍",
+      "阿罗夏"
+    ],
+    [
+      "尼可",
+      "温迪",
+      "莱欧斯利",
+      "瓦雷莎"
+    ],
+    [
+      "尼可",
+      "杜林",
+      "枫原万叶",
+      "莱欧斯利"
+    ],
+    [
+      "八重神子",
+      "枫原万叶",
+      "安娜丝塔夏",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "七七",
+      "久岐忍",
+      "安娜丝塔夏"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "法尔伽",
+      "奥黛塔"
+    ],
+    [
+      "雅珂达",
+      "爱诺",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "奥黛塔",
+      "爱可菲",
+      "茜特菈莉"
+    ],
+    [
+      "爱诺",
+      "菲林斯",
+      "茜特菈莉",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "米提亚",
+      "爱可菲",
+      "珐露珊"
+    ]
+  ],
+  "3budget": [
+    [
+      "北斗",
+      "桑多涅",
+      "夏洛蒂",
+      "雅珂达"
+    ],
+    [
+      "北斗",
+      "桑多涅",
+      "夏洛蒂",
+      "莱欧斯利"
+    ],
+    [
+      "雅珂达",
+      "杜林",
+      "温迪",
+      "久岐忍"
+    ],
+    [
+      "梦见月瑞希",
+      "尼可",
+      "温迪",
+      "莱欧斯利"
+    ],
+    [
+      "八重神子",
+      "尼可",
+      "杜林",
+      "枫原万叶"
+    ],
+    [
+      "八重神子",
+      "枫原万叶",
+      "安娜丝塔夏",
+      "阿罗夏"
+    ],
+    [
+      "梦见月瑞希",
+      "久岐忍",
+      "安娜丝塔夏",
+      "阿罗夏"
+    ],
+    [
+      "米提亚",
+      "菲林斯",
+      "法尔伽",
+      "奥黛塔"
+    ],
+    [
+      "菲林斯",
+      "奥黛塔",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "米提亚",
+      "爱可菲",
+      "茜特菈莉"
+    ],
+    [
+      "法尔伽",
+      "伊涅芙",
+      "砂糖",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "洛恩",
+      "爱可菲",
+      "砂糖"
+    ]
+  ]
+};
+
+(() => {
   function pick(selector, render) {
     const buttons = [...document.querySelectorAll(selector + ' button')];
     function select(button) {
@@ -1267,61 +2258,9 @@ window.theaterModel=(()=>{
     select(buttons.find(b => b.getAttribute('aria-pressed') === 'true'));
   }
 
-  pick('.periods', button => {
-    const values = seasons[button.dataset.period];
-    const totals = {11:[35,3],12:[34,3],1:[43,4]};
-    const [regular, guests] = totals[button.dataset.period];
-    document.getElementById('eligible').textContent = (6+regular+guests)+' 人（开幕 6 ＋ 常规 '+regular+' ＋ 特邀 '+guests+'）';
-    ['elements', 'opening', 'guests', 'identity', 'reason'].forEach((id, index) => {
-      const el = document.getElementById(id);
-      const name = '雅珂达';
-      const value = values[index];
-      if ((id === 'opening' || id === 'guests') && value.includes(name)) {
-        const [before, after] = value.split(name);
-        const highlight = document.createElement('mark');
-        highlight.textContent = name;
-        el.replaceChildren(before, highlight, after);
-      } else el.textContent = value;
-    });
-  });
-
   const {rounds,roster}=window.buildLedger(window.JAN_RUN);
   const el=id=>document.getElementById(id);
   const {series,base,origins,reprice,waits,openingBudget}=window.theaterModel.analyze(rounds,roster);
-  const battles=rounds.length;
-  let extra=4;
-  const seats=document.querySelector('.roster');
-  const meter=document.querySelector('.meter');
-  function layout(){
-    const m=window.theaterModel.capacity(extra);
-    const maximum=window.theaterModel.capacity(4).total;
-    [...seats.children].forEach((btn,i)=>{
-      btn.textContent=m.count-extra+i;
-      btn.setAttribute('aria-pressed',String(i===extra));
-    });
-    meter.style.setProperty('--amount',maximum);
-    meter.style.setProperty('--half',maximum/2);
-    meter.innerHTML=Array.from({length:maximum},(_,i)=>'<i class="'+(i<m.used?'used':i<m.total?'extra':'empty')+'"></i>').join('');
-    el('usage').textContent=battles+' 场需 '+m.used+' 人次';
-    el('left').textContent=m.left+' 人次';
-    el('equation').textContent=m.count+' × 2 − '+battles+' × 4';
-    el('bonus').textContent='+'+m.flowers+' 朵';
-    el('blessing').textContent=m.level+' 级';
-    const {cash,cost,delta,completed,remain}=openingBudget(extra);
-    el('openCash').textContent=m.count+' 人开局 · '+cash+' 朵';
-    el('openRemainder').textContent=(delta<0?'预算缺口 ':'战前余额 ')+Math.abs(delta)+' 朵';
-    el('openRemainder').classList.toggle('short',delta<0);
-    el('funds').style.width=Math.min(100,cash/cost*100)+'%';
-    el('openVerdict').textContent=delta>=0?'首战前的预算足以解锁三种反应的原态并招募瓦雷莎。':
-      '按实测顺序支付前 '+completed+' 笔后，余额为 '+remain+' 朵。'+(completed===2?'剩余预算不足以招募瓦雷莎。':'冰风原态需延后解锁。若优先解锁三种原态，则需推迟招募瓦雷莎。');
-  }
-  for(let i=0;i<5;i++){
-    const button=document.createElement('button');
-    button.type='button';
-    button.addEventListener('click',()=>{extra=i;layout()});
-    seats.append(button);
-  }
-  layout();
   const short=s=>({XX:'审判',V:'圣职者'}[s.id]||s.id);
   const label=s=>({XX:'二十 · 审判',V:'五 · 圣职者'}[s.id]||'第 '+s.id+' 幕');
   const duration=s=>s.sec===null?'未记录':[Math.floor(s.sec/60),s.sec%60].map(n=>String(n).padStart(2,'0')).join(':');
@@ -1414,128 +2353,103 @@ window.theaterModel=(()=>{
     node.innerHTML=Array.from({length:12},(_,i)=>'<i class="'+(i>=Number(node.dataset.cost)?'off':i>=10?'timed':i>=8?'people':'base')+'"></i>').join('');
     node.setAttribute('aria-hidden','true');
   }
-  el('offerRows').innerHTML=[70,80,85,90].map(price=>{
-    const res=reprice(price,7);
-    const cells=[7,10,11].map(i=>'<td class="'+(res.balances[i]<0?'short':'')+'">'+sign(res.balances[i])+' 朵</td>').join('');
-    return '<tr class="'+(price===80?'actual':'')+'"><th scope="row">'+price+' 朵 · '+({70:'实测',80:'提案',85:'上限',90:'对照'})[price]+'</th>'+cells+'</tr>';
-  }).join('');
-  el('originRows').innerHTML=origins.map(o=>`<tr><th scope="row">${{开幕:'开幕角色',招募:'付费招募',战后:'战后选择'}[o.route]}</th><td>${o.total} 人</td><td>${o.used} 人</td><td>${o.seats}</td><td>${Number((o.rate*100).toFixed(1))}%</td></tr>`).join('');
   el('bossRows').innerHTML=series.filter(s=>s.reward===125).map(s=>`<tr><th scope="row"><small>${s.id} 幕</small> ${s.enemy}</th><td>${s.available}</td><td>${s.before}</td><td>${s.members.filter(p=>p.remaining===0).length}</td><td>${duration(s)}</td></tr>`).join('');
-
-  // 依据可用宽度绘图。两条曲线共用线性坐标和零线，图下逐点列出两组原始值。
-  function graph(id,a,b,labels){
-    const node=el(id), w=Math.max(222,Math.floor(node.getBoundingClientRect().width)), compact=w<530;
-    const h=compact?165:192, pad=compact?30:42, right=compact?12:20, top=13, bottom=h-25;
-    const raw=Math.max(...a,...b,0)-Math.min(...a,...b,0);
-    const step=[2,3,5,10,15,20,25,30,40,50,60,80,100].find(s=>s>=raw/5)||150;
-    const high=Math.ceil(Math.max(...a,...b,0)/step)*step;
-    const low=Math.floor(Math.min(...a,...b,0)/step)*step;
-    const x=i=>pad+(w-pad-right)*i/(a.length-1);
-    const y=n=>top+(bottom-top)*(high-n)/(high-low);
-    const grid=[];
-    for(let n=low;n<=high;n+=step){
-      grid.push(`<line x1="${pad-3}" x2="${w-4}" y1="${y(n)}" y2="${y(n)}" stroke="${n===0?'#889bbc':'#33405c'}"/><text x="${pad-7}" y="${y(n)+4}" text-anchor="end">${sign(n)}</text>`);
+  // 交互试算和逐幕实测使用同一个四人队判定函数。
+  const {element, classify, list} = window.theaterTeams;
+  const pool = list(roster.map(p=>p.name));
+  const format=n=>n.toLocaleString('en-US');
+  const starExample=['米提亚','安娜丝塔夏','瓦雷莎','七七'];
+  const selected=new Set(starExample);
+  const namesMarkup=(team,old=team)=>team.map(n=>old.includes(n)?'<span>'+n+'</span>':'<mark>'+n+'</mark>').join(' / ');
+  const sets=[['自有开幕',p=>p.route==='开幕'&&p.source==='自有'],['试用开幕',p=>p.source==='试用'],['特邀',p=>p.source==='特邀'],['好友助演',p=>p.source==='助演'],['其余自有',p=>p.source==='自有'&&p.route!=='开幕']];
+  el('box').innerHTML=sets.map(([title,test])=>{
+    const people=roster.filter(test);
+    return '<div><b>'+title+'</b><div>'+people.map(({name})=>'<button type="button" data-name="'+name+'"><small data-e="'+element[name]+'">'+element[name]+'</small>'+name+'</button>').join('')+'</div></div>';
+  }).join('');
+  const buttons=[...el('box').querySelectorAll('button')];
+  function checkTeam(){
+    const names=[...selected], full=names.length===4, allow=el('hexSwitch').checked;
+    for(const b of buttons){
+      const on=selected.has(b.dataset.name);
+      b.setAttribute('aria-pressed',String(on));
+      b.disabled=full&&!on;
     }
-    function line(arr,alt){
-      const color=alt?'#ffd18d':'#65ddce';
-      return `<polyline points="${arr.map((v,i)=>x(i)+','+y(v)).join(' ')}" stroke="${color}" stroke-width="${compact?2:2.6}" fill="none" stroke-linejoin="round" ${alt?'stroke-dasharray="6 4"':''}/>`+
-      arr.map((v,i)=>alt?
-        `<rect x="${x(i)-3}" y="${y(v)-3}" width="6" height="6" fill="${v<0?'#ff9b96':color}" stroke="#121e37" stroke-width=".8"/>`:
-        `<circle cx="${x(i)}" cy="${y(v)}" r="${compact?3:4}" fill="#111a30" stroke="${color}" stroke-width="2"/>`).join('');
-    }
-    const marks=series.map((s,i)=>`<text x="${x(i)}" y="${h-5}" text-anchor="middle">${s.id}</text><rect x="${x(i)-9}" y="0" height="${h}" width="18" fill="transparent"><title>${stage(i)}　${labels[0]} ${a[i]}　${labels[1]} ${b[i]}</title></rect>`).join('');
-    const tableRow=(label,arr)=>`<tr><th scope="row">${label}</th>${arr.map(n=>`<td class="${n<0?'short':''}">${sign(n)}</td>`).join('')}</tr>`;
-    // 窄屏将数据表拆成两排，各含六场，避免丢失精确数值。
-    const size=compact?6:12;
-    const table=Array.from({length:12/size},(_,i)=>{
-      const subset=arr=>arr.slice(i*size,(i+1)*size);
-      return `<table class="plotdata" aria-label="逐场数值"><thead><tr><th scope="col">场次</th>${subset(series).map(s=>'<th scope="col">'+s.id+'</th>').join('')}</tr></thead><tbody>${tableRow(labels[0],subset(a))}${tableRow(labels[1],subset(b))}</tbody></table>`;
+    const match=pool.filter(x=>names.every(n=>x.team.includes(n)));
+    const enabled=t=>t.tags.filter(label=>allow||label!=='魔导');
+    const counts=[match.length,match.filter(x=>x.two).length,match.filter(x=>x.two&&enabled(x).length).length];
+    el('selected').textContent=names.length?names.join(' / ')+'　'+names.length+' / 4':'未指定角色 · 全部 32 人';
+    el('fits').innerHTML=['自由配队','双元素','双元素＋机制'].map((m,i)=>{
+      const value=full?(counts[i]?'符合':'未满足'):format(counts[i])+' 队';
+      return '<div><span>'+m+'</span><b class="'+(counts[i]?'ok':'short')+'">'+value+'</b></div>';
     }).join('');
-    node.innerHTML=`<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${grid.join('')}${line(a,false)}${line(b,true)}${marks}</svg>${table}`;
+    const tags=enabled(match[0]);
+    el('reason').textContent=full?'当期元素覆盖 '+(match[0].main.join('、')||'无')+'。'+(tags.length?'可启用'+tags.join('、')+'。':'未启用指定机制。')+(!match[0].two?'还需覆盖雷、冰、风中的至少两种。':''):
+      '还可加入 '+(4-names.length)+' 人。以上按 32 人池中的不同四人组合计数，不限入队时间。';
   }
-  let bound='fixed';
-  const drawRecruit=()=>graph('recruitPlot',series.map(s=>s.recruited),series.map(s=>s[bound]),['实测','下限']);
-  pick('#constraint',button=>{
-    bound=button.dataset.key;
-    el('boundName').textContent=bound==='fixed'?'原阵容累计下限':'四人出战累计下限';
-    el('boundText').textContent=bound==='fixed'
-      ? '截至第 7 幕，维持逐场阵容至少需要招募 4 人，实际累计招募 9 人。随着更多角色首次出战，5 人的差额逐步缩小。至「审判」，实际招募人数与理论下限均为 12 人。'
-      : '仅考虑每场 4 人的出战要求，第 5 场前至少需招募 1 人，实际累计招募 6 人。至终幕，实际累计招募 12 人，较理论下限多 4 人。';
-    drawRecruit();
-  });
-  let uniform=true, when=7;
-  const slider=el('price'), memory={all:75,one:80};
-  function budget(){
-    const price=Number(slider.value), idx=uniform?null:when;
-    const result=reprice(price,idx);
-    const {possible,balances,first,loss,ceiling,worst,finish}=result;
-    const notes={
-      2:'第 3 幕前有两次随机招募。试算将其中一次改为定向邀请，另一次维持 70 朵原价。',
-      5:'第 6 幕前仅有一次随机招募。试算将其改为定向邀请，后续招募均按原价计算。',
-      7:'第 8 幕前的伙伴事件限定雷元素，定向邀请沿用同一候选范围。',
-      11:'终幕前仅记录了冰风强化，无招募记录可供替换。图表保留原价下的战前余额。',
-      6:'第 7 幕为普通战，不在定向邀请的提案范围内。此处仅作对照，以回溯后的 155 朵预算试算一次定向邀请。'
-    };
-    el('trialNote').textContent=notes[when];
-    slider.disabled=!possible;
-    for (const btn of el('presets').children){
-      btn.disabled=!possible;
-      btn.setAttribute('aria-pressed',String(possible && Number(btn.value)===price));
-    }
-    el('premium').textContent=possible?price+' 朵':'不适用';
-    el('first').textContent=possible?(first<0?'无':stage(first)):'无记录';
-    el('loss').textContent=possible?loss+' 朵':'—';
-    el('ceiling').textContent=possible?Math.floor(ceiling)+' 朵':'—';
-    el('limitName').textContent=uniform?'最高可行单价':'定向总价上限';
-    let line='';
-    if(!possible)line='本场无对应招募记录，无法估算定向邀请的价格上限。';
-    else if(first>=0){
-      const how=uniform?`累计招募 ${series[first].recruited} 人，每次加价 ${price-base} 朵`:`单次定向邀请加价 ${price-base} 朵`;
-      line=`${stage(first)}前首次出现预算缺口。原战前余额为 ${series[first].before} 朵，${how}，调价后缺口为 ${-balances[first]} 朵。`;
-      if(worst!==first) line+=`最大缺口出现在${stage(worst)}前，为 ${loss} 朵。`;
-      if(finish>=0) line+=`计入全部奖励后预计结余 ${finish} 朵，但后续奖励无法弥补此前的预算缺口。`;
-    }else{
-      line=uniform?`调价后仍可按原顺序完成全部购买。最低战前余额为 ${result.lowest} 朵，终幕结束后预计结余 ${finish} 朵。`:
-        `定向邀请总价为 ${price} 朵，其余支出不变。${stage(when)}前余额为 ${balances[when]} 朵，「圣职者」前为 ${balances[10]} 朵，终幕前为 ${balances[11]} 朵。`;
-    }
-    el('why').textContent=line;
-    el('loss').classList.toggle('short',loss>0);
-    graph('cashPlot',series.map(s=>s.before),balances,['原价','试算']);
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    const n=b.dataset.name;
+    if(selected.has(n))selected.delete(n);
+    else if(selected.size<4)selected.add(n);
+    checkTeam();
+  }));
+  el('examples').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.example;
+    const names=id==='none'?[]:id==='star'?starExample:rounds[Number(id)].team;
+    selected.clear();
+    names.forEach(n=>selected.add(n));
+    checkTeam();
+  }));
+  el('hexSwitch').addEventListener('change',checkTeam);
+  checkTeam();
+
+  const routeNotes={
+    base:'第 3 场前获得杜林，和温迪一起接替桑多涅。仅需 24 人实际出战，最后入队的洛恩保留 2 点耐力。',
+    late:'第 3 场前只有温迪一名魔导角色，桑多涅已在前两场用尽耐力。任何满足前两场要求的排法都会在这里中断。',
+    early:'保持杜林延后，将安娜丝塔夏从第 6 场提前到第 3 场。她与枫原万叶启用星扩散，省下了额外招募。',
+    extra:'杜林仍在第 5 场入队，保留原定的 8 次招募。第 3 场加招布伦妮，配合温迪启用双魔导。'
+  };
+  function resultBox(title,body){return '<strong>'+title+'</strong><p>'+body+'</p>'}
+  const head=labels=>'<thead><tr>'+labels.map(l=>'<th scope="col">'+l+'</th>').join('')+'</tr></thead>';
+  const brief=i=>i===9?'审判':i===10?'圣职者':i===11?'终幕':(i+1)+' 幕';
+  function rowHtml(i,cols,labels){
+    return '<tr><th scope="row">'+brief(i)+'</th>'+cols.map((value,k)=>'<td data-label="'+labels[k+1]+'"><div>'+value+'</div></td>').join('')+'</tr>';
   }
-  function changePolicy(button){
-    uniform=button.dataset.policy==='all';
-    el('trigger').hidden=uniform;
-    slider.min=uniform?'60':'70';
-    slider.max=uniform?'90':'140';
-    slider.value=memory[button.dataset.policy];
-    el('minPrice').textContent=slider.min+' 朵';
-    el('maxPrice').textContent=slider.max+' 朵';
-    el('priceName').textContent=uniform?'每次招募价格':'单次定向总价';
-    el('presets').replaceChildren(...(uniform?[60,70,71,75,90]:[70,75,80,85,90]).map(value=>{
-      const preset=document.createElement('button');
-      preset.type='button';
-      preset.value=String(value);
-      preset.textContent=value+' 朵';
-      preset.addEventListener('click',()=>{
-        slider.value=String(value);
-        memory[uniform?'all':'one']=value;
-        budget();
-      });
-      return preset;
-    }));
-    budget();
-  }
-  slider.addEventListener('input',()=>{
-    memory[uniform?'all':'one']=Number(slider.value);
-    budget();
+  pick('#routeChoice',b=>{
+    const id=b.dataset.plan;
+    const {joins,teams}=window.JAN_PLANS[id];
+    const n=joins.flat().length-17;
+    el('routeInfo').innerHTML=resultBox(n*70+' 朵 · '+n+' 次招募 · '+(teams.length?'12 场可排满':'第 3 场无解'),routeNotes[id]);
+    const labels=['场次','战前新增','出战阵容','可用机制'];
+    const rows=joins.map((group,i)=>{
+      const joined=!i?'开幕 6 人':group[0]+(group[1]?' / <mark>'+group[1]+'</mark>':'');
+      const team=teams.length?teams[i]:i<2?window.JAN_PLANS.base.teams[i]:null;
+      return rowHtml(i,[joined,team?namesMarkup(team):i===2?'<b class="short">无法组成符合条件的队伍</b>':'—',team?classify(team).tags.join('、'):'—'],labels);
+    });
+    el('routeTable').innerHTML=head(labels)+'<tbody>'+rows.slice(0,teams.length||3).join('')+'</tbody>';
   });
-  pick('#which',button=>{when=Number(button.dataset.index);if(!uniform)budget()});
-  pick('#policy',changePolicy);
-  let graphFrame;
-  window.addEventListener('resize',()=>{
-    cancelAnimationFrame(graphFrame);
-    graphFrame=requestAnimationFrame(()=>{drawRecruit(); budget()});
+  const compareNotes={
+    actual:'原队有 5 场同时满足双元素和指定机制。第 5 与第 9 幕虽然有机制协同，但都只覆盖一种当期元素。',
+    '2close':'第 5 幕可补位的雷、冰角色在其他场次都用完了耐力。先在第 2 幕用杜林替下八重神子，再让她参与第 5 幕。第 9 幕用七七补冰。',
+    '3close':'前两场必须启用桑多涅，原先使用她的两场首领战也要调整。保留所有原招募即可排满，无须多付幻剧之花。',
+    '3budget':'保留实测的战后选人，取消 4 笔招募。调整后的队伍满足模型三，但不能保证维持原来的通关时间与星章。'
+  };
+  pick('#compareChoice',b=>{
+    const id=b.dataset.alt, teams=window.JAN_ALTERNATES[id]||rounds.map(r=>r.team);
+    const labels=['场次','四人阵容','元素','机制','换出'];
+    let diff=0;
+    const rows=teams.map((team,i)=>{
+      const {main,tags}=classify(team);
+      const old=rounds[i].team, removed=old.filter(n=>!team.includes(n));
+      diff+=removed.length;
+      const elements='<span class="'+(main.length>=2?'ok':'short')+'">'+(main.join('')||'无')+'</span>';
+      return rowHtml(i,[namesMarkup(team,old),elements,tags.length?tags.join('、'):'—',removed.join('、')||'—'],labels);
+    });
+    const used=new Set(teams.flat());
+    const skipped=id==='3budget'?roster.filter(p=>p.route==='招募'&&!used.has(p.name)).map(p=>p.name):[];
+    el('diffNote').innerHTML=resultBox('招募 '+(12-skipped.length)*70+' 朵 · 出战 '+used.size+' 人 · 换 '+diff+' 个位置',compareNotes[id]+(skipped.length?'取消招募的角色为'+skipped.join('、')+'。':''));
+    el('compareTable').innerHTML=head(labels)+'<tbody>'+rows.join('')+'</tbody>';
   });
+
   const nav = [...document.querySelectorAll('nav a')];
   const sections = nav.map(a => document.querySelector(a.hash));
   function showCurrent() {
