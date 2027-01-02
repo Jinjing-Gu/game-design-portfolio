@@ -774,13 +774,13 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
     <div class="wolf"><img src="./assets/theater-wolf.webp" width="450" height="593" alt="礼宾员小狼"></div>
   </div>
   <div class="highlights" aria-label="主要发现">
-    <a href="#teams"><span>单场配队</span><strong>减少 44.0%</strong><small>在双元素基础上增加机制要求</small></a>
+    <a href="#teams"><span>单场配队</span><strong>净减 41.62%</strong><small>指定机制与双元素两种规则对比</small></a>
     <a href="#paths"><span>招募下限</span><strong>均为 560 朵</strong><small>理想选人时，三组均需招募 8 人</small></a>
-    <a href="#changes"><span>实测重排</span><strong>3 → 14 个位置</strong><small>固定入队时间，比较最少换人次数</small></a>
+    <a href="#changes"><span>实测重排</span><strong>3 → 12 个位置</strong><small>固定入队时间，比较最少换人次数</small></a>
   </div>
   <section id="models">
     <h2><small>01</small>四组模型的成本与配队空间</h2>
-    <p>月谕模式共 10 幕演出、2 场圣牌挑战。模型一至三逐步增加配队要求，均以排满 12 场为目标。模型四记录实际取得 12 枚星章的通关路线。</p>
+    <p>月谕模式共 10 幕演出、2 场圣牌挑战。模型一以自由配队为基准。模型二考察元素覆盖，模型三考察角色机制，两者分别判定。前三组均以排满 12 场为目标。模型四记录实际取得 12 枚星章的通关路线。</p>
     <div class="numbers summary">
       <table aria-label="三组排阵下限与实际通关数据">
         <thead><tr><th>对照指标</th><th>模型一<small>自由配队</small></th><th>模型二<small>两种元素</small></th><th>模型三<small>指定机制</small></th><th>模型四<small>实测通关</small></th></tr></thead>
@@ -793,8 +793,8 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
           <tr><th>强化支出</th><td>0</td><td>0</td><td>0</td><td>550</td></tr>
           <tr class="actual"><th>总支出（朵）</th><td>560</td><td>560</td><td>560</td><td>1,390</td></tr>
           <tr><th>祝福等级</th><td>0 → 0</td><td>0 → 0</td><td>0 → 0</td><td>8 → 16</td></tr>
-          <tr><th>全池四人队</th><td>35,960</td><td>33,531</td><td>18,779</td><td>—</td></tr>
-          <tr><th>原队符合场次</th><td>12 / 12</td><td>10 / 12</td><td>5 / 12</td><td>12 星章</td></tr>
+          <tr><th>全池四人队</th><td>35,960</td><td>33,531</td><td>19,577</td><td>—</td></tr>
+          <tr><th>原队符合场次</th><td>12 / 12</td><td>10 / 12</td><td>7 / 12</td><td>12 星章</td></tr>
         </tbody>
       </table>
       <p class="meta">人数和花费列示各模型可同时达到的下限。全池四人队统一用 32 人枚举，实测使用了 12 支不同队伍。编入指开局选入名单，入队指已获得使用权，出战人数按全局角色去重。</p>
@@ -847,26 +847,27 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
   </section>
   <section id="teams">
     <h2><small>03</small>模型二与三 · 单场配队空间</h2>
-    <p>从完整名单中任选 4 名不同角色，交换站位视作同一队。32 人里有雷系 10 人、冰系 9 人、风系 9 人，另有火系 2 人、水系和岩系各 1 人。先枚举全部四人队，再依次检查元素和机制。</p>
+    <p>从完整名单中任选 4 名不同角色，交换站位视作同一队。32 人里有雷系 10 人、冰系 9 人、风系 9 人，另有火系 2 人、水系和岩系各 1 人。枚举全部四人队后，分别统计满足两种规则的队伍数。</p>
     <figure class="funnel">
       <figcaption>同一份 32 人名单 <span>以自由配队为 100%</span></figcaption>
       <div><b>自由配队</b><div><i style="width:100%"></i></div><strong>35,960</strong><small>100%</small></div>
       <div><b>双元素</b><div><i style="width:93.25%"></i></div><strong>33,531</strong><small>93.25%</small></div>
-      <div><b>双元素＋机制</b><div><i style="width:52.22%"></i></div><strong>18,779</strong><small>52.22%</small></div>
+      <div><b>指定机制</b><div><i style="width:54.44%"></i></div><strong>19,577</strong><small>54.44%</small></div>
     </figure>
     <p><b>模型二</b>要求每队至少包含雷、冰、风中的两种元素，特邀角色可以自由加入。与模型一的 C(32, 4) 相比，仅排除 2,429 队，减少 6.75%。</p>
-    <p><b>模型三</b>沿用双元素条件，再要求全队至少能启用以下一种机制。一个队伍可同时满足多项，只计一次。继续排除 14,752 队，相对模型二减少 <mark>44.0%</mark>。若单独考察机制、不叠加双元素要求，则有 19,577 队。</p>
+    <p><b>模型三</b>要求每队至少能启用一种指定机制。星超导需要雷与冰，星扩散需要冰与风。<b>月感电和双魔导可独立满足模型三，无需在雷、冰、风中凑齐两种元素。</b>同一队满足多种机制时只计一次。</p>
+    <p>两种模型共有 18,779 支队伍。模型二中有 14,752 队无法启用指定机制，模型三则额外允许 798 队通过月感电或双魔导达标。两项相抵，模型三共有 <b>19,577 队</b>，比模型二净少 13,954 队，降幅为 <mark>41.62%</mark>。</p>
     <div class="numbers rules">
-      <table aria-label="四类机制的队伍条件和各自满足双元素的队伍数">
+      <table aria-label="模型三四类机制的启用条件与各自满足条件的队伍数">
         <thead><tr><th>机制</th><th>本期名单中的启用条件</th><th>满足队数</th></tr></thead>
         <tbody>
           <tr><th>星超导</th><td>雷＋冰，并有米提亚、桑多涅、奥黛塔、安娜丝塔夏中的至少一人。</td><td>10,506</td></tr>
           <tr><th>星扩散</th><td>风＋冰，冰系中至少有桑多涅、奥黛塔、安娜丝塔夏中的一人。</td><td>8,199</td></tr>
-          <tr><th>月感电</th><td>爱诺提供水，搭配菲林斯或伊涅芙。还需有冰或风，才能满足模型二。</td><td>720</td></tr>
-          <tr><th>魔导·秘仪</th><td>温迪、砂糖、杜林、尼可、法尔伽、洛恩、布伦妮中至少两人。按相关课业均已完成计算。</td><td>6,531</td></tr>
+          <tr><th>月感电</th><td>爱诺搭配菲林斯或伊涅芙即可，另外两个位置不限元素。</td><td>841</td></tr>
+          <tr><th>魔导·秘仪</th><td>温迪、砂糖、杜林、尼可、法尔伽、洛恩、布伦妮中至少两人，队伍元素不限。按相关课业均已完成计算。</td><td>7,210</td></tr>
         </tbody>
       </table>
-      <p class="meta">魔导属于阵容协同，前三项属于元素反应。判定依据为角色天赋与队内元素，未计敌方自带元素和实际触发频率。每场必须满足一种机制是本案的模拟条件，月谕模式允许其他配队。</p>
+      <p class="meta">在未满足双元素要求的队伍中，121 队可启用月感电，679 队可启用双魔导。其中 2 队同时满足两项，去重后为 798 队。魔导属于阵容协同，前三项属于元素反应。判定依据为角色天赋与队内元素，未计敌方自带元素和实际触发频率。每场必须满足一种机制是本案的模拟条件，月谕模式允许其他配队。</p>
     </div>
     <h3 class="sub">32 人配队试算</h3>
     <p>瓦雷莎能提供雷元素，本身无法把超导转为星超导。与米提亚、安娜丝塔夏、七七同队时，队伍已经具备转化条件，瓦雷莎可以正常占用一个出战位。</p>
@@ -896,7 +897,7 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
     </details>
     <details><summary>单场计数口径与 28 人子集复核</summary>
       <p>用角色名作唯一标识，逐一枚举四人集合。双元素计数也可用排除法复核，从 C(32,4) 中减去仅含一种或零种当期元素的组合，即 C(14,4) ＋ 2 × C(13,4) − 2。四名特邀组成的队伍被减了三次，因此回加两次。</p>
-      <p>若只保留下文基准排阵的 25 人，再补入希诺宁、久岐忍、莱欧斯利，28 人子集对应的三组队数为 20,475、18,992、11,317。更换待命角色会改变计数。</p>
+      <p>若只保留下文基准排阵的 25 人，再补入希诺宁、久岐忍、莱欧斯利，28 人子集对应的三组队数为 20,475、18,992、11,841。更换待命角色会改变计数。</p>
     </details>
   </section>
   <section id="paths">
@@ -908,12 +909,12 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
         <tbody>
           <tr><th>自由配队</th><td>720,451,964,655</td><td>113,139,296,595</td></tr>
           <tr><th>双元素</th><td>302,660,139,919</td><td>48,459,315,346</td></tr>
-          <tr class="actual"><th>双元素＋机制</th><td>170,438,514</td><td>2,064,804</td></tr>
+          <tr class="actual"><th>指定机制</th><td>616,925,364</td><td>7,758,952</td></tr>
         </tbody>
       </table>
       <p class="meta">固定每名角色的入队场次，场内换顺序不重复计数，任意一场换人即为另一种排法。仅 24 人出战时，终幕前才加入的洛恩没有出场，其余 24 人各出战两次。</p>
     </div>
-    <p>在这份入队表下，模型三保留了模型二约 <b>0.056%</b> 的完整排法。单场仍有过半阵容可选，但关键角色每人只能出场两次。提前用完一次，就可能同时排除多场后续组合。这一比例只描述本例的排阵空间，不能换算成玩家通关概率。</p>
+    <p>在这份入队表下，模型三的完整排法数约为模型二的 <b>0.204%</b>。单场仍有过半阵容可选，但关键角色每人只能出场两次。提前用完一次，就可能同时排除多场后续组合。这一比例只描述本例的排阵空间，不能换算成玩家通关概率。</p>
     <details><summary>逐场计数方法</summary><p>用每名角色的剩余耐力表示战后状态。初始空状态记 1 种排法。每场加入新角色，枚举所有合法四人组，分别扣除 1 点耐力。不同排法若得到相同的战后状态，将排法数相加，再进入下一场。终幕结算时对所有状态求和，得到完整排法数。入队顺序本身不参与排列。</p></details>
     <h3 class="sub">只改变杜林和枫原万叶的入队时间</h3>
     <p>基准方案中，桑多涅承担前两场的反应转化，第 3 场由温迪与杜林组成双魔导。若杜林与枫原万叶交换入队顺序，前 3 场只能依靠桑多涅启用指定机制。她的 2 点耐力最多覆盖两场，第 3 场便无解。此时双元素模型仍可排满全程。</p>
@@ -978,11 +979,11 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
     <p>12 名招募角色最终均有出战记录。其中 6 人在招募当场出战，4 人于下一场首次出战。爱诺和杜林分别在第 4 场和第 2 场前入队，直至第 9 场和第 10 场才首次出战。<b>仅统计当场出战率，会低估招募对后续阵容的贡献。</b>由于缺少完整候选记录，尚无法据此判断玩家是否有意提前储备角色。</p>
     </details>
     <h3 class="sub" id="changes">哪些阵容值得调整</h3>
-    <p>逐场看，原阵容有 10 场符合双元素，7 场具备至少一种指定机制，只有 5 场同时满足两项。将这 7 场未达模型三要求的战斗全部视为配队失误，会忽略关卡目标和后续耐力安排。</p>
+    <p>实测有 10 场符合模型二，7 场符合模型三，其中 5 场同时达标。未启用指定机制的 5 场分别是第 1、2、4 幕、「审判」和终幕。评价这些阵容时，还需考虑关卡目标和后续耐力安排。</p>
     <dl class="notes">
       <div><dt>第 1、2 幕<br>保留关键角色</dt><dd>两队都能打普通超导，缺少星反应转化角色。若连续使用桑多涅，可让两场都达标，但她将无法再参加第 3、6 幕首领战。实测把两次耐力都留给了首领。</dd></div>
       <div><dt>第 4 幕<br>优先复测</dt><dd>温迪、瓦雷莎、莱欧斯利和梦见月瑞希满足三元素，却没有启用四类机制。若保留其他场次，瓦雷莎换成当时已入队、后续只出场一次的杜林，即可与温迪组成双魔导，并保留冰风。守护战目标不同，不能仅凭 141 秒认定输出不足。</dd></div>
-      <div><dt>第 5、9 幕<br>元素覆盖不足</dt><dd>第 5 幕三风一火，温迪与尼可可组成双魔导。第 9 幕三雷一水，爱诺与菲林斯、伊涅芙可启用月感电。两队都只覆盖一种当期元素。第 9 幕可将瓦列里换成还剩 1 点耐力的七七，保留月感电并补冰，后续阵容无需调整。</dd></div>
+      <div><dt>第 5、9 幕<br>机制达标</dt><dd>第 5 幕三风一火，温迪与尼可组成双魔导。第 9 幕三雷一水，爱诺与菲林斯、伊涅芙可启用月感电。两队均符合模型三，无需为补足第二种当期元素而换人。若单独按模型二评估，第 9 幕可用七七替换瓦列里补冰。</dd></div>
       <div><dt>审判与终幕<br>保留功能位</dt><dd>两场均有冰风，均缺指定机制。「审判」保留茜特菈莉应对护盾优势，终幕以珐露珊辅助 6 命流浪者。改用砂糖与尼可组成双魔导可以满足模型三，但需要另测失去珐露珊后的伤害变化。</dd></div>
     </dl>
     <p>第 3、6、7、8 幕和「圣职者」同时满足两项要求。第 7 幕回溯前的失败阵容没有记录，回溯后敌人也有变化，无法据此判定哪一位角色导致失败。</p>
@@ -993,9 +994,9 @@ h1 strong{font-size:clamp(30px,3.8vw,50px);letter-spacing:.015em;text-wrap:balan
       </div>
       <div aria-live="polite" id="diffNote"></div>
       <div class="numbers route-table"><table aria-label="逐场配队与机制、调整前后换人位置" id="compareTable"></table></div>
-      <p class="meta">金色标出换入者，变化列列出被替换的原队员。元素列只统计雷、冰、风。机制列仅表示具备条件。每行按战斗顺序衔接，无法单独截取一行替换原队。</p>
+      <p class="meta">金色标出换入者。「双元素」和「指定机制」两列分别对应模型二与三，绿色表示该项达标。双元素列只统计雷、冰、风。每场耐力与后续场次相连，换人方案需整局核对。</p>
     </div>
-    <p class="finding"><b>沿用原入队时间，增加机制要求后，最少需要多调整 11 个出战位。</b>双元素方案至少换 3 个位置，模型三至少换 14 个，占全局 48 个位置的 29.2%。若再将招募压到 560 朵，至少要换 16 个位置。理论上可以节省 280 朵，代价是约三分之一的出战位置发生变化。</p>
+    <p class="finding"><b>固定入队时间，模型三比模型二多调整 9 个出战位。</b>相对实测原队，模型二最少换 3 个位置，模型三最少换 12 个，占全局 48 个位置的 25%。若把招募支出从 840 朵压到 560 朵，模型三至少需换 14 个位置，节省 280 朵的代价是再调整 2 个出战位。</p>
     <details><summary>如何求最少换人次数</summary>
       <p>为每名角色在每一场设置一个是否出战的 0 或 1 变量。限定入队前不可使用、每场恰好 4 人、每人最多 2 场，再分别加入元素与机制条件。以 48 减去各场与原队重合的人数之和作为目标，用整数规划求最小值。同场调整站位不算换人。</p>
       <p>最少换人方案保留原有 12 笔招募。最低支出方案只允许取消部分原招募，不改变剩余候选、入队时点和战后所得。先最小化招募人数，再最小化换人次数。每组展示一条可行解。未将关卡优势或满星要求设为硬约束，取消招募后实际事件能否复现仍需验证。</p>
@@ -1343,7 +1344,8 @@ window.theaterTeams = (() => {
       names.filter(n=>hex.has(n)).length>=2
     ];
     const tags = labels.filter((_,i)=>flags[i]);
-    return {main, tags, two:main.length>=2, strict:main.length>=2 && tags.length>0};
+    // 模型二与三分别判定。星反应已包含所需的两种当期元素，月感电、魔导无需再查元素。
+    return {main, tags, two:main.length>=2, strict:tags.length>0};
   }
   function enumerate(pool, fn){
     for(let i=0;i<pool.length-3;i++)
@@ -2101,32 +2103,32 @@ window.JAN_ALTERNATES = {
     [
       "北斗",
       "桑多涅",
-      "夏洛蒂",
-      "雅珂达"
+      "雅珂达",
+      "瓦雷莎"
     ],
     [
       "八重神子",
-      "北斗",
       "桑多涅",
-      "夏洛蒂"
+      "夏洛蒂",
+      "莱欧斯利"
     ],
     [
+      "雅珂达",
       "杜林",
       "温迪",
-      "久岐忍",
-      "阿罗夏"
+      "久岐忍"
     ],
     [
+      "梦见月瑞希",
       "尼可",
       "温迪",
-      "莱欧斯利",
-      "瓦雷莎"
+      "莱欧斯利"
     ],
     [
       "尼可",
       "杜林",
       "枫原万叶",
-      "莱欧斯利"
+      "珐露珊"
     ],
     [
       "八重神子",
@@ -2147,26 +2149,26 @@ window.JAN_ALTERNATES = {
       "奥黛塔"
     ],
     [
-      "雅珂达",
       "爱诺",
+      "菲林斯",
+      "伊涅芙",
+      "瓦列里"
+    ],
+    [
+      "流浪者",
+      "米提亚",
+      "爱可菲",
+      "茜特菈莉"
+    ],
+    [
+      "爱诺",
+      "茜特菈莉",
       "伊涅芙",
       "瓦列里"
     ],
     [
       "流浪者",
       "奥黛塔",
-      "爱可菲",
-      "茜特菈莉"
-    ],
-    [
-      "爱诺",
-      "菲林斯",
-      "茜特菈莉",
-      "瓦列里"
-    ],
-    [
-      "流浪者",
-      "米提亚",
       "爱可菲",
       "珐露珊"
     ]
@@ -2179,10 +2181,10 @@ window.JAN_ALTERNATES = {
       "雅珂达"
     ],
     [
+      "八重神子",
       "北斗",
       "桑多涅",
-      "夏洛蒂",
-      "莱欧斯利"
+      "夏洛蒂"
     ],
     [
       "雅珂达",
@@ -2197,22 +2199,22 @@ window.JAN_ALTERNATES = {
       "莱欧斯利"
     ],
     [
-      "八重神子",
       "尼可",
       "杜林",
-      "枫原万叶"
+      "枫原万叶",
+      "珐露珊"
     ],
     [
       "八重神子",
       "枫原万叶",
-      "安娜丝塔夏",
-      "阿罗夏"
+      "莱欧斯利",
+      "安娜丝塔夏"
     ],
     [
       "梦见月瑞希",
       "久岐忍",
-      "安娜丝塔夏",
-      "阿罗夏"
+      "法尔伽",
+      "安娜丝塔夏"
     ],
     [
       "米提亚",
@@ -2221,27 +2223,27 @@ window.JAN_ALTERNATES = {
       "奥黛塔"
     ],
     [
+      "爱诺",
       "菲林斯",
-      "奥黛塔",
       "伊涅芙",
       "瓦列里"
     ],
     [
+      "爱诺",
       "流浪者",
-      "米提亚",
-      "爱可菲",
-      "茜特菈莉"
+      "茜特菈莉",
+      "伊涅芙"
     ],
     [
-      "法尔伽",
-      "伊涅芙",
+      "米提亚",
+      "奥黛塔",
       "砂糖",
       "瓦列里"
     ],
     [
       "流浪者",
       "洛恩",
-      "爱可菲",
+      "珐露珊",
       "砂糖"
     ]
   ]
@@ -2376,14 +2378,14 @@ window.JAN_ALTERNATES = {
     }
     const match=pool.filter(x=>names.every(n=>x.team.includes(n)));
     const enabled=t=>t.tags.filter(label=>allow||label!=='魔导');
-    const counts=[match.length,match.filter(x=>x.two).length,match.filter(x=>x.two&&enabled(x).length).length];
+    const counts=[match.length,match.filter(x=>x.two).length,match.filter(x=>enabled(x).length).length];
     el('selected').textContent=names.length?names.join(' / ')+'　'+names.length+' / 4':'未指定角色 · 全部 32 人';
-    el('fits').innerHTML=['自由配队','双元素','双元素＋机制'].map((m,i)=>{
+    el('fits').innerHTML=['自由配队','双元素','指定机制'].map((m,i)=>{
       const value=full?(counts[i]?'符合':'未满足'):format(counts[i])+' 队';
       return '<div><span>'+m+'</span><b class="'+(counts[i]?'ok':'short')+'">'+value+'</b></div>';
     }).join('');
     const tags=enabled(match[0]);
-    el('reason').textContent=full?'当期元素覆盖 '+(match[0].main.join('、')||'无')+'。'+(tags.length?'可启用'+tags.join('、')+'。':'未启用指定机制。')+(!match[0].two?'还需覆盖雷、冰、风中的至少两种。':''):
+    el('reason').textContent=full?'当期元素覆盖 '+(match[0].main.join('、')||'无')+'。'+(tags.length?'可启用'+tags.join('、')+'。':'未启用指定机制。')+(!match[0].two&&tags.length?'模型三符合，月感电或双魔导无需满足模型二的双元素条件。':''):
       '还可加入 '+(4-names.length)+' 人。以上按 32 人池中的不同四人组合计数，不限入队时间。';
   }
   buttons.forEach(b=>b.addEventListener('click',()=>{
@@ -2428,21 +2430,22 @@ window.JAN_ALTERNATES = {
     el('routeTable').innerHTML=head(labels)+'<tbody>'+rows.slice(0,teams.length||3).join('')+'</tbody>';
   });
   const compareNotes={
-    actual:'原队有 5 场同时满足双元素和指定机制。第 5 与第 9 幕虽然有机制协同，但都只覆盖一种当期元素。',
+    actual:'原阵容有 10 场符合模型二，7 场符合模型三。第 5 幕的双魔导和第 9 幕的月感电均可直接满足模型三。',
     '2close':'第 5 幕可补位的雷、冰角色在其他场次都用完了耐力。先在第 2 幕用杜林替下八重神子，再让她参与第 5 幕。第 9 幕用七七补冰。',
     '3close':'前两场必须启用桑多涅，原先使用她的两场首领战也要调整。保留所有原招募即可排满，无须多付幻剧之花。',
     '3budget':'保留实测的战后选人，取消 4 笔招募。调整后的队伍满足模型三，但不能保证维持原来的通关时间与星章。'
   };
   pick('#compareChoice',b=>{
     const id=b.dataset.alt, teams=window.JAN_ALTERNATES[id]||rounds.map(r=>r.team);
-    const labels=['场次','四人阵容','元素','机制','换出'];
+    const labels=['场次','四人阵容','双元素','指定机制','换出'];
     let diff=0;
     const rows=teams.map((team,i)=>{
-      const {main,tags}=classify(team);
+      const {main,tags,two,strict}=classify(team);
       const old=rounds[i].team, removed=old.filter(n=>!team.includes(n));
       diff+=removed.length;
-      const elements='<span class="'+(main.length>=2?'ok':'short')+'">'+(main.join('')||'无')+'</span>';
-      return rowHtml(i,[namesMarkup(team,old),elements,tags.length?tags.join('、'):'—',removed.join('、')||'—'],labels);
+      const elements='<span class="'+(two?'ok':'')+'">'+(main.join('')||'无')+'</span>';
+      const mech=strict?'<span class="ok">'+tags.join('、')+'</span>':'—';
+      return rowHtml(i,[namesMarkup(team,old),elements,mech,removed.join('、')||'—'],labels);
     });
     const used=new Set(teams.flat());
     const skipped=id==='3budget'?roster.filter(p=>p.route==='招募'&&!used.has(p.name)).map(p=>p.name):[];
